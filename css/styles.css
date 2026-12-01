@@ -1,0 +1,685 @@
+/* IFLC — International Father's Love Church
+ * White & Crimson Red Editorial Styles & Motion
+ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+main > :first-child {
+  margin-top: 0 !important;
+}
+
+main > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Sleek Visible Page Scrollbar (IFLC White & Crimson Red Theme) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #b91c1c #f3f4f6;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f3f4f6;
+  transition: background-color 0.2s ease;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:active {
+  background-color: #b91c1c;
+}
+
+/* Sleek Visible Scrollbar for Modals (Touchpad & Mouse Friendly) */
+.modal-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #b91c1c #f3f4f6;
+  scrollbar-gutter: stable;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 9999px;
+  margin: 14px 0;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 9999px;
+  border: 2px solid #f3f4f6;
+  transition: background-color 0.2s ease;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #b91c1c;
+}
+
+/* Filled Material Symbol variant */
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Entrance and Reverent Micro-Interactions */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.ken-burns {
+  animation: kenburns 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-overlay-fade {
+  animation: heroFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-elem-reveal {
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.hero-delay-1 {
+  animation-delay: 150ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 300ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 450ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 600ms;
+}
+
+.hero-delay-5 {
+  animation-delay: 750ms;
+}
+
+/* Navigation micro-interactions */
+.nav-link {
+  position: relative;
+  display: inline-block;
+}
+
+/* Floating Transparent Header Over Video -> Glassmorphism White on Scroll */
+.site-header {
+  background: transparent;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.site-header .header-logo-wrap {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.site-header .header-brand-title {
+  color: #ffffff;
+}
+
+.site-header .header-brand-sub {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.site-header .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.site-header .nav-link[aria-current="page"],
+.site-header .nav-link:hover,
+.site-header .header-mobile-btn {
+  color: #ffffff;
+}
+
+.site-header .header-mobile-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.75);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.05);
+}
+
+.site-header.is-scrolled .header-logo-wrap {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-scrolled .header-brand-title {
+  color: #b91c1c;
+}
+
+.site-header.is-scrolled .header-brand-sub {
+  color: #4b5563;
+}
+
+.site-header.is-scrolled .nav-link {
+  color: #374151;
+}
+
+.site-header.is-scrolled .nav-link[aria-current="page"],
+.site-header.is-scrolled .nav-link:hover {
+  color: #b91c1c;
+}
+
+.site-header.is-scrolled .header-mobile-btn {
+  color: #171717;
+}
+
+.site-header.is-scrolled .header-mobile-btn:hover {
+  color: #b91c1c;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.site-header.is-scrolled .nav-link::after {
+  background-color: #b91c1c;
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Scroll reveal classes */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-portrait {
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-portrait.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Lenis Smooth Scroll Base Rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* GSAP + ScrollTrigger Per-Word Title Reveal */
+.gsap-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.gsap-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Motion Card Smooth GPU Layering (CSS handles colors/shadows; Motion owns transform) */
+.motion-enhanced-card {
+  will-change: transform, opacity;
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+
+/* Schedule Card Subtle Elevation & Crimson Hover (Motion drives transform lift) */
+.service-card {
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+  border: 1px solid #f0e6e6;
+}
+
+.service-card:hover {
+  box-shadow: 0 20px 38px -10px rgba(185, 28, 28, 0.16);
+  border-color: rgba(185, 28, 28, 0.45);
+}
+
+.service-card:hover .service-arrow {
+  transform: translateX(4px);
+}
+
+.service-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Featured sermon card elevation */
+.featured-sermon-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid #f0e6e6;
+}
+
+.featured-sermon-card:hover {
+  box-shadow: 0 20px 40px -10px rgba(185, 28, 28, 0.14);
+}
+
+/* Subtle modal entrance */
+.modal-open {
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* White & Crimson Red Indonesia + Singapore Map Stage */
+.iflc-map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #f7f7f8;
+  overflow: hidden;
+  user-select: none;
+}
+
+.iflc-map-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  /* Invert dark monochrome map into luminous White canvas with crisp Charcoal islands */
+  filter: invert(1) contrast(1.06) brightness(1.03);
+}
+
+/* Interactive Crimson Red Pin Positioned by Calibrated % Coordinates */
+.iflc-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iflc-map-pin:hover,
+.iflc-map-pin.is-active {
+  z-index: 40;
+}
+
+.iflc-map-pin.is-dimmed {
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.iflc-pin-pulse {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: rgba(185, 28, 28, 0.22);
+  border: 1.5px solid rgba(185, 28, 28, 0.7);
+  animation: mapPinPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.iflc-pin-core {
+  position: relative;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #b91c1c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(185, 28, 28, 0.85), 0 4px 10px rgba(153, 27, 27, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.iflc-map-pin.is-hq .iflc-pin-core {
+  width: 14px;
+  height: 14px;
+  border-width: 2.5px;
+  background: #991b1b;
+}
+
+.iflc-map-pin:hover .iflc-pin-core,
+.iflc-map-pin.is-active .iflc-pin-core {
+  transform: scale(1.4);
+  background: #dc2626;
+}
+
+.iflc-pin-label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  color: #1a1c1c;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.iflc-map-pin:hover .iflc-pin-label,
+.iflc-map-pin.is-active .iflc-pin-label {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.iflc-map-pin.label-left .iflc-pin-label {
+  left: auto;
+  right: 14px;
+}
+
+.iflc-map-pin.label-top .iflc-pin-label {
+  left: 50%;
+  top: auto;
+  bottom: 14px;
+  transform: translateX(-50%);
+}
+
+.iflc-map-pin.label-bottom .iflc-pin-label {
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 640px) {
+  .iflc-pin-label {
+    font-size: 8px;
+    padding: 1px 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .iflc-pin-core {
+    width: 9px;
+    height: 9px;
+  }
+
+  .iflc-pin-pulse {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@keyframes mapPinPulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.branch-card.is-active {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.branch-card.is-active .branch-meta,
+.branch-card.is-active .branch-index,
+.branch-card.is-active .branch-arrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes branchCardPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(185, 28, 28, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0);
+  }
+}
+
+.branch-card.is-highlighted {
+  animation: branchCardPulse 0.9s ease-out 2;
+}
+
+.branch-tab-btn {
+  color: #374151;
+  background-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.branch-tab-btn:hover:not(.is-active) {
+  color: #b91c1c;
+}
+
+.branch-tab-btn.is-active {
+  background-color: #b91c1c;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
+}
+
+.branch-filter-btn.is-active {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+/* Compact Horizontal Events Carousel */
+.events-carousel-wrapper {
+  position: relative;
+}
+
+.events-carousel {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.25rem 0 0.75rem;
+}
+
+.events-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.events-carousel {
+  scrollbar-width: none;
+}
+
+.event-slide-card {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .event-slide-card {
+    flex: 0 0 340px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .event-slide-card {
+    flex: 0 0 calc((100% - 3rem) / 3);
+  }
+}
+
+.event-slide-card:hover .event-poster-img {
+  transform: scale(1.04);
+}
+
+.events-nav-side {
+  position: absolute;
+  top: 26%;
+  z-index: 20;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(229, 231, 235, 0.95);
+  background: rgba(255, 255, 255, 0.96);
+  color: #171717;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .events-nav-side {
+    display: flex;
+  }
+}
+
+.events-nav-side:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.events-nav-side:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.event-dot {
+  position: relative;
+  height: 8px;
+  width: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: #d1d5db;
+  cursor: pointer;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, transform 0.2s ease;
+}
+
+.event-dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.event-dot:hover:not(.is-active) {
+  background-color: #9ca3af;
+}
+
+.event-dot.is-active {
+  width: 28px;
+  background-color: #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns,
+  .hero-elem-reveal,
+  .hero-overlay-fade,
+  .reveal-item,
+  .reveal-portrait,
+  .iflc-pin-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
