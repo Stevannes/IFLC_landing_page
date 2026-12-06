@@ -7,7 +7,7 @@ window.IFLC_DB_CONFIG = {
   supabaseUrl: '',
   supabaseAnonKey: '',
   fallbackJsonPath: 'database/iflc_data.json',
-  defaultRemoteHeroVideoUrl: 'https://media.githubusercontent.com/media/Stevannes/IFLC_landing_page/main/assets/videos/hero-worship.mp4'
+  defaultRemoteHeroVideoUrl: 'https://stevannes.github.io/IFLC_landing_page/assets/videos/hero-worship.mp4'
 };
 
 window.loadIflcDatabase = async function loadIflcDatabase() {

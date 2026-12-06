@@ -128,9 +128,9 @@ VALUES (
   'video',
   'video/mp4',
   'assets/videos/hero-worship.mp4',
-  'https://media.githubusercontent.com/media/Stevannes/IFLC_landing_page/main/assets/videos/hero-worship.mp4',
+  'https://stevannes.github.io/IFLC_landing_page/assets/videos/hero-worship.mp4',
   'assets/images/hero-video-poster.jpg',
-  227880998,
+  43183328,
   '{"resolution": "3840x2160", "fps": 60, "duration_seconds": 45, "faststart": true, "muted_loop": true}'::JSONB
 )
 ON CONFLICT (asset_key) DO UPDATE SET

@@ -1,1 +1,1 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
+# Standard Git tracking (MP4 compressed to ~41 MB, no Git LFS needed for GitHub Pages)
