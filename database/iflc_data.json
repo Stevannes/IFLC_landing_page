@@ -1,0 +1,309 @@
+{
+  "church": "International Father's Love Church (IFLC)",
+  "founded": "2014-02-14",
+  "media_assets": {
+    "hero_background_video": {
+      "asset_key": "hero_background_video",
+      "title": "IFLC Hero Worship Background Video (4K 60fps)",
+      "media_type": "video",
+      "mime_type": "video/mp4",
+      "local_path": "assets/videos/hero-worship.mp4",
+      "remote_url": "https://media.githubusercontent.com/media/Stevannes/IFLC_landing_page/main/assets/videos/hero-worship.mp4",
+      "poster_path": "assets/images/hero-video-poster.jpg",
+      "file_size_bytes": 227880998,
+      "metadata": {
+        "resolution": "3840x2160",
+        "fps": 60,
+        "duration_seconds": 45,
+        "faststart": true,
+        "muted_loop": true
+      }
+    },
+    "vision_hall_photo": {
+      "asset_key": "vision_hall_photo",
+      "title": "Ruang Ibadah International Father's Love Church",
+      "media_type": "image",
+      "mime_type": "image/webp",
+      "local_path": "assets/images/iflc-vision-bg.webp",
+      "remote_url": "https://raw.githubusercontent.com/Stevannes/IFLC_landing_page/main/assets/images/iflc-vision-bg.webp"
+    }
+  },
+  "branches": [
+    {
+      "id": "pontianak",
+      "code_label": "01 / PUSAT • KALBAR",
+      "name": "Pontianak",
+      "region": "Kalimantan Barat",
+      "badge": "PUSAT • KALIMANTAN BARAT",
+      "island": "kalimantan",
+      "role": "Pusat IFLC",
+      "address": "IFLC Pontianak, Jl. Adisucipto KM 7,8 No. 4 (Belakang Apotek DS), Pontianak, Kalimantan Barat, Indonesia",
+      "mapsUrl": "https://maps.app.goo.gl/xhNEWJWj16o9fW4w9",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 33.4,
+      "y": 42.3,
+      "isHq": true,
+      "labelPos": "label-left"
+    },
+    {
+      "id": "simpang-pangaal",
+      "code_label": "02 / KALIMANTAN BARAT",
+      "name": "Simpang Pangaal",
+      "region": "Kalimantan Barat",
+      "badge": "CABANG • KALBAR",
+      "island": "kalimantan",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Simpang Pangaal, Kalimantan Barat, Indonesia. Hubungi Hotline 0816-988-008 untuk titik lokasi lengkap.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Simpang+Pangaal+Kalimantan+Barat",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 33.8,
+      "y": 37.5,
+      "isHq": false,
+      "labelPos": "label-top"
+    },
+    {
+      "id": "ringo",
+      "code_label": "03 / KALIMANTAN BARAT",
+      "name": "Ringo",
+      "region": "Kalimantan Barat",
+      "badge": "CABANG • KALBAR",
+      "island": "kalimantan",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Ringo, Kalimantan Barat, Indonesia. Hubungi Hotline 0816-988-008 untuk titik lokasi lengkap.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ringo+Kalimantan+Barat",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 37.8,
+      "y": 39.2,
+      "isHq": false,
+      "labelPos": "label-right"
+    },
+    {
+      "id": "palangkaraya",
+      "code_label": "04 / KALIMANTAN TENGAH",
+      "name": "Palangkaraya",
+      "region": "Kalimantan Tengah",
+      "badge": "CABANG • KALIMANTAN TENGAH",
+      "island": "kalimantan",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Palangkaraya, Kalimantan Tengah, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi ruang ibadah.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Palangkaraya+Kalimantan+Tengah",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 40.3,
+      "y": 49.0,
+      "isHq": false,
+      "labelPos": "label-bottom"
+    },
+    {
+      "id": "medan",
+      "code_label": "05 / SUMATERA UTARA",
+      "name": "Medan",
+      "region": "Sumatera Utara",
+      "badge": "CABANG • SUMUT",
+      "island": "sumatera",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Medan, Sumatera Utara, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Medan+Sumatera+Utara",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 12.2,
+      "y": 31.2,
+      "isHq": false,
+      "labelPos": "label-top"
+    },
+    {
+      "id": "singapura",
+      "code_label": "07 / INTERNASIONAL",
+      "name": "Singapura",
+      "region": "Singapura",
+      "badge": "CABANG • INTERNASIONAL",
+      "island": "sumatera",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Internasional Singapura. Hubungi Hotline 0816-988-008 untuk jadwal & lokasi persekutuan setempat.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Singapore",
+      "tzNote": "Jadwal mengikuti WIB (SGT +1 Jam)",
+      "x": 22.1,
+      "y": 36.8,
+      "isHq": false,
+      "labelPos": "label-top"
+    },
+    {
+      "id": "batam",
+      "code_label": "06 / KEPULAUAN RIAU",
+      "name": "Batam",
+      "region": "Kepulauan Riau",
+      "badge": "CABANG • KEPULAUAN RIAU",
+      "island": "sumatera",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Batam, Kepulauan Riau, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Batam+Kepulauan+Riau",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 22.6,
+      "y": 39.3,
+      "isHq": false,
+      "labelPos": "label-right"
+    },
+    {
+      "id": "lampung",
+      "code_label": "08 / LAMPUNG",
+      "name": "Lampung",
+      "region": "Lampung",
+      "badge": "CABANG • LAMPUNG",
+      "island": "sumatera",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Lampung, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Bandar+Lampung",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 24.4,
+      "y": 58.6,
+      "isHq": false,
+      "labelPos": "label-left"
+    },
+    {
+      "id": "tangerang",
+      "code_label": "09 / BANTEN",
+      "name": "Tangerang",
+      "region": "Banten",
+      "badge": "CABANG • BANTEN",
+      "island": "jawa",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Tangerang, Banten, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi ruang ibadah.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Tangerang+Banten",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 26.8,
+      "y": 64.2,
+      "isHq": false,
+      "labelPos": "label-bottom"
+    },
+    {
+      "id": "tegal",
+      "code_label": "10 / JAWA TENGAH",
+      "name": "Tegal",
+      "region": "Jawa Tengah",
+      "badge": "CABANG • JAWA TENGAH",
+      "island": "jawa",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Tegal, Jawa Tengah, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Tegal+Jawa+Tengah",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 32.2,
+      "y": 67.2,
+      "isHq": false,
+      "labelPos": "label-top"
+    },
+    {
+      "id": "semarang",
+      "code_label": "11 / JAWA TENGAH",
+      "name": "Semarang",
+      "region": "Jawa Tengah",
+      "badge": "CABANG • JAWA TENGAH",
+      "island": "jawa",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Semarang, Jawa Tengah, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Semarang+Jawa+Tengah",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 34.4,
+      "y": 67.6,
+      "isHq": false,
+      "labelPos": "label-bottom"
+    },
+    {
+      "id": "surabaya",
+      "code_label": "12 / JAWA TIMUR",
+      "name": "Surabaya",
+      "region": "Jawa Timur",
+      "badge": "CABANG • JAWA TIMUR",
+      "island": "jawa",
+      "role": "Cabang IFLC",
+      "address": "IFLC Cabang Surabaya, Jawa Timur, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Surabaya+Jawa+Timur",
+      "tzNote": "Waktu Indonesia Barat (WIB)",
+      "x": 38.6,
+      "y": 68.7,
+      "isHq": false,
+      "labelPos": "label-top"
+    }
+  ],
+  "worship_schedules": [
+    {
+      "code_label": "01 / IBADAH PAGI",
+      "session_label": "Sesi 1 • Ibadah Pagi",
+      "title": "Ibadah 1",
+      "time_range": "06:00 – 08:00 WIB",
+      "has_sunday_school": false
+    },
+    {
+      "code_label": "02 / IBADAH SIANG",
+      "session_label": "Sesi 2 • Ibadah Siang",
+      "title": "Ibadah 2",
+      "time_range": "10:00 – 12:00 WIB",
+      "has_sunday_school": false
+    },
+    {
+      "code_label": "03 / IBADAH SORE & SEKOLAH MINGGU",
+      "session_label": "Sesi 3 • Ibadah Sore & Sekolah Minggu",
+      "title": "Ibadah 3",
+      "time_range": "17:00 – 19:00 WIB",
+      "has_sunday_school": true
+    }
+  ],
+  "events": [
+    {
+      "badge": "NATAL SPECIAL",
+      "title": "Christmas Celebration",
+      "date_label": "Selasa, 01 Desember 2026",
+      "time_label": "Pukul 18:00 WIB",
+      "location_label": "IFLC Pontianak • Live YouTube",
+      "image_path": "assets/images/event-christmas-celebration.jpg",
+      "youtube_url": "https://www.youtube.com/@ThomsHallyessTV"
+    },
+    {
+      "badge": "HARI NATAL",
+      "title": "Ibadah Perayaan Natal",
+      "date_label": "Jumat, 25 Desember 2026",
+      "time_label": "Pukul 09:00 WIB",
+      "location_label": "IFLC Pontianak • Live YouTube",
+      "image_path": "assets/images/event-ibadah-natal.jpg",
+      "youtube_url": "https://www.youtube.com/@ThomsHallyessTV"
+    },
+    {
+      "badge": "TUTUP TAHUN • ANOINTING",
+      "title": "Grateful for the Journey",
+      "date_label": "Kamis, 31 Desember 2026",
+      "time_label": "Pukul 22:00 WIB",
+      "location_label": "IFLC Pontianak • Live YouTube",
+      "image_path": "assets/images/event-grateful-journey.jpg",
+      "youtube_url": "https://www.youtube.com/@ThomsHallyessTV"
+    },
+    {
+      "badge": "TAHUN BARU 2027",
+      "title": "Don't Just Start, Start Right!",
+      "date_label": "Jumat, 01 Januari 2027",
+      "time_label": "Pukul 10:00 WIB",
+      "location_label": "IFLC Pontianak • Live YouTube",
+      "image_path": "assets/images/event-start-right.jpg",
+      "youtube_url": "https://www.youtube.com/@ThomsHallyessTV"
+    }
+  ],
+  "online_programs": [
+    {
+      "slug": "morning-blessing",
+      "title": "Morning Blessing",
+      "days_label": "Senin – Sabtu",
+      "time_label": "Pukul 05:00 WIB",
+      "speaker": "Pdm. Thomas Candra",
+      "zoom_meeting_id": "810 8452 2351",
+      "zoom_passcode": "yoDoaFajar",
+      "youtube_url": "https://www.youtube.com/@FATHERSLOVECHURCH",
+      "image_path": "assets/images/morning-blessing-hd.jpg"
+    },
+    {
+      "slug": "thoms-ngopi-bareng",
+      "title": "Thoms Ngopi Bareng",
+      "days_label": "Senin & Jumat",
+      "time_label": "Pukul 19:00 WIB",
+      "speaker": "Ps. Daud Tony & Ps. Thomas Candra",
+      "whatsapp_admin": "0822-8409-6063",
+      "youtube_url": "https://www.youtube.com/@ThomsHallyessTV",
+      "image_path": "assets/images/thoms-ngopi-bareng-hd.jpg"
+    }
+  ]
+}

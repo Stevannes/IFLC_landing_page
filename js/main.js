@@ -496,7 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* Monochrome Interactive Indonesia & Singapore Image Map (12 Calibrated IFLC Pins) */
-const IFLC_BRANCHES = [
+let IFLC_BRANCHES = [
   {
     id: 'pontianak',
     name: 'Pontianak',
@@ -828,38 +828,7 @@ function filterBranches(regionKey) {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  /* Auto-activate and continuously loop Hero Background Video */
-  const heroVideo = document.getElementById('heroBgVideo');
-  const heroFallback = document.getElementById('heroBgFallback');
-
-  if (heroVideo) {
-    heroVideo.loop = true;
-    heroVideo.muted = true;
-
-    const activateHeroVideo = () => {
-      heroVideo.classList.remove('hidden');
-      if (heroFallback) heroFallback.classList.add('hidden');
-      heroVideo.play().catch(() => {});
-    };
-
-    if (heroVideo.readyState >= 2) {
-      activateHeroVideo();
-    } else {
-      heroVideo.addEventListener('canplay', activateHeroVideo, { once: true });
-    }
-
-    heroVideo.addEventListener('ended', () => {
-      heroVideo.currentTime = 0;
-      heroVideo.play().catch(() => {});
-    });
-
-    heroVideo.addEventListener('error', () => {
-      heroVideo.classList.add('hidden');
-      if (heroFallback) heroFallback.classList.remove('hidden');
-    });
-  }
-
+function renderBranchPins() {
   const pinsLayer = document.getElementById('iflcBranchPins');
   if (!pinsLayer) return;
 
@@ -880,6 +849,93 @@ document.addEventListener('DOMContentLoaded', () => {
       </button>
     `
   ).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* Auto-activate and continuously loop Hero Background Video with Database / GitHub LFS fallback */
+  const heroVideo = document.getElementById('heroBgVideo');
+  const heroFallback = document.getElementById('heroBgFallback');
+
+  if (heroVideo) {
+    heroVideo.loop = true;
+    heroVideo.muted = true;
+
+    let switchedToRemote = false;
+
+    const getRemoteVideoUrl = (db) => {
+      const dbUrl = db && db.heroVideo && db.heroVideo.remote_url;
+      const attrUrl = heroVideo.getAttribute('data-remote-src');
+      const cfgUrl = window.IFLC_DB_CONFIG && window.IFLC_DB_CONFIG.defaultRemoteHeroVideoUrl;
+      return dbUrl || attrUrl || cfgUrl || '';
+    };
+
+    const switchToRemoteVideo = (remoteUrl) => {
+      if (switchedToRemote || !remoteUrl) return false;
+      switchedToRemote = true;
+      heroVideo.innerHTML = '';
+      heroVideo.src = remoteUrl;
+      heroVideo.load();
+      heroVideo.play().catch(() => {});
+      return true;
+    };
+
+    const activateHeroVideo = () => {
+      heroVideo.classList.remove('hidden');
+      if (heroFallback) heroFallback.classList.add('hidden');
+      heroVideo.play().catch(() => {});
+    };
+
+    if (heroVideo.readyState >= 2) {
+      activateHeroVideo();
+    } else {
+      heroVideo.addEventListener('canplay', activateHeroVideo, { once: true });
+    }
+
+    heroVideo.addEventListener('ended', () => {
+      heroVideo.currentTime = 0;
+      heroVideo.play().catch(() => {});
+    });
+
+    heroVideo.addEventListener('error', () => {
+      const fallbackUrl = getRemoteVideoUrl(window.__IFLC_DB__);
+      if (switchToRemoteVideo(fallbackUrl)) return;
+      heroVideo.classList.add('hidden');
+      if (heroFallback) heroFallback.classList.remove('hidden');
+    });
+
+    /* Detect Git LFS pointer files on GitHub Pages and switch to database/media remote URL */
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      const sourceEl = heroVideo.querySelector('source');
+      const primarySrc = (sourceEl && sourceEl.getAttribute('src')) || heroVideo.currentSrc;
+      if (primarySrc && !primarySrc.startsWith('http')) {
+        fetch(primarySrc, { headers: { Range: 'bytes=0-127' } })
+          .then((res) => (res.ok ? res.text() : ''))
+          .then((snippet) => {
+            if (snippet && snippet.includes('https://git-lfs.github.com/spec/v1')) {
+              const db = window.__IFLC_DB__;
+              switchToRemoteVideo(getRemoteVideoUrl(db));
+            }
+          })
+          .catch(() => {});
+      }
+    }
+  }
+
+  renderBranchPins();
+
+  /* Sync branches & hero media URL from Supabase / database/iflc_data.json */
+  if (typeof window.loadIflcDatabase === 'function') {
+    window.loadIflcDatabase().then((db) => {
+      if (!db) return;
+      if (Array.isArray(db.branches) && db.branches.length) {
+        IFLC_BRANCHES = db.branches;
+        renderBranchPins();
+      }
+      if (heroVideo && db.heroVideo && db.heroVideo.remote_url) {
+        heroVideo.setAttribute('data-remote-src', db.heroVideo.remote_url);
+      }
+    });
+  }
 });
 
 /* Horizontal Events Carousel Controls (Arrows, Dynamic Dots, Mouse Wheel & Drag-to-Scroll) */
