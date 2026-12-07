@@ -86,8 +86,25 @@
       "island": "kalimantan",
       "role": "Cabang IFLC",
       "address": "IFLC Cabang Palangkaraya, Kalimantan Tengah, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi ruang ibadah.",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Palangkaraya+Kalimantan+Tengah",
+      "mapsUrl": "https://maps.app.goo.gl/TkZnMGS7YVKdEtPCA",
       "tzNote": "Waktu Indonesia Barat (WIB)",
+      "customSchedules": [
+        {
+          "session_label": "Minggu • Sesi 1 & Sekolah Minggu",
+          "title": "Ibadah Raya 1 & Sekolah Minggu",
+          "time_range": "09:00 WIB"
+        },
+        {
+          "session_label": "Minggu • Sesi 2 (Sore)",
+          "title": "Ibadah Raya 2",
+          "time_range": "17:00 WIB"
+        },
+        {
+          "session_label": "Sabtu • Ibadah Kaum Muda",
+          "title": "Ibadah Youth",
+          "time_range": "17:00 WIB"
+        }
+      ],
       "x": 40.3,
       "y": 49.0,
       "isHq": false,
@@ -104,6 +121,13 @@
       "address": "IFLC Cabang Medan, Sumatera Utara, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Medan+Sumatera+Utara",
       "tzNote": "Waktu Indonesia Barat (WIB)",
+      "customSchedules": [
+        {
+          "session_label": "Minggu • Ibadah Raya 1",
+          "title": "Ibadah Raya 1",
+          "time_range": "10:00 WIB"
+        }
+      ],
       "x": 12.2,
       "y": 31.2,
       "isHq": false,
@@ -118,8 +142,20 @@
       "island": "sumatera",
       "role": "Cabang IFLC",
       "address": "IFLC Cabang Internasional Singapura. Hubungi Hotline 0816-988-008 untuk jadwal & lokasi persekutuan setempat.",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Singapore",
-      "tzNote": "Jadwal mengikuti WIB (SGT +1 Jam)",
+      "mapsUrl": "https://maps.app.goo.gl/QKx7uSwou97Tm1LZ6",
+      "tzNote": "Waktu Setempat (Singapura)",
+      "customSchedules": [
+        {
+          "session_label": "Minggu • Ibadah Raya 1",
+          "title": "Ibadah Raya 1",
+          "time_range": "10:00 (Pagi)"
+        },
+        {
+          "session_label": "Minggu • Ibadah Raya 2",
+          "title": "Ibadah Raya 2",
+          "time_range": "14:00 (Siang)"
+        }
+      ],
       "x": 22.1,
       "y": 36.8,
       "isHq": false,
@@ -134,8 +170,20 @@
       "island": "sumatera",
       "role": "Cabang IFLC",
       "address": "IFLC Cabang Batam, Kepulauan Riau, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Batam+Kepulauan+Riau",
+      "mapsUrl": "https://maps.app.goo.gl/m27yasKrTBoUMgNF9",
       "tzNote": "Waktu Indonesia Barat (WIB)",
+      "customSchedules": [
+        {
+          "session_label": "Minggu • Sesi 1 & Sekolah Minggu",
+          "title": "Ibadah Raya 1 & Sekolah Minggu",
+          "time_range": "09:00 WIB"
+        },
+        {
+          "session_label": "Sabtu • Ibadah Kaum Muda",
+          "title": "Ibadah Youth",
+          "time_range": "18:00 WIB"
+        }
+      ],
       "x": 22.6,
       "y": 39.3,
       "isHq": false,
@@ -150,8 +198,20 @@
       "island": "sumatera",
       "role": "Cabang IFLC",
       "address": "IFLC Cabang Lampung, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Bandar+Lampung",
+      "mapsUrl": "https://maps.app.goo.gl/ka9g6rM4wBgWHCHM9",
       "tzNote": "Waktu Indonesia Barat (WIB)",
+      "customSchedules": [
+        {
+          "session_label": "Minggu • Ibadah Raya 1",
+          "title": "Ibadah Raya 1",
+          "time_range": "10:00 WIB"
+        },
+        {
+          "session_label": "Jumat • Ibadah Kaum Muda",
+          "title": "Ibadah Youth",
+          "time_range": "18:00 WIB"
+        }
+      ],
       "x": 24.4,
       "y": 58.6,
       "isHq": false,
@@ -218,8 +278,15 @@
       "island": "jawa",
       "role": "Cabang IFLC",
       "address": "IFLC Cabang Semarang, Jawa Tengah, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Semarang+Jawa+Tengah",
+      "mapsUrl": "https://maps.app.goo.gl/dqSxaxFv15M7nM117",
       "tzNote": "Waktu Indonesia Barat (WIB)",
+      "customSchedules": [
+        {
+          "session_label": "Minggu • Ibadah Raya",
+          "title": "Ibadah Raya",
+          "time_range": "09:30 WIB"
+        }
+      ],
       "x": 34.4,
       "y": 67.6,
       "isHq": false,
@@ -234,8 +301,15 @@
       "island": "jawa",
       "role": "Cabang IFLC",
       "address": "IFLC Cabang Surabaya, Jawa Timur, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=IFLC+Surabaya+Jawa+Timur",
+      "mapsUrl": "https://maps.app.goo.gl/u7ns52vmFaYHJ5qh6",
       "tzNote": "Waktu Indonesia Barat (WIB)",
+      "customSchedules": [
+        {
+          "session_label": "Minggu • Ibadah Raya & Sekolah Minggu",
+          "title": "Ibadah Raya & Sekolah Minggu",
+          "time_range": "09:00 WIB"
+        }
+      ],
       "x": 38.6,
       "y": 68.7,
       "isHq": false,
