@@ -99,7 +99,7 @@ dd
     };
   </script>
 
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261207">
 </head>
 
 <body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
@@ -524,13 +524,17 @@ dd
     </div>
   </footer>
 
-  <!-- Lenis Smooth Scroll, GSAP + ScrollTrigger, and Motion -->
+  <!-- Lenis Smooth Scroll, GSAP + ScrollTrigger, and Motion (ESM -> window.Motion) -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js"></script>
-  <script src="js/db-config.js"></script>
-  <script src="js/main.js"></script>
+  <script type="module">
+    import { animate, inView, hover, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm';
+    window.Motion = { animate, inView, hover, stagger };
+    window.dispatchEvent(new CustomEvent('iflc:motion-ready'));
+  </script>
+  <script src="js/db-config.js?v=20261207"></script>
+  <script src="js/main.js?v=20261207"></script>
 </body>
 
 </html>

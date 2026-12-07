@@ -352,6 +352,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (hasScrollTrigger) window.ScrollTrigger.refresh();
+      });
+    }
+
     window.addEventListener('load', () => {
       if (hasScrollTrigger) window.ScrollTrigger.refresh();
     });
@@ -360,10 +366,16 @@ document.addEventListener('DOMContentLoaded', () => {
   /* 3. Motion — Animasi Masuk Card (Staggered InView) & Spring Hover */
   const cardSelector = '.branch-card, .event-slide-card, .service-card, .featured-sermon-card, .online-program-card, .online-schedule-card';
   const allCards = Array.from(document.querySelectorAll(cardSelector));
+  let motionInitialized = false;
 
-  if (MotionLib && typeof MotionLib.animate === 'function' && allCards.length && !prefersReducedMotion) {
-    /* Group cards by their immediate grid/track container */
+  const initCardAnimations = () => {
+    if (motionInitialized || !allCards.length || prefersReducedMotion) return;
+    const M = window.Motion || null;
+    if (!M || typeof M.animate !== 'function') return;
+
+    motionInitialized = true;
     const cardGroups = new Map();
+
     allCards.forEach((card) => {
       card.classList.add('motion-enhanced-card');
 
@@ -384,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const liftScale = isCompactCard ? 1.02 : 1.012;
 
       const onEnter = () => {
-        MotionLib.animate(
+        M.animate(
           card,
           { y: liftY, scale: liftScale },
           { type: 'spring', stiffness: 360, damping: 24 }
@@ -392,15 +404,15 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       const onLeave = () => {
-        MotionLib.animate(
+        M.animate(
           card,
           { y: 0, scale: 1 },
           { type: 'spring', stiffness: 320, damping: 26 }
         );
       };
 
-      if (typeof MotionLib.hover === 'function') {
-        MotionLib.hover(card, () => {
+      if (typeof M.hover === 'function') {
+        M.hover(card, () => {
           onEnter();
           return () => onLeave();
         });
@@ -410,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    /* Motion Card Entrance Animation via Motion.inView */
+    /* Motion Card Entrance Animation triggered reliably via IntersectionObserver / Motion.inView */
     cardGroups.forEach((cards, container) => {
       cards.forEach((card) => {
         card.style.opacity = '0';
@@ -422,11 +434,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (played) return;
         played = true;
 
-        const delayOption = typeof MotionLib.stagger === 'function'
-          ? MotionLib.stagger(0.065)
+        const delayOption = typeof M.stagger === 'function'
+          ? M.stagger(0.065)
           : 0;
 
-        MotionLib.animate(
+        M.animate(
           cards,
           { opacity: [0, 1], y: [28, 0], scale: [0.96, 1] },
           {
@@ -437,22 +449,51 @@ document.addEventListener('DOMContentLoaded', () => {
         );
       };
 
-      if (typeof MotionLib.inView === 'function') {
-        MotionLib.inView(container, () => {
+      if (typeof M.inView === 'function') {
+        M.inView(container, () => {
           playEntrance();
         }, { amount: 'some' });
-      } else if ('IntersectionObserver' in window) {
+      }
+      if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries, obs) => {
           if (entries.some((entry) => entry.isIntersecting)) {
             playEntrance();
             obs.disconnect();
           }
-        }, { threshold: 0.12 });
+        }, { threshold: 0.08 });
         io.observe(container);
       } else {
         playEntrance();
       }
     });
+  };
+
+  if (MotionLib) {
+    initCardAnimations();
+  } else {
+    window.addEventListener('iflc:motion-ready', initCardAnimations, { once: true });
+    window.addEventListener('load', () => {
+      if (!motionInitialized && hasGsap && allCards.length && !prefersReducedMotion) {
+        allCards.forEach((c) => {
+          const p = c.closest('.reveal-item');
+          if (p) p.classList.add('is-visible');
+        });
+        if (hasScrollTrigger) {
+          window.gsap.fromTo(
+            allCards,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.05,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: allCards[0], start: 'top 90%', once: true }
+            }
+          );
+        }
+      }
+    }, { once: true });
   }
 
   /* 4. Remaining Editorial Reveal Elements (.reveal-item & .reveal-portrait) */
@@ -933,6 +974,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (heroVideo && db.heroVideo && db.heroVideo.remote_url) {
         heroVideo.setAttribute('data-remote-src', db.heroVideo.remote_url);
+      }
+      if (typeof window.ScrollTrigger !== 'undefined') {
+        window.ScrollTrigger.refresh();
       }
     });
   }
