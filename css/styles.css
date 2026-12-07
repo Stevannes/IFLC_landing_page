@@ -670,13 +670,51 @@ html.lenis body {
   background-color: #b91c1c;
 }
 
+/* Bottom Hero Bar Seamless Left-to-Right WELCOME Marquee */
+@keyframes welcomeMarqueeLTR {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.welcome-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.welcome-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: welcomeMarqueeLTR 22s linear infinite;
+}
+
+.welcome-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.welcome-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding-right: 2.25rem;
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ken-burns,
   .hero-elem-reveal,
   .hero-overlay-fade,
   .reveal-item,
   .reveal-portrait,
-  .iflc-pin-pulse {
+  .iflc-pin-pulse,
+  .welcome-marquee-track {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
