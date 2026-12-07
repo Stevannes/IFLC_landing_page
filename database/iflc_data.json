@@ -165,10 +165,29 @@
       "badge": "CABANG • BANTEN",
       "island": "jawa",
       "role": "Cabang IFLC",
-      "address": "IFLC Cabang Tangerang, Banten, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi ruang ibadah.",
+      "address": "IFLC Tangerang, Time Square Paramount Blok 82518-82718, Gading Serpong, Tangerang, Banten",
       "mapsUrl": "https://maps.app.goo.gl/D8M2tJA3k8jKEU4KA",
       "imagePath": "assets/images/iflc-tangerang.webp",
       "tzNote": "Waktu Indonesia Barat (WIB)",
+      "contactPhone": "+6281522574223",
+      "contactLabel": "Contact (Office Hour)",
+      "customSchedules": [
+        {
+          "session_label": "Sesi 1 • Ibadah Pagi",
+          "title": "Ibadah 1",
+          "time_range": "09:00 - 10:30 WIB"
+        },
+        {
+          "session_label": "Sesi 2 • Ibadah Siang",
+          "title": "Ibadah 2",
+          "time_range": "13:00 - 14:30 WIB"
+        },
+        {
+          "session_label": "Sekolah Minggu • Anak-Anak",
+          "title": "Kids",
+          "time_range": "09:00 - 10.00 WIB"
+        }
+      ],
       "x": 26.8,
       "y": 64.2,
       "isHq": false,

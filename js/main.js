@@ -665,7 +665,7 @@ let IFLC_BRANCHES = [
     badge: 'CABANG • BANTEN',
     island: 'jawa',
     role: 'Cabang IFLC',
-    address: 'IFLC Cabang Tangerang, Banten, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi ruang ibadah.',
+    address: 'IFLC Tangerang, Time Square Paramount Blok 82518-82718, Gading Serpong, Tangerang, Banten',
     mapsUrl: 'https://maps.app.goo.gl/D8M2tJA3k8jKEU4KA',
     tzNote: 'Waktu Indonesia Barat (WIB)',
     x: 26.8,

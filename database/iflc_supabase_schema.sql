@@ -17,6 +17,9 @@ CREATE TABLE IF NOT EXISTS public.branches (
   maps_url TEXT NOT NULL,
   image_path TEXT NOT NULL DEFAULT 'assets/images/iflc-vision-bg.webp',
   tz_note TEXT NOT NULL DEFAULT 'Waktu Indonesia Barat (WIB)',
+  contact_phone TEXT NOT NULL DEFAULT '0816-988-008',
+  contact_label TEXT NOT NULL DEFAULT 'Hotline Sekretariat',
+  custom_schedules JSONB,
   pos_x NUMERIC(5,2) NOT NULL,
   pos_y NUMERIC(5,2) NOT NULL,
   is_hq BOOLEAN NOT NULL DEFAULT FALSE,
@@ -148,7 +151,7 @@ VALUES
   ('batam', '06 / KEPULAUAN RIAU', 'Batam', 'Kepulauan Riau', 'CABANG • KEPULAUAN RIAU', 'sumatera', 'Cabang IFLC', 'IFLC Cabang Batam, Kepulauan Riau, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.', 'https://www.google.com/maps/search/?api=1&query=IFLC+Batam+Kepulauan+Riau', 'assets/images/iflc-vision-bg.webp', 'Waktu Indonesia Barat (WIB)', 22.6, 39.3, false, 'label-right', 6),
   ('singapura', '07 / INTERNASIONAL', 'Singapura', 'Singapura', 'CABANG • INTERNASIONAL', 'sumatera', 'Cabang IFLC', 'IFLC Cabang Internasional Singapura. Hubungi Hotline 0816-988-008 untuk jadwal & lokasi persekutuan setempat.', 'https://www.google.com/maps/search/?api=1&query=Singapore', 'assets/images/iflc-vision-bg.webp', 'Jadwal mengikuti WIB (SGT +1 Jam)', 22.1, 36.8, false, 'label-top', 7),
   ('lampung', '08 / LAMPUNG', 'Lampung', 'Lampung', 'CABANG • LAMPUNG', 'sumatera', 'Cabang IFLC', 'IFLC Cabang Lampung, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.', 'https://www.google.com/maps/search/?api=1&query=IFLC+Bandar+Lampung', 'assets/images/iflc-vision-bg.webp', 'Waktu Indonesia Barat (WIB)', 24.4, 58.6, false, 'label-left', 8),
-  ('tangerang', '09 / BANTEN', 'Tangerang', 'Banten', 'CABANG • BANTEN', 'jawa', 'Cabang IFLC', 'IFLC Cabang Tangerang, Banten, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi ruang ibadah.', 'https://maps.app.goo.gl/D8M2tJA3k8jKEU4KA', 'assets/images/iflc-tangerang.webp', 'Waktu Indonesia Barat (WIB)', 26.8, 64.2, false, 'label-bottom', 9),
+  ('tangerang', '09 / BANTEN', 'Tangerang', 'Banten', 'CABANG • BANTEN', 'jawa', 'Cabang IFLC', 'IFLC Tangerang, Time Square Paramount Blok 82518-82718, Gading Serpong, Tangerang, Banten', 'https://maps.app.goo.gl/D8M2tJA3k8jKEU4KA', 'assets/images/iflc-tangerang.webp', 'Waktu Indonesia Barat (WIB)', 26.8, 64.2, false, 'label-bottom', 9),
   ('tegal', '10 / JAWA TENGAH', 'Tegal', 'Jawa Tengah', 'CABANG • JAWA TENGAH', 'jawa', 'Cabang IFLC', 'IFLC Cabang Tegal, Jawa Tengah, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.', 'https://www.google.com/maps/search/?api=1&query=IFLC+Tegal+Jawa+Tengah', 'assets/images/iflc-vision-bg.webp', 'Waktu Indonesia Barat (WIB)', 32.2, 67.2, false, 'label-top', 10),
   ('semarang', '11 / JAWA TENGAH', 'Semarang', 'Jawa Tengah', 'CABANG • JAWA TENGAH', 'jawa', 'Cabang IFLC', 'IFLC Cabang Semarang, Jawa Tengah, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.', 'https://www.google.com/maps/search/?api=1&query=IFLC+Semarang+Jawa+Tengah', 'assets/images/iflc-vision-bg.webp', 'Waktu Indonesia Barat (WIB)', 34.4, 67.6, false, 'label-bottom', 11),
   ('surabaya', '12 / JAWA TIMUR', 'Surabaya', 'Jawa Timur', 'CABANG • JAWA TIMUR', 'jawa', 'Cabang IFLC', 'IFLC Cabang Surabaya, Jawa Timur, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.', 'https://www.google.com/maps/search/?api=1&query=IFLC+Surabaya+Jawa+Timur', 'assets/images/iflc-vision-bg.webp', 'Waktu Indonesia Barat (WIB)', 38.6, 68.7, false, 'label-top', 12)
