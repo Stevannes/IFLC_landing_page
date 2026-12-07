@@ -1,0 +1,78 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Lightweight Artisan launcher for C:\Users\Tecno\IFLC.
+ * Delegates commands to the sibling Laravel app (iflc-app) when available,
+ * or falls back to PHP's built-in development server on `serve`.
+ */
+
+$args = array_slice($argv ?? [], 1);
+$command = $args[0] ?? '';
+
+$laravelCandidates = [
+    dirname(__DIR__) . DIRECTORY_SEPARATOR . 'iflc-app',
+    'C:\\Users\\Tecno\\iflc-app',
+];
+
+$laravelDir = null;
+foreach ($laravelCandidates as $candidate) {
+    $hasAutoload = is_file($candidate . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php');
+    $hasBootstrap = is_file($candidate . DIRECTORY_SEPARATOR . 'bootstrap' . DIRECTORY_SEPARATOR . 'app.php');
+    if ($hasAutoload && $hasBootstrap) {
+        $laravelDir = $candidate;
+        break;
+    }
+}
+
+$forceStatic = in_array('--static', $args, true);
+if ($forceStatic) {
+    $args = array_values(array_filter($args, static fn (string $arg): bool => $arg !== '--static'));
+}
+
+if (!$forceStatic && $laravelDir !== null) {
+    chdir($laravelDir);
+    define('LARAVEL_START', microtime(true));
+
+    require $laravelDir . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
+    $app = require_once $laravelDir . DIRECTORY_SEPARATOR . 'bootstrap' . DIRECTORY_SEPARATOR . 'app.php';
+
+    $status = $app->handleCommand(new \Symfony\Component\Console\Input\ArgvInput());
+    exit($status);
+}
+
+if ($command === 'serve' || $command === '') {
+    $host = '127.0.0.1';
+    $port = '8000';
+
+    $count = count($args);
+    for ($i = 0; $i < $count; $i++) {
+        $arg = $args[$i];
+        if (str_starts_with($arg, '--host=')) {
+            $host = substr($arg, 7);
+        } elseif ($arg === '--host' && isset($args[$i + 1])) {
+            $host = $args[++$i];
+        } elseif (str_starts_with($arg, '--port=')) {
+            $port = substr($arg, 7);
+        } elseif ($arg === '--port' && isset($args[$i + 1])) {
+            $port = $args[++$i];
+        }
+    }
+
+    fwrite(STDOUT, "\n   INFO  Menjalankan website IFLC (mode statis) di [http://{$host}:{$port}].\n\n");
+    fwrite(STDOUT, "  Tekan Ctrl+C untuk menghentikan server\n\n");
+
+    $cmd = escapeshellarg(PHP_BINARY)
+        . ' -S '
+        . escapeshellarg("{$host}:{$port}")
+        . ' -t '
+        . escapeshellarg(__DIR__);
+
+    passthru($cmd, $exitCode);
+    exit((int) $exitCode);
+}
+
+fwrite(STDERR, "Aplikasi Laravel (iflc-app) tidak ditemukan; hanya perintah `php artisan serve` yang didukung di direktori statis ini.\n");
+exit(1);
