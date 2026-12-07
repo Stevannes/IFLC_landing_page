@@ -101,7 +101,7 @@
   <link rel="stylesheet" href="css/styles.css?v=20261207">
 </head>
 
-<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased" data-branch-url-template="kota/__SLUG__.html">
 
   <!-- Floating Transparent Header Over Hero Video (Transitions to White on Scroll) -->
   <header class="site-header fixed top-0 w-full z-50 transition-all duration-300" id="siteHeader">
@@ -338,23 +338,22 @@
                   Pontianak</h3>
                 <p class="font-body-sm text-[12px] text-on-surface-variant mb-3" id="branchInfoRole">Pusat &amp; Awal
                   Pelayanan IFLC (14 Feb 2014)</p>
-                <button
+                <a
                   class="inline-flex items-center gap-1 font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold hover:text-accent-dark transition-colors"
-                  onclick="openBranchDetailModal()" type="button">
-                  <span>Lihat Info Gereja &amp; Ibadah</span>
+                  href="kota/pontianak.html" id="branchInfoLink">
+                  <span>Lihat Halaman Kota</span>
                   <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
 
-          <!-- Interactive 12-City Directory Grid -->
+          <!-- Interactive 12-City Directory Grid (1 Page Per City) -->
           <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
             style="transition-delay: 200ms;">
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="pontianak" data-island="kalimantan" onclick="openBranchDetailModal('pontianak')"
-              type="button">
+              data-branch-id="pontianak" data-island="kalimantan" href="kota/pontianak.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">01 / PUSAT •
                   KALBAR</span>
@@ -362,13 +361,12 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Pusat IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="simpang-pangaal" data-island="kalimantan"
-              onclick="openBranchDetailModal('simpang-pangaal')" type="button">
+              data-branch-id="simpang-pangaal" data-island="kalimantan" href="kota/simpang-pangaal.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">02 / KALIMANTAN
                   BARAT</span>
@@ -376,12 +374,12 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="ringo" data-island="kalimantan" onclick="openBranchDetailModal('ringo')" type="button">
+              data-branch-id="ringo" data-island="kalimantan" href="kota/ringo.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">03 / KALIMANTAN
                   BARAT</span>
@@ -389,13 +387,12 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="palangkaraya" data-island="kalimantan" onclick="openBranchDetailModal('palangkaraya')"
-              type="button">
+              data-branch-id="palangkaraya" data-island="kalimantan" href="kota/palangkaraya.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">04 / KALIMANTAN
                   TENGAH</span>
@@ -403,12 +400,12 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="medan" data-island="sumatera" onclick="openBranchDetailModal('medan')" type="button">
+              data-branch-id="medan" data-island="sumatera" href="kota/medan.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">05 / SUMATERA
                   UTARA</span>
@@ -416,12 +413,12 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="batam" data-island="sumatera" onclick="openBranchDetailModal('batam')" type="button">
+              data-branch-id="batam" data-island="sumatera" href="kota/batam.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">06 / KEPULAUAN
                   RIAU</span>
@@ -429,13 +426,12 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="singapura" data-island="sumatera" onclick="openBranchDetailModal('singapura')"
-              type="button">
+              data-branch-id="singapura" data-island="sumatera" href="kota/singapura.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">07 /
                   INTERNASIONAL</span>
@@ -443,36 +439,36 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="lampung" data-island="sumatera" onclick="openBranchDetailModal('lampung')" type="button">
+              data-branch-id="lampung" data-island="sumatera" href="kota/lampung.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">08 / LAMPUNG</span>
                 <span class="font-headline-sm text-[20px] leading-7 block">Lampung</span>
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="tangerang" data-island="jawa" onclick="openBranchDetailModal('tangerang')" type="button">
+              data-branch-id="tangerang" data-island="jawa" href="kota/tangerang.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">09 / BANTEN</span>
                 <span class="font-headline-sm text-[20px] leading-7 block">Tangerang</span>
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="tegal" data-island="jawa" onclick="openBranchDetailModal('tegal')" type="button">
+              data-branch-id="tegal" data-island="jawa" href="kota/tegal.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">10 / JAWA
                   TENGAH</span>
@@ -480,12 +476,12 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="semarang" data-island="jawa" onclick="openBranchDetailModal('semarang')" type="button">
+              data-branch-id="semarang" data-island="jawa" href="kota/semarang.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">11 / JAWA
                   TENGAH</span>
@@ -493,12 +489,12 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
 
-            <button
+            <a
               class="branch-card text-left p-4 bg-white border border-outline-variant/60 hover:border-accent/60 transition-all flex items-center justify-between gap-3 group shadow-sm"
-              data-branch-id="surabaya" data-island="jawa" onclick="openBranchDetailModal('surabaya')" type="button">
+              data-branch-id="surabaya" data-island="jawa" href="kota/surabaya.html">
               <div>
                 <span class="branch-index font-label-sm text-label-sm uppercase text-accent block">12 / JAWA
                   TIMUR</span>
@@ -506,8 +502,8 @@
                 <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
               </div>
               <span
-                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">location_on</span>
-            </button>
+                class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
           </div>
         </div>
       </section>
@@ -1111,192 +1107,6 @@
             class="px-space-lg py-2.5 bg-accent text-white font-label-lg text-label-lg uppercase hover:bg-accent-dark transition-colors"
             onclick="closeStoryModal()" type="button">Tutup</button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Branch Detail Modal (Gereja, Ibadah, Persembahan) -->
-  <div aria-labelledby="branchModalTitle" aria-modal="true"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-md p-4 sm:p-margin"
-    data-lenis-prevent
-    id="branchDetailModal" onclick="closeBranchDetailModal()" role="dialog">
-    <div class="relative w-full max-w-lg flex flex-col items-end gap-2.5 sm:block max-h-[90vh]" data-lenis-prevent onclick="event.stopPropagation()">
-      <!-- Floating Close Button Outside Right-Top of Card -->
-      <button aria-label="Tutup detail cabang"
-        class="sm:absolute sm:top-0 sm:-right-14 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-accent text-on-surface hover:text-white shadow-xl backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 shrink-0"
-        onclick="closeBranchDetailModal()" type="button">
-        <span class="material-symbols-outlined text-[22px]">close</span>
-      </button>
-
-      <div
-        class="relative w-full rounded-3xl bg-white text-on-surface shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
-        data-lenis-prevent>
-        <div class="modal-scroll flex-1 min-h-0" data-lenis-prevent id="branchModalScrollBody">
-          <!-- Header Sanctuary Image -->
-          <div class="p-5 pb-0">
-            <div class="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#121214] shadow-md">
-              <img alt="Ruang Ibadah International Father's Love Church" class="w-full h-full object-cover"
-                src="assets/images/iflc-vision-bg.webp">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/25"></div>
-              <span
-                class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-accent/95 text-white font-label-sm text-[10px] font-semibold uppercase tracking-wider shadow"
-                id="branchModalBadge">
-                PUSAT • KALIMANTAN BARAT
-              </span>
-            </div>
-          </div>
-
-          <!-- Content & 3 Tabs -->
-          <div class="p-5 sm:p-6">
-        <div class="mb-5">
-          <h3 class="font-headline-sm text-[26px] leading-8 font-semibold text-on-surface" id="branchModalTitle">IFLC
-            Pontianak</h3>
-          <p class="font-body-sm text-[13px] text-on-surface-variant mt-0.5" id="branchModalSubtitle">Pusat &amp; Awal
-            Pelayanan IFLC (14 Feb 2014)</p>
-        </div>
-
-        <!-- 3-Tab Segmented Pill Bar: Gereja | Ibadah | Persembahan -->
-        <div class="grid grid-cols-3 rounded-full border border-outline-variant/90 bg-surface-container-low p-1 mb-6"
-          role="tablist">
-          <button aria-selected="true"
-            class="branch-tab-btn is-active rounded-full py-2.5 px-3 font-body-sm text-[13px] font-semibold text-center"
-            data-branch-tab="gereja" onclick="switchBranchTab('gereja')" role="tab" type="button">
-            Gereja
-          </button>
-          <button aria-selected="false"
-            class="branch-tab-btn rounded-full py-2.5 px-3 font-body-sm text-[13px] font-semibold text-center"
-            data-branch-tab="ibadah" onclick="switchBranchTab('ibadah')" role="tab" type="button">
-            Ibadah
-          </button>
-          <button aria-selected="false"
-            class="branch-tab-btn rounded-full py-2.5 px-3 font-body-sm text-[13px] font-semibold text-center"
-            data-branch-tab="persembahan" onclick="switchBranchTab('persembahan')" role="tab" type="button">
-            Persembahan
-          </button>
-        </div>
-
-        <!-- Tab 1: Gereja -->
-        <div class="branch-tab-panel" data-branch-panel="gereja" role="tabpanel">
-          <div class="flex items-start gap-3 mb-6">
-            <span class="material-symbols-outlined text-[22px] text-accent shrink-0 mt-0.5">location_on</span>
-            <p class="font-body-md text-[14px] leading-6 text-on-surface-variant" id="branchModalAddress">
-              IFLC Pontianak, Jl. Adisucipto KM 7,8 No. 4 (Belakang Apotek DS), Pontianak, Kalimantan Barat, Indonesia
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-sm"
-              href="https://maps.app.goo.gl/xhNEWJWj16o9fW4w9" id="branchModalMapsBtn" rel="noopener noreferrer"
-              target="_blank">
-              <span>Lihat Lokasi</span>
-              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
-            </a>
-
-            <a aria-label="WhatsApp Hotline IFLC"
-              class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/80 text-on-surface-variant hover:bg-accent hover:border-accent hover:text-white transition-colors flex items-center justify-center"
-              href="https://wa.me/62816988008" id="branchModalWaBtn" rel="noopener noreferrer" target="_blank"
-              title="WhatsApp Hotline IFLC (0816-988-008)">
-              <span class="material-symbols-outlined text-[19px]">chat</span>
-            </a>
-
-            <a aria-label="Instagram IFLC"
-              class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/80 text-on-surface-variant hover:bg-accent hover:border-accent hover:text-white transition-colors flex items-center justify-center"
-              href="https://www.instagram.com/iflc_pontianak/" rel="noopener noreferrer" target="_blank"
-              title="Instagram @iflc_pontianak">
-              <span class="material-symbols-outlined text-[19px]">photo_camera</span>
-            </a>
-
-            <a aria-label="YouTube IFLC Church"
-              class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/80 text-on-surface-variant hover:bg-accent hover:border-accent hover:text-white transition-colors flex items-center justify-center"
-              href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank"
-              title="YouTube @FATHERSLOVECHURCH">
-              <span class="material-symbols-outlined text-[20px]">play_arrow</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Tab 2: Ibadah (3 Sesi Ibadah Raya) -->
-        <div class="branch-tab-panel hidden" data-branch-panel="ibadah" role="tabpanel">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold">Ibadah Raya •
-              Setiap Minggu</span>
-            <span class="font-body-sm text-[12px] text-on-surface-variant" id="branchModalTzNote">Waktu Indonesia Barat
-              (WIB)</span>
-          </div>
-
-          <div class="flex flex-col gap-2.5 mb-5">
-            <div
-              class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/70">
-              <div>
-                <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 1
-                  • Ibadah Pagi</span>
-                <span class="font-headline-sm text-[17px] text-on-surface">Ibadah Raya 1</span>
-              </div>
-              <span
-                class="px-3 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">06:00
-                – 08:00 WIB</span>
-            </div>
-
-            <div
-              class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/70">
-              <div>
-                <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 2
-                  • Ibadah Siang</span>
-                <span class="font-headline-sm text-[17px] text-on-surface">Ibadah Raya 2</span>
-              </div>
-              <span
-                class="px-3 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">10:00
-                – 12:00 WIB</span>
-            </div>
-
-            <div
-              class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/70">
-              <div>
-                <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 3
-                  • Ibadah Sore &amp; Sekolah Minggu</span>
-                <span class="font-headline-sm text-[17px] text-on-surface">Ibadah Raya 3</span>
-              </div>
-              <span
-                class="px-3 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">17:00
-                – 19:00 WIB</span>
-            </div>
-          </div>
-
-          <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-accent-soft border border-accent-border text-accent hover:bg-accent hover:text-white font-body-sm text-[13px] font-semibold transition-colors"
-            href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
-            <span class="material-symbols-outlined text-[18px]">live_tv</span>
-            <span>Tonton Live Streaming di YouTube IFLC</span>
-          </a>
-        </div>
-
-        <!-- Tab 3: Persembahan -->
-        <div class="branch-tab-panel hidden" data-branch-panel="persembahan" role="tabpanel">
-          <div class="p-4 rounded-2xl bg-accent-soft/70 border border-accent-border/80 mb-4">
-            <span
-              class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block mb-1">Persembahan
-              &amp; Persepuluhan</span>
-            <p class="font-headline-sm text-[18px] text-on-surface mb-1.5" id="branchModalGivingBranch">IFLC Pontianak
-            </p>
-            <p class="font-body-sm text-[13px] leading-relaxed text-on-surface-variant italic">
-              "Hendaklah masing-masing memberikan menurut kerelaan hatinya, sebab Allah mengasihi orang yang memberi
-              dengan sukacita." — 2 Korintus 9:7
-            </p>
-          </div>
-
-          <p class="font-body-sm text-[13px] leading-relaxed text-on-surface-variant mb-5">
-            Untuk mendapatkan informasi nomor rekening resmi atau QRIS persembahan &amp; persepuluhan IFLC, silakan
-            hubungi Sekretariat resmi kami melalui Hotline WhatsApp di bawah ini.
-          </p>
-
-          <a class="w-full inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-sm"
-            href="https://wa.me/62816988008?text=Halo%20Sekretariat%20IFLC%2C%20saya%20ingin%20informasi%20persembahan"
-            id="branchModalGivingWaBtn" rel="noopener noreferrer" target="_blank">
-            <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
-            <span>Hubungi Sekretariat Persembahan (WA)</span>
-          </a>
-        </div>
-        </div>
-      </div>
       </div>
     </div>
   </div>

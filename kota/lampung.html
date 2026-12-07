@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="IFLC Lampung (Lampung) — Informasi alamat gereja, jadwal ibadah Minggu, dan persembahan International Father's Love Church.">
+  <title>IFLC Lampung — Cabang IFLC | International Father's Love Church</title>
+  <link rel="icon" type="image/png" href="../assets/images/iflc-logo.png">
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN & White-Primary + Crimson-Red-Secondary Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "accent": "#b91c1c",
+            "accent-dark": "#991b1b",
+            "accent-light": "#dc2626",
+            "accent-soft": "#fef2f2",
+            "accent-border": "#fecaca",
+            "on-surface-variant": "#4b5563",
+            "primary": "#18181b",
+            "outline-variant": "#e5e7eb",
+            "surface-container-lowest": "#ffffff",
+            "inverse-primary": "#fca5a5",
+            "background": "#ffffff",
+            "surface": "#ffffff",
+            "on-primary": "#ffffff",
+            "outline": "#9ca3af",
+            "surface-container": "#f3f4f6",
+            "surface-container-low": "#fafafa",
+            "on-surface": "#18181b",
+            "error-container": "#fee2e2",
+            "on-error-container": "#991b1b",
+            "primary-container": "#27272a",
+            "on-primary-container": "#e5e7eb",
+            "primary-fixed": "#fee2e2",
+            "on-primary-fixed": "#991b1b"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-xl": "4rem",
+            "space-xs": "0.25rem"
+          },
+          fontFamily: {
+            "title-lg": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "title-md": ["Inter", "sans-serif"],
+            "display-lg": ["Playfair Display", "serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "display-lg-mobile": ["Playfair Display", "serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "headline-md": ["Playfair Display", "serif"],
+            "headline-lg-mobile": ["Playfair Display", "serif"],
+            "headline-sm": ["Playfair Display", "serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Playfair Display", "serif"]
+          },
+          fontSize: {
+            "title-lg": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "label-sm": ["11px", { lineHeight: "16px", letterSpacing: "0.06em", fontWeight: "500" }],
+            "title-md": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }],
+            "display-lg": ["64px", { lineHeight: "72px", letterSpacing: "-0.02em", fontWeight: "400" }],
+            "body-lg": ["18px", { lineHeight: "28px", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["14px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }],
+            "display-lg-mobile": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "400" }],
+            "body-md": ["16px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "400" }],
+            "headline-md": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "400" }],
+            "headline-lg-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "400" }],
+            "headline-sm": ["24px", { lineHeight: "32px", letterSpacing: "-0.005em", fontWeight: "500" }],
+            "label-lg": ["12px", { lineHeight: "16px", letterSpacing: "0.08em", fontWeight: "600" }],
+            "headline-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.015em", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="../css/styles.css?v=20261207">
+</head>
+
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+
+  <!-- Floating Transparent Header Over Dark Banner (Transitions to White on Scroll) -->
+  <header class="site-header fixed top-0 w-full z-50 transition-all duration-300" id="siteHeader">
+    <div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter">
+      <a class="flex items-center gap-3 shrink-0" href="../index.html">
+        <span class="header-logo-wrap h-10 w-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300">
+          <img alt="Logo International Father's Love Church (IFLC)" class="h-full w-full object-contain"
+            src="../assets/images/iflc-logo.png">
+        </span>
+        <div class="flex flex-col">
+          <span
+            class="header-brand-title font-headline-sm text-headline-sm leading-tight tracking-tight font-semibold transition-colors duration-300">IFLC</span>
+          <span
+            class="header-brand-sub font-label-sm text-label-sm uppercase tracking-widest transition-colors duration-300">International
+            Father's Love Church</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-space-lg">
+        <a class="nav-link font-label-lg text-label-lg uppercase font-semibold transition-colors duration-300"
+          href="../index.html">Beranda</a>
+        <a class="nav-link font-label-lg text-label-lg uppercase font-semibold transition-colors duration-300"
+          href="../index.html#locations">Cabang</a>
+        <a class="nav-link font-label-lg text-label-lg uppercase font-semibold transition-colors duration-300"
+          href="../online-service.html">Online Service</a>
+      </nav>
+
+      <div class="flex items-center md:hidden gap-space-sm">
+        <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Buka menu navigasi"
+          class="header-mobile-btn p-2 transition-colors" id="mobileMenuBtn" onclick="toggleMobileMenu()" type="button">
+          <span class="material-symbols-outlined text-[24px]" id="mobileMenuIcon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden md:hidden bg-white border-b border-outline-variant px-margin py-space-md shadow-lg" id="mobileMenu">
+      <div class="flex flex-col gap-space-sm">
+        <a class="font-label-lg text-label-lg uppercase text-on-surface hover:text-accent font-semibold py-1 transition-colors"
+          href="../index.html" onclick="closeMobileMenu()">Beranda</a>
+        <a class="font-label-lg text-label-lg uppercase text-accent font-semibold py-1"
+          href="../index.html#locations" onclick="closeMobileMenu()">Cabang</a>
+        <a class="font-label-lg text-label-lg uppercase text-on-surface hover:text-accent font-semibold py-1 transition-colors"
+          href="../online-service.html" onclick="closeMobileMenu()">Online Service</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Atmospheric City Hero Banner -->
+    <section class="relative w-full overflow-hidden bg-[#121214] pt-28 pb-16 lg:pt-36 lg:pb-24" id="online-hero">
+      <div class="absolute inset-0 bg-cover bg-center opacity-40"
+        style="background-image: url('../assets/images/iflc-vision-bg.webp');"></div>
+      <div class="hero-vignette-overlay opacity-90"></div>
+      <div class="hero-tint-overlay"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-margin">
+        <div class="flex flex-wrap items-center gap-2 font-label-sm text-[11px] uppercase tracking-wider text-white/75 mb-5">
+          <a class="hover:text-white transition-colors" href="../index.html">Beranda</a>
+          <span>/</span>
+          <a class="hover:text-white transition-colors" href="../index.html#locations">Cabang IFLC</a>
+          <span>/</span>
+          <span class="text-inverse-primary font-semibold">Lampung</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div class="max-w-3xl">
+            <span
+              class="inline-block px-3.5 py-1.5 rounded-full bg-accent text-white font-label-sm text-[11px] font-semibold uppercase tracking-wider shadow mb-5">
+              CABANG • LAMPUNG
+            </span>
+
+            <h1
+              class="font-display-lg text-[42px] sm:text-[56px] lg:text-[64px] leading-[1.08] tracking-[-0.02em] text-white mb-4">
+              IFLC Lampung
+            </h1>
+
+            <p class="font-body-lg text-white/85 max-w-2xl">
+              Cabang IFLC • Lampung — Tempat persekutuan keluarga rohani, ibadah Minggu bersama, dan pelayanan kasih Bapa.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-lg"
+              href="https://www.google.com/maps/search/?api=1&amp;query=IFLC+Bandar+Lampung" rel="noopener noreferrer" target="_blank">
+              <span class="material-symbols-outlined text-[18px]">location_on</span>
+              <span>Lihat Lokasi</span>
+              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            </a>
+
+            <a class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-body-sm text-[13px] font-semibold backdrop-blur-md transition-colors"
+              href="../index.html#locations">
+              <span class="material-symbols-outlined text-[17px]">arrow_back</span>
+              <span>Semua Kota</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dedicated City Detail Page (Gereja, Ibadah, Persembahan) -->
+    <section class="w-full bg-surface-container-low py-14 lg:py-20 border-b border-outline-variant/60" id="branchPageCard">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left Column: Sanctuary Visual + Interactive 3-Tab Card (Gereja | Ibadah | Persembahan) -->
+          <div class="lg:col-span-7 rounded-3xl bg-white border border-outline-variant/80 shadow-xl overflow-hidden">
+            <div class="p-5 sm:p-6 pb-0">
+              <div class="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#121214] shadow-md">
+                <img alt="Ruang Ibadah IFLC Lampung" class="w-full h-full object-cover"
+                  src="../assets/images/iflc-vision-bg.webp">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25"></div>
+                <span
+                  class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-accent/95 text-white font-label-sm text-[10px] font-semibold uppercase tracking-wider shadow">
+                  CABANG • LAMPUNG
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <div class="mb-6">
+                <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold block mb-1">08 / LAMPUNG</span>
+                <h2 class="font-headline-md text-[28px] sm:text-[34px] leading-tight text-on-surface">IFLC Lampung</h2>
+                <p class="font-body-sm text-[14px] text-on-surface-variant mt-1">Cabang IFLC • Lampung</p>
+              </div>
+
+              <!-- 3-Tab Segmented Pill Bar: Gereja | Ibadah | Persembahan -->
+              <div class="grid grid-cols-3 rounded-full border border-outline-variant/90 bg-surface-container-low p-1 mb-7"
+                role="tablist">
+                <button aria-selected="true"
+                  class="branch-tab-btn is-active rounded-full py-2.5 px-3 font-body-sm text-[13px] font-semibold text-center"
+                  data-branch-tab="gereja" onclick="switchBranchTab('gereja')" role="tab" type="button">
+                  Gereja
+                </button>
+                <button aria-selected="false"
+                  class="branch-tab-btn rounded-full py-2.5 px-3 font-body-sm text-[13px] font-semibold text-center"
+                  data-branch-tab="ibadah" onclick="switchBranchTab('ibadah')" role="tab" type="button">
+                  Ibadah
+                </button>
+                <button aria-selected="false"
+                  class="branch-tab-btn rounded-full py-2.5 px-3 font-body-sm text-[13px] font-semibold text-center"
+                  data-branch-tab="persembahan" onclick="switchBranchTab('persembahan')" role="tab" type="button">
+                  Persembahan
+                </button>
+              </div>
+
+              <!-- Tab 1: Gereja -->
+              <div class="branch-tab-panel" data-branch-panel="gereja" role="tabpanel">
+                <div class="p-4 sm:p-5 rounded-2xl bg-surface-container-low border border-outline-variant/70 mb-6">
+                  <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-[22px] text-accent shrink-0 mt-0.5">location_on</span>
+                    <div>
+                      <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block mb-1">Alamat &amp; Lokasi Gereja</span>
+                      <p class="font-body-md text-[15px] leading-6 text-on-surface-variant">IFLC Cabang Lampung, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi lokasi ibadah.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-sm"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=IFLC+Bandar+Lampung" rel="noopener noreferrer" target="_blank">
+                    <span>Lihat Lokasi</span>
+                    <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                  </a>
+
+                  <a aria-label="WhatsApp Hotline IFLC Lampung"
+                    class="w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant/80 text-on-surface-variant hover:bg-accent hover:border-accent hover:text-white transition-colors flex items-center justify-center"
+                    href="https://wa.me/62816988008?text=Halo%20IFLC%2C%20saya%20ingin%20informasi%20gereja%20%26%20ibadah%20IFLC%20Lampung" rel="noopener noreferrer" target="_blank"
+                    title="WhatsApp Hotline IFLC (0816-988-008)">
+                    <span class="material-symbols-outlined text-[20px]">chat</span>
+                  </a>
+
+                  <a aria-label="Instagram IFLC"
+                    class="w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant/80 text-on-surface-variant hover:bg-accent hover:border-accent hover:text-white transition-colors flex items-center justify-center"
+                    href="https://www.instagram.com/iflc_pontianak/" rel="noopener noreferrer" target="_blank"
+                    title="Instagram @iflc_pontianak">
+                    <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+                  </a>
+
+                  <a aria-label="YouTube IFLC Church"
+                    class="w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant/80 text-on-surface-variant hover:bg-accent hover:border-accent hover:text-white transition-colors flex items-center justify-center"
+                    href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank"
+                    title="YouTube @FATHERSLOVECHURCH">
+                    <span class="material-symbols-outlined text-[21px]">play_arrow</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Tab 2: Ibadah -->
+              <div class="branch-tab-panel hidden" data-branch-panel="ibadah" role="tabpanel">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold">Ibadah Raya • Setiap Minggu</span>
+                  <span class="font-body-sm text-[12px] text-on-surface-variant">Waktu Indonesia Barat (WIB)</span>
+                </div>
+
+                <div class="flex flex-col gap-3 mb-6">
+                  <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
+                    <div>
+                      <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 1 • Ibadah Pagi</span>
+                      <span class="font-headline-sm text-[18px] text-on-surface">Ibadah Raya 1</span>
+                    </div>
+                    <span class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">06:00 – 08:00 WIB</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
+                    <div>
+                      <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 2 • Ibadah Siang</span>
+                      <span class="font-headline-sm text-[18px] text-on-surface">Ibadah Raya 2</span>
+                    </div>
+                    <span class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">10:00 – 12:00 WIB</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
+                    <div>
+                      <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 3 • Ibadah Sore &amp; Sekolah Minggu</span>
+                      <span class="font-headline-sm text-[18px] text-on-surface">Ibadah Raya 3</span>
+                    </div>
+                    <span class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">17:00 – 19:00 WIB</span>
+                  </div>
+                </div>
+
+                <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent-soft border border-accent-border text-accent hover:bg-accent hover:text-white font-body-sm text-[13px] font-semibold transition-colors"
+                  href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
+                  <span class="material-symbols-outlined text-[18px]">live_tv</span>
+                  <span>Tonton Live Streaming di YouTube IFLC</span>
+                </a>
+              </div>
+
+              <!-- Tab 3: Persembahan -->
+              <div class="branch-tab-panel hidden" data-branch-panel="persembahan" role="tabpanel">
+                <div class="p-5 rounded-2xl bg-accent-soft/70 border border-accent-border/80 mb-5">
+                  <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block mb-1">Persembahan &amp; Persepuluhan</span>
+                  <p class="font-headline-sm text-[20px] text-on-surface mb-2">IFLC Lampung</p>
+                  <p class="font-body-sm text-[13px] leading-relaxed text-on-surface-variant italic">
+                    "Hendaklah masing-masing memberikan menurut kerelaan hatinya, sebab Allah mengasihi orang yang memberi dengan sukacita." — 2 Korintus 9:7
+                  </p>
+                </div>
+
+                <p class="font-body-sm text-[14px] leading-relaxed text-on-surface-variant mb-6">
+                  Untuk mendapatkan informasi nomor rekening resmi atau QRIS persembahan &amp; persepuluhan IFLC Lampung, silakan hubungi Sekretariat resmi kami melalui Hotline WhatsApp di bawah ini.
+                </p>
+
+                <a class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-sm"
+                  href="https://wa.me/62816988008?text=Halo%20Sekretariat%20IFLC%2C%20saya%20ingin%20informasi%20rekening%2FQRIS%20persembahan%20untuk%20IFLC%20Lampung" rel="noopener noreferrer" target="_blank">
+                  <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+                  <span>Hubungi Sekretariat Persembahan (WA)</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Quick Summary & Companion Actions -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="rounded-3xl bg-white border border-outline-variant/80 p-6 sm:p-7 shadow-md">
+              <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold block mb-1">Ringkasan Cabang</span>
+              <h3 class="font-headline-sm text-[24px] text-on-surface mb-5">Info Cepat IFLC Lampung</h3>
+
+              <dl class="flex flex-col gap-4 text-[14px]">
+                <div class="flex items-start justify-between gap-4 pb-3 border-b border-outline-variant/60">
+                  <dt class="text-on-surface-variant">Status Pelayanan</dt>
+                  <dd class="font-semibold text-on-surface text-right">Cabang IFLC</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4 pb-3 border-b border-outline-variant/60">
+                  <dt class="text-on-surface-variant">Wilayah</dt>
+                  <dd class="font-semibold text-on-surface text-right">Lampung</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4 pb-3 border-b border-outline-variant/60">
+                  <dt class="text-on-surface-variant">Zona Waktu</dt>
+                  <dd class="font-semibold text-on-surface text-right">Waktu Indonesia Barat (WIB)</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4 pb-3 border-b border-outline-variant/60">
+                  <dt class="text-on-surface-variant">Ibadah Minggu</dt>
+                  <dd class="font-semibold text-accent text-right">06:00 • 10:00 • 17:00 WIB</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-on-surface-variant">Hotline Sekretariat</dt>
+                  <dd class="font-semibold text-on-surface text-right">0816-988-008</dd>
+                </div>
+              </dl>
+
+              <div class="mt-6 flex flex-col gap-2.5">
+                <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-sm"
+                  href="https://wa.me/62816988008?text=Halo%20IFLC%2C%20saya%20ingin%20informasi%20gereja%20%26%20ibadah%20IFLC%20Lampung" rel="noopener noreferrer" target="_blank">
+                  <span class="material-symbols-outlined text-[18px]">chat</span>
+                  <span>Chat Sekretariat IFLC (WA)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-[#160b0c] text-white p-6 sm:p-7 border border-accent-dark/50 shadow-md">
+              <span class="font-label-sm text-[10px] uppercase tracking-wider text-inverse-primary font-semibold block mb-2">TERHUBUNG ONLINE</span>
+              <h3 class="font-headline-sm text-[22px] text-white mb-2">Online Service IFLC</h3>
+              <p class="font-body-sm text-[13px] text-white/80 leading-relaxed mb-5">
+                Ikuti juga <strong>Morning Blessing</strong> (Senin – Sabtu, 05:00 WIB) dan <strong>Thoms Ngopi Bareng</strong> (Senin &amp; Jumat, 19:00 WIB) live di YouTube &amp; Zoom.
+              </p>
+              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent hover:bg-accent-light text-white font-body-sm text-[13px] font-semibold transition-colors"
+                href="../online-service.html">
+                <span>Buka Halaman Online Service</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Directory Strip for All Other Cities -->
+    <section class="w-full bg-white py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-label-lg text-label-lg uppercase text-accent block mb-space-xs">JARINGAN PELAYANAN IFLC</span>
+            <h2 class="font-headline-md text-[28px] sm:text-[34px] text-on-surface">Jelajahi Kota Lainnya</h2>
+          </div>
+          <a class="inline-flex items-center gap-1.5 font-label-sm text-[12px] uppercase tracking-wider text-accent font-semibold hover:text-accent-dark transition-colors"
+            href="../index.html#locations">
+            <span class="material-symbols-outlined text-[16px]">map</span>
+            <span>Lihat Peta Interaktif 12 Kota</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="pontianak.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">01 / PUSAT • KALBAR</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Pontianak</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Pusat IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="simpang-pangaal.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">02 / KALIMANTAN BARAT</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Simpang Pangaal</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="ringo.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">03 / KALIMANTAN BARAT</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Ringo</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="palangkaraya.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">04 / KALIMANTAN TENGAH</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Palangkaraya</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="medan.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">05 / SUMATERA UTARA</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Medan</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="singapura.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">07 / INTERNASIONAL</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Singapura</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="batam.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">06 / KEPULAUAN RIAU</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Batam</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm is-active bg-accent text-white border-accent" href="lampung.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-white/85">08 / LAMPUNG</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Lampung</span>
+              <span class="branch-meta font-body-sm text-[12px] text-white/80">Sedang Dibuka</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-white">check_circle</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="tangerang.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">09 / BANTEN</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Tangerang</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="tegal.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">10 / JAWA TENGAH</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Tegal</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="semarang.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">11 / JAWA TENGAH</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Semarang</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="surabaya.html">
+            <div>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">12 / JAWA TIMUR</span>
+              <span class="font-headline-sm text-[19px] leading-7 block">Surabaya</span>
+              <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
+            </div>
+            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deep Crimson Footer -->
+  <footer class="w-full bg-accent-dark text-white py-space-xl" id="footer">
+    <div class="max-w-7xl mx-auto px-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg pb-space-lg">
+        <div class="md:col-span-5 flex flex-col gap-space-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white p-1.5 flex items-center justify-center shadow-sm shrink-0">
+              <img alt="Logo IFLC" class="w-full h-full object-contain" src="../assets/images/iflc-logo.png">
+            </div>
+            <span class="font-headline-sm text-headline-sm text-white">IFLC</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-white/80 max-w-sm">International Father's Love Church. Didirikan 14 Februari 2014 oleh Pdm. Thomas Candra Susento, S.Th. — melayani mujizat, kesembuhan ilahi, dan pewartaan Injil bagi bangsa-bangsa.</p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-space-xs">
+          <span class="font-label-lg text-label-lg uppercase text-white mb-space-xs">CABANG LAMPUNG</span>
+          <p class="font-body-sm text-body-sm text-white/80">Cabang IFLC • Lampung</p>
+          <p class="font-body-sm text-body-sm text-white/80 mt-space-xs">Ibadah 1: 06:00 – 08:00 WIB<br>Ibadah 2: 10:00 – 12:00 WIB<br>Ibadah 3: 17:00 – 19:00 WIB</p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-space-xs">
+          <span class="font-label-lg text-label-lg uppercase text-white mb-space-xs">NAVIGASI</span>
+          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors" href="../index.html">Beranda</a>
+          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors" href="../index.html#locations">Cabang IFLC</a>
+          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors" href="../online-service.html">Online Service</a>
+          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors" href="../index.html#events">Acara</a>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-space-xs">
+          <span class="font-label-lg text-label-lg uppercase text-white mb-space-xs">KANAL RESMI</span>
+          <div class="flex items-center gap-space-md">
+            <a aria-label="YouTube IFLC (@FATHERSLOVECHURCH)" class="text-white/80 hover:text-white transition-colors"
+              href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
+              <span class="material-symbols-outlined text-[20px]">play_circle</span>
+            </a>
+            <a aria-label="Instagram @iflc_pontianak" class="text-white/80 hover:text-white transition-colors"
+              href="https://www.instagram.com/iflc_pontianak/" rel="noopener noreferrer" target="_blank">
+              <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="pt-space-lg border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm uppercase text-white/75">
+        <span>© 2025 INTERNATIONAL FATHER'S LOVE CHURCH. HAK CIPTA DILINDUNGI.</span>
+        <span>SOLUS CHRISTUS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lenis Smooth Scroll, GSAP + ScrollTrigger, and Motion -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import { animate, inView, hover, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm';
+    window.Motion = { animate, inView, hover, stagger };
+    window.dispatchEvent(new CustomEvent('iflc:motion-ready'));
+  </script>
+  <script src="../js/db-config.js?v=20261207"></script>
+  <script src="../js/main.js?v=20261207"></script>
+</body>
+
+</html>

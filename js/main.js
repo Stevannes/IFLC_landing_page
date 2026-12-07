@@ -145,7 +145,7 @@ document.addEventListener('keydown', (event) => {
     closeSermonModal();
     closeVisitModal();
     closeStoryModal();
-    closeBranchDetailModal();
+    if (typeof closeBranchDetailModal === 'function') closeBranchDetailModal();
     closeMobileMenu();
   }
 });
@@ -738,6 +738,14 @@ function closeBranchInfoCard() {
   setActiveBranch(null);
 }
 
+function getBranchPageUrl(branchId) {
+  const template = document.body?.getAttribute('data-branch-url-template');
+  if (template) {
+    return template.replace('__SLUG__', encodeURIComponent(branchId));
+  }
+  return `kota/${encodeURIComponent(branchId)}.html`;
+}
+
 /* Clicking a city pin on the map highlights & scrolls smoothly to its directory card */
 function focusBranch(branchId) {
   const branch = IFLC_BRANCHES.find((b) => b.id === branchId);
@@ -754,10 +762,12 @@ function focusBranch(branchId) {
   const regionEl = document.getElementById('branchInfoRegion');
   const titleEl = document.getElementById('branchInfoTitle');
   const roleEl = document.getElementById('branchInfoRole');
+  const linkEl = document.getElementById('branchInfoLink');
 
   if (regionEl) regionEl.textContent = branch.region;
   if (titleEl) titleEl.textContent = `IFLC ${branch.name}`;
   if (roleEl) roleEl.textContent = branch.role;
+  if (linkEl) linkEl.href = getBranchPageUrl(branch.id);
   if (infoCard) infoCard.classList.remove('hidden');
 
   if (targetCard) {
@@ -775,48 +785,11 @@ function focusBranch(branchId) {
   }
 }
 
-/* Clicking a branch card opens the 3-tab detail modal (Gereja, Ibadah, Persembahan) */
+/* Dedicated city page navigation & interactive tab switcher (Gereja | Ibadah | Persembahan) */
 function openBranchDetailModal(branchId) {
-  const branch = IFLC_BRANCHES.find((b) => b.id === (branchId || activeBranchId));
-  if (!branch) return;
-
-  setActiveBranch(branch.id);
-
-  const modal = document.getElementById('branchDetailModal');
-  if (!modal) return;
-
-  const badgeEl = document.getElementById('branchModalBadge');
-  const titleEl = document.getElementById('branchModalTitle');
-  const subtitleEl = document.getElementById('branchModalSubtitle');
-  const addressEl = document.getElementById('branchModalAddress');
-  const mapsBtn = document.getElementById('branchModalMapsBtn');
-  const waBtn = document.getElementById('branchModalWaBtn');
-  const tzNoteEl = document.getElementById('branchModalTzNote');
-  const givingTitleEl = document.getElementById('branchModalGivingBranch');
-  const givingWaBtn = document.getElementById('branchModalGivingWaBtn');
-
-  if (badgeEl) badgeEl.textContent = branch.badge;
-  if (titleEl) titleEl.textContent = `IFLC ${branch.name}`;
-  if (subtitleEl) subtitleEl.textContent = branch.role;
-  if (addressEl) addressEl.textContent = branch.address;
-  if (mapsBtn) mapsBtn.href = branch.mapsUrl;
-  if (waBtn) {
-    waBtn.href = `https://wa.me/62816988008?text=${encodeURIComponent(`Halo IFLC, saya ingin informasi gereja & ibadah IFLC ${branch.name}`)}`;
-  }
-  if (tzNoteEl) tzNoteEl.textContent = branch.tzNote;
-  if (givingTitleEl) givingTitleEl.textContent = `IFLC ${branch.name}`;
-  if (givingWaBtn) {
-    givingWaBtn.href = `https://wa.me/62816988008?text=${encodeURIComponent(`Halo Sekretariat IFLC, saya ingin informasi rekening/QRIS persembahan untuk IFLC ${branch.name}`)}`;
-  }
-
-  switchBranchTab('gereja');
-
-  const scrollBody = document.getElementById('branchModalScrollBody');
-  if (scrollBody) scrollBody.scrollTop = 0;
-
-  modal.classList.remove('hidden');
-  modal.classList.add('flex', 'modal-open');
-  setBodyScrollLock(true);
+  const targetId = branchId || activeBranchId;
+  if (!targetId) return;
+  window.location.href = getBranchPageUrl(targetId);
 }
 
 function closeBranchDetailModal() {
@@ -828,13 +801,13 @@ function closeBranchDetailModal() {
 }
 
 function switchBranchTab(tabName) {
-  document.querySelectorAll('#branchDetailModal .branch-tab-btn').forEach((btn) => {
+  document.querySelectorAll('.branch-tab-btn').forEach((btn) => {
     const isActive = btn.getAttribute('data-branch-tab') === tabName;
     btn.classList.toggle('is-active', isActive);
     btn.setAttribute('aria-selected', String(isActive));
   });
 
-  document.querySelectorAll('#branchDetailModal .branch-tab-panel').forEach((panel) => {
+  document.querySelectorAll('.branch-tab-panel').forEach((panel) => {
     const isMatch = panel.getAttribute('data-branch-panel') === tabName;
     panel.classList.toggle('hidden', !isMatch);
   });
