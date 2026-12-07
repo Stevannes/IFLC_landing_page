@@ -666,7 +666,7 @@ let IFLC_BRANCHES = [
     island: 'jawa',
     role: 'Cabang IFLC',
     address: 'IFLC Cabang Tangerang, Banten, Indonesia. Hubungi Hotline 0816-988-008 untuk informasi ruang ibadah.',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=IFLC+Tangerang+Banten',
+    mapsUrl: 'https://maps.app.goo.gl/D8M2tJA3k8jKEU4KA',
     tzNote: 'Waktu Indonesia Barat (WIB)',
     x: 26.8,
     y: 64.2,
