@@ -132,8 +132,31 @@
     }
     .cd-surface {
       background:
-        radial-gradient(circle at center, transparent 19%, rgba(15, 23, 42, 0.08) 20%, transparent 21%, transparent 45%, rgba(255, 255, 255, 0.55) 46%, transparent 47%, transparent 72%, rgba(2, 132, 199, 0.14) 73%, transparent 74%),
-        conic-gradient(from 15deg, #bae6fd 0deg, #ffffff 42deg, #cbd5e1 95deg, #e0f2fe 152deg, #38bdf8 212deg, #f8fafc 272deg, #7dd3fc 322deg, #bae6fd 360deg);
+        repeating-radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.045) 0px,
+          rgba(255, 255, 255, 0.045) 1px,
+          rgba(0, 0, 0, 0.28) 2px,
+          transparent 4px
+        ),
+        conic-gradient(
+          from 25deg,
+          #050608 0deg,
+          #141720 26deg,
+          rgba(255, 255, 255, 0.28) 45deg,
+          #2a3140 58deg,
+          #090b10 86deg,
+          #050608 180deg,
+          #161a24 206deg,
+          rgba(255, 255, 255, 0.24) 225deg,
+          #282f3d 238deg,
+          #090b10 266deg,
+          #050608 360deg
+        );
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 0 26px rgba(0, 0, 0, 0.92),
+        0 18px 36px rgba(2, 6, 23, 0.35);
     }
     .group:hover .mini-cd-spin {
       animation: spinSlow 6s linear infinite;
@@ -297,32 +320,32 @@
       <div class="max-w-7xl mx-auto px-6">
         <div class="bg-white rounded-xl border border-primary-fixed shadow-[0_12px_32px_rgba(2,132,199,0.08)] p-8 md:p-12 lg:p-16 fade-up-element">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <!-- Sisi Kiri: Visual Sampul Album & Piringan CD Berputar -->
+            <!-- Sisi Kiri: Visual Sampul Album & Piringan Vinyl/CD Hitam Mengkilap -->
             <div class="lg:col-span-5 flex justify-center py-4">
-              <div class="relative w-56 h-56 sm:w-64 sm:h-64 -translate-x-10 sm:-translate-x-12 flex items-center">
-                <!-- Piringan CD Bulat Asli Berputar di Sebelah Kanan -->
-                <div class="animate-spin-disc cd-surface absolute left-[46%] w-52 h-52 sm:w-60 sm:h-60 rounded-full border border-sky-300/80 shadow-xl flex items-center justify-center" id="spinning-cd" style="border-radius: 9999px;">
-                  <!-- Garis Alur Piringan CD -->
-                  <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-slate-900/10 flex items-center justify-center" style="border-radius: 9999px;">
-                    <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full border border-slate-900/10 flex items-center justify-center relative" style="border-radius: 9999px;">
-                      <!-- Penanda putaran tipis agar rotasi CD terlihat jelas -->
-                      <span class="absolute top-1.5 w-2 h-2 rounded-full bg-primary/70" style="border-radius: 9999px;"></span>
-                      <!-- Label Tengah CD Hitam -->
-                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-on-surface text-white flex flex-col items-center justify-center text-center p-2 border-4 border-white shadow-inner" style="border-radius: 9999px;">
-                        <span class="font-label-sm text-label-sm tracking-widest">IFLC</span>
-                        <span class="font-label-sm text-label-sm opacity-75">2025</span>
-                        <div class="w-3.5 h-3.5 rounded-full bg-white ring-2 ring-sky-200 mt-1" style="border-radius: 9999px;"></div>
+              <div class="relative w-44 h-44 sm:w-64 sm:h-64 lg:w-60 lg:h-60 xl:w-64 xl:h-64 -translate-x-10 sm:-translate-x-16 lg:-translate-x-14 flex items-center">
+                <!-- Piringan Vinyl/CD Hitam Mengkilap Ukuran Besar di Sebelah Kanan (ala Music Kit) -->
+                <div class="animate-spin-disc cd-surface absolute left-[50%] w-40 h-40 sm:w-[244px] sm:h-[244px] lg:w-[228px] lg:h-[228px] xl:w-[244px] xl:h-[244px] rounded-full border border-slate-700/80 flex items-center justify-center" id="spinning-cd" style="border-radius: 9999px;">
+                  <!-- Alur Kilau Vinyl Luar -->
+                  <div class="w-32 h-32 sm:w-48 sm:h-48 rounded-full border border-white/10 flex items-center justify-center" style="border-radius: 9999px;">
+                    <div class="w-24 h-24 sm:w-36 sm:h-36 rounded-full border border-white/10 flex items-center justify-center relative" style="border-radius: 9999px;">
+                      <!-- Penanda putaran tipis -->
+                      <span class="absolute top-2 w-1.5 h-1.5 rounded-full bg-white/40" style="border-radius: 9999px;"></span>
+                      <!-- Label Tengah Vinyl -->
+                      <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#0ea5e9] via-[#0284c7] to-[#0369a1] text-white flex flex-col items-center justify-center text-center p-2 border-2 border-slate-900 shadow-inner" style="border-radius: 9999px;">
+                        <span class="font-label-sm text-[9px] sm:text-[11px] tracking-widest font-semibold">IFLC</span>
+                        <span class="font-label-sm text-[9px] sm:text-[10px] opacity-85">2025</span>
+                        <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white ring-2 ring-slate-900/60 mt-1" style="border-radius: 9999px;"></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Sampul Album Persegi di Depan -->
-                <div class="relative z-10 w-56 h-56 sm:w-64 sm:h-64 rounded-xl overflow-hidden shadow-2xl border border-outline-variant bg-on-surface">
+                <!-- Sampul Album Persegi di Depan (Bayangan Tegas ke Kanan di Atas CD) -->
+                <div class="relative z-10 w-44 h-44 sm:w-64 sm:h-64 lg:w-60 lg:h-60 xl:w-64 xl:h-64 rounded-lg overflow-hidden shadow-[14px_0_28px_rgba(0,0,0,0.45)] border border-slate-900/20 bg-on-surface">
                   <img alt="Pujian IFLC - Dalam Pelukan Kasih Bapa" class="w-full h-full object-cover" src="assets/images/album-embrace.png">
-                  <div class="absolute inset-0 bg-gradient-to-t from-on-surface/85 via-transparent to-transparent flex flex-col justify-end p-5">
+                  <div class="absolute inset-0 bg-gradient-to-t from-on-surface/85 via-transparent to-transparent flex flex-col justify-end p-4 sm:p-5">
                     <span class="font-label-sm text-label-sm text-white/80 tracking-widest">PUJIAN IFLC</span>
-                    <p class="font-headline-sm text-headline-sm text-white">Dalam Pelukan Kasih Bapa</p>
+                    <p class="font-headline-sm text-lg sm:text-headline-sm text-white leading-snug">Dalam Pelukan Kasih Bapa</p>
                   </div>
                 </div>
               </div>
@@ -493,9 +516,9 @@
           <!-- Kartu 1 -->
           <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm">
             <div class="relative mb-5">
-              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-sky-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-4 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
-                <div class="w-8 h-8 rounded-full bg-on-surface border-2 border-white flex items-center justify-center" style="border-radius: 9999px;">
-                  <div class="w-2 h-2 rounded-full bg-white" style="border-radius: 9999px;"></div>
+              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-slate-700/80 opacity-0 group-hover:opacity-100 group-hover:translate-x-5 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
+                <div class="w-11 h-11 rounded-full bg-primary border-2 border-slate-900 flex items-center justify-center" style="border-radius: 9999px;">
+                  <div class="w-2.5 h-2.5 rounded-full bg-white" style="border-radius: 9999px;"></div>
                 </div>
               </div>
               <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
@@ -516,9 +539,9 @@
           <!-- Kartu 2 -->
           <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm">
             <div class="relative mb-5">
-              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-sky-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-4 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
-                <div class="w-8 h-8 rounded-full bg-on-surface border-2 border-white flex items-center justify-center" style="border-radius: 9999px;">
-                  <div class="w-2 h-2 rounded-full bg-white" style="border-radius: 9999px;"></div>
+              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-slate-700/80 opacity-0 group-hover:opacity-100 group-hover:translate-x-5 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
+                <div class="w-11 h-11 rounded-full bg-primary border-2 border-slate-900 flex items-center justify-center" style="border-radius: 9999px;">
+                  <div class="w-2.5 h-2.5 rounded-full bg-white" style="border-radius: 9999px;"></div>
                 </div>
               </div>
               <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
@@ -539,9 +562,9 @@
           <!-- Kartu 3 -->
           <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm">
             <div class="relative mb-5">
-              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-sky-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-4 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
-                <div class="w-8 h-8 rounded-full bg-on-surface border-2 border-white flex items-center justify-center" style="border-radius: 9999px;">
-                  <div class="w-2 h-2 rounded-full bg-white" style="border-radius: 9999px;"></div>
+              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-slate-700/80 opacity-0 group-hover:opacity-100 group-hover:translate-x-5 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
+                <div class="w-11 h-11 rounded-full bg-primary border-2 border-slate-900 flex items-center justify-center" style="border-radius: 9999px;">
+                  <div class="w-2.5 h-2.5 rounded-full bg-white" style="border-radius: 9999px;"></div>
                 </div>
               </div>
               <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
