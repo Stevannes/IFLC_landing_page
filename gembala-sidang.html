@@ -323,8 +323,8 @@
             <!-- Sisi Kiri: Visual Sampul Lagu Yesus Setia & Vinyl/CD Hitam Mengkilap Ukuran Besar -->
             <div class="lg:col-span-6 flex justify-center py-4">
               <div class="relative w-44 h-44 sm:w-72 sm:h-72 lg:w-[268px] lg:h-[268px] xl:w-[300px] xl:h-[300px] -translate-x-10 sm:-translate-x-20 lg:-translate-x-16 xl:-translate-x-20 flex items-center">
-                <!-- Piringan Vinyl/CD Hitam Mengkilap Murni Ukuran Besar ala Music Kit -->
-                <div class="animate-spin-disc cd-surface absolute left-[48%] w-[168px] h-[168px] sm:w-[276px] sm:h-[276px] lg:w-[258px] lg:h-[258px] xl:w-[288px] xl:h-[288px] rounded-full border border-neutral-800 flex items-center justify-center" id="spinning-cd" style="border-radius: 9999px;">
+                <!-- Piringan Vinyl/CD Hitam Mengkilap Murni Ukuran Besar ala Music Kit (Awal Jeda/Pause) -->
+                <div class="animate-spin-disc paused cd-surface absolute left-[48%] w-[168px] h-[168px] sm:w-[276px] sm:h-[276px] lg:w-[258px] lg:h-[258px] xl:w-[288px] xl:h-[288px] rounded-full border border-neutral-800 flex items-center justify-center" id="spinning-cd" style="border-radius: 9999px;">
                   <!-- Alur Kilau Vinyl Luar -->
                   <div class="w-[136px] h-[136px] sm:w-56 sm:h-56 lg:w-52 lg:h-52 xl:w-56 xl:h-56 rounded-full border border-white/10 flex items-center justify-center" style="border-radius: 9999px;">
                     <div class="w-24 h-24 sm:w-40 sm:h-40 rounded-full border border-white/10 flex items-center justify-center relative" style="border-radius: 9999px;">
@@ -365,10 +365,27 @@
                 </p>
               </div>
 
+              <!-- Pemutar Audio Interaktif (Awal Pause, Diputar Saat Tombol Play Ditekan) -->
+              <video id="worship-audio" class="sr-only" playsinline preload="metadata">
+                <source src="assets/audio/yesus-setia.mp4" type="video/mp4">
+              </video>
+
+              <div class="bg-primary-container/60 border border-primary-fixed rounded-xl p-4 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <button id="main-play-btn" type="button" class="inline-flex items-center gap-2.5 bg-on-surface text-white font-label-md text-label-md px-5 py-2.5 rounded-full hover:bg-on-secondary-fixed-variant transition-colors duration-200 shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]" id="main-play-icon">play_arrow</span>
+                    <span id="main-play-label">Putar Lagu: Yesus Setia</span>
+                  </button>
+                  <span class="font-label-md text-label-md text-on-surface-variant tabular-nums" id="audio-time">0:00 / 0:56</span>
+                </div>
+                <input id="audio-progress" type="range" min="0" max="100" value="0" aria-label="Progres pemutaran lagu" class="w-full h-1.5 bg-primary-fixed rounded-lg appearance-none cursor-pointer accent-on-surface">
+                <p id="audio-status-note" class="font-body-sm text-xs text-on-surface-variant">Musik dalam keadaan jeda — tekan tombol <strong>Play</strong> untuk memutar lagu Yesus Setia.</p>
+              </div>
+
               <!-- Daftar Lagu Interaktif -->
               <div class="divide-y divide-outline-variant border-y border-outline-variant" id="tracklist">
-                <!-- Lagu 1 (Aktif awal) -->
-                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-primary-container transition-colors duration-200 text-left" data-track="0" type="button">
+                <!-- Lagu 1 (Aktif awal, posisi pause menunggu Play) -->
+                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-primary-container transition-colors duration-200 text-left" data-track="0" data-audio-src="assets/audio/yesus-setia.mp4" type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">01</span>
                     <div>
@@ -376,14 +393,14 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-4">
-                    <div class="eq-bars flex items-end gap-0.5 h-4">
+                    <div class="eq-bars hidden items-end gap-0.5 h-4">
                       <span class="w-0.5 bg-on-surface eq-bar-1"></span>
                       <span class="w-0.5 bg-on-surface eq-bar-2"></span>
                       <span class="w-0.5 bg-on-surface eq-bar-3"></span>
                     </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant">5:18</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant">0:56</span>
                     <span class="play-btn w-8 h-8 rounded-full bg-on-surface text-white flex items-center justify-center">
-                      <span class="material-symbols-outlined text-[18px]">pause</span>
+                      <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
                   </div>
                 </button>
@@ -638,61 +655,142 @@
 
     document.querySelectorAll('.fade-up-element').forEach((el) => observer.observe(el));
 
-    // Pengontrol Daftar Lagu Interaktif & CD Berputar
+    // Pengontrol Daftar Lagu Interaktif, Pemutar Audio Nyata & CD Berputar
+    // Catatan: Awal dimuat selalu dalam keadaan pause menunggu tombol Play ditekan pengguna
     const trackRows = document.querySelectorAll('.track-row');
     const spinningCd = document.getElementById('spinning-cd');
+    const audioEl = document.getElementById('worship-audio');
+    const mainPlayBtn = document.getElementById('main-play-btn');
+    const mainPlayIcon = document.getElementById('main-play-icon');
+    const mainPlayLabel = document.getElementById('main-play-label');
+    const audioProgress = document.getElementById('audio-progress');
+    const audioTime = document.getElementById('audio-time');
+    const audioStatusNote = document.getElementById('audio-status-note');
+
     let activeTrackIndex = 0;
-    let isPlaying = true;
+    let isPlaying = false;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function syncPlayerUI() {
+      if (isPlaying) {
+        spinningCd.classList.remove('paused');
+        mainPlayIcon.textContent = 'pause';
+        mainPlayLabel.textContent = 'Jeda Lagu: Yesus Setia';
+      } else {
+        spinningCd.classList.add('paused');
+        mainPlayIcon.textContent = 'play_arrow';
+        mainPlayLabel.textContent = 'Putar Lagu: Yesus Setia';
+      }
+
+      trackRows.forEach((r, idx) => {
+        const eq = r.querySelector('.eq-bars');
+        const playBtn = r.querySelector('.play-btn');
+        const icon = playBtn.querySelector('.material-symbols-outlined');
+
+        if (idx === activeTrackIndex) {
+          r.classList.add('bg-primary-container');
+          r.classList.remove('hover:bg-primary-container/50');
+          playBtn.classList.add('bg-on-surface', 'text-white');
+          playBtn.classList.remove('border', 'border-outline-variant', 'text-on-surface');
+
+          if (isPlaying) {
+            eq.classList.remove('hidden');
+            eq.classList.add('flex');
+            icon.textContent = 'pause';
+          } else {
+            eq.classList.add('hidden');
+            eq.classList.remove('flex');
+            icon.textContent = 'play_arrow';
+          }
+        } else {
+          r.classList.remove('bg-primary-container');
+          r.classList.add('hover:bg-primary-container/50');
+          eq.classList.add('hidden');
+          eq.classList.remove('flex');
+          playBtn.classList.remove('bg-on-surface', 'text-white');
+          playBtn.classList.add('border', 'border-outline-variant', 'text-on-surface');
+          icon.textContent = 'play_arrow';
+        }
+      });
+    }
+
+    function toggleYesusSetiaPlay() {
+      activeTrackIndex = 0;
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          isPlaying = true;
+          audioStatusNote.innerHTML = 'Sedang memutar: <strong>Yesus Setia</strong> — Ps. Thomas Candra, Jacqlien Celosse &amp; Jason Irwan.';
+          syncPlayerUI();
+        }).catch(() => {
+          isPlaying = false;
+          syncPlayerUI();
+        });
+      } else {
+        audioEl.pause();
+        isPlaying = false;
+        audioStatusNote.innerHTML = 'Musik dijeda — tekan tombol <strong>Play</strong> untuk melanjutkan lagu Yesus Setia.';
+        syncPlayerUI();
+      }
+    }
+
+    mainPlayBtn.addEventListener('click', toggleYesusSetiaPlay);
 
     trackRows.forEach((row) => {
       row.addEventListener('click', () => {
         const clickedIndex = parseInt(row.dataset.track, 10);
+        const hasAudio = Boolean(row.dataset.audioSrc);
 
-        if (clickedIndex === activeTrackIndex) {
-          isPlaying = !isPlaying;
-        } else {
-          activeTrackIndex = clickedIndex;
-          isPlaying = true;
-        }
-
-        if (isPlaying) {
-          spinningCd.classList.remove('paused');
-        } else {
-          spinningCd.classList.add('paused');
-        }
-
-        trackRows.forEach((r, idx) => {
-          const eq = r.querySelector('.eq-bars');
-          const playBtn = r.querySelector('.play-btn');
-          const icon = playBtn.querySelector('.material-symbols-outlined');
-
-          if (idx === activeTrackIndex) {
-            r.classList.add('bg-primary-container');
-            r.classList.remove('hover:bg-primary-container/50');
-            playBtn.classList.add('bg-on-surface', 'text-white');
-            playBtn.classList.remove('border', 'border-outline-variant', 'text-on-surface');
-
-            if (isPlaying) {
-              eq.classList.remove('hidden');
-              eq.classList.add('flex');
-              icon.textContent = 'pause';
-            } else {
-              eq.classList.add('hidden');
-              eq.classList.remove('flex');
-              icon.textContent = 'play_arrow';
-            }
+        if (hasAudio) {
+          if (clickedIndex === activeTrackIndex) {
+            toggleYesusSetiaPlay();
           } else {
-            r.classList.remove('bg-primary-container');
-            r.classList.add('hover:bg-primary-container/50');
-            eq.classList.add('hidden');
-            eq.classList.remove('flex');
-            playBtn.classList.remove('bg-on-surface', 'text-white');
-            playBtn.classList.add('border', 'border-outline-variant', 'text-on-surface');
-            icon.textContent = 'play_arrow';
+            activeTrackIndex = clickedIndex;
+            audioEl.currentTime = 0;
+            toggleYesusSetiaPlay();
           }
-        });
+        } else {
+          if (!audioEl.paused) {
+            audioEl.pause();
+          }
+          activeTrackIndex = clickedIndex;
+          isPlaying = false;
+          audioStatusNote.innerHTML = 'Audio untuk lagu ini segera hadir — silakan tekan <strong>Putar Lagu: Yesus Setia</strong> (Track 01) untuk mendengarkan musik.';
+          syncPlayerUI();
+        }
       });
     });
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      audioTime.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      const duration = audioEl.duration || 56;
+      const pct = Math.min(100, (audioEl.currentTime / duration) * 100);
+      audioProgress.value = pct;
+      audioTime.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(duration)}`;
+    });
+
+    audioProgress.addEventListener('input', () => {
+      const duration = audioEl.duration || 56;
+      audioEl.currentTime = (audioProgress.value / 100) * duration;
+    });
+
+    audioEl.addEventListener('ended', () => {
+      isPlaying = false;
+      audioEl.currentTime = 0;
+      audioProgress.value = 0;
+      audioStatusNote.innerHTML = 'Lagu selesai diputar — tekan <strong>Play</strong> untuk memutar ulang Yesus Setia.';
+      syncPlayerUI();
+    });
+
+    syncPlayerUI();
   </script>
 </body>
 
