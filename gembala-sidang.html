@@ -341,9 +341,9 @@
                   </div>
                 </div>
 
-                <!-- Sampul Lagu Persegi di Depan (Foto Yesus Setia Tanpa Teks Tertumpuk) -->
+                <!-- Sampul Lagu Persegi di Depan (Foto Sampul Berganti Mengikuti Lagu Aktif) -->
                 <div class="relative z-10 w-44 h-44 sm:w-72 sm:h-72 lg:w-[268px] lg:h-[268px] xl:w-[300px] xl:h-[300px] rounded-lg overflow-hidden shadow-[16px_0_32px_rgba(0,0,0,0.5)] border border-neutral-900/20 bg-neutral-950">
-                  <img alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan" class="w-full h-full object-cover" src="assets/images/yesus-setia.jpg">
+                  <img id="showcase-cover" alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan" class="w-full h-full object-cover transition-opacity duration-300" src="assets/images/yesus-setia.jpg">
                 </div>
               </div>
             </div>
@@ -351,29 +351,35 @@
             <!-- Sisi Kanan: Detail Lagu & Daftar Pujian Interaktif -->
             <div class="lg:col-span-6 space-y-6">
               <div class="space-y-3">
-                <span class="inline-block bg-primary-container border border-primary-fixed text-primary font-label-md text-label-md px-3.5 py-1.5 rounded-full">
+                <span id="showcase-badge" class="inline-block bg-primary-container border border-primary-fixed text-primary font-label-md text-label-md px-3.5 py-1.5 rounded-full">
                   SINGLE PUJIAN &amp; PENYEMBAHAN
                 </span>
                 <div class="flex flex-wrap items-baseline gap-3">
-                  <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+                  <h2 id="showcase-title" class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
                     Yesus Setia
                   </h2>
-                  <span class="font-label-lg text-label-lg text-on-surface-variant">(Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan)</span>
+                  <span id="showcase-credits" class="font-label-lg text-label-lg text-on-surface-variant">(Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan)</span>
                 </div>
-                <p class="font-body-md text-body-md text-on-surface-variant">
+                <p id="showcase-desc" class="font-body-md text-body-md text-on-surface-variant">
                   Ditulis oleh Jason Irwan dan dibawakan bersama Pdm. Thomas Candra Susento serta Jacqlien Celosse, lagu penyembahan ini mengajak setiap jemaat mengingat kasih dan kesetiaan Tuhan Yesus di segala musim kehidupan.
                 </p>
               </div>
 
               <!-- Pemutar Audio Interaktif (Awal Pause, Diputar Loop Saat Tombol Play Ditekan) -->
-              <video id="worship-audio" class="sr-only" playsinline loop preload="metadata">
-                <source src="assets/audio/yesus-setia.mp4" type="video/mp4">
-              </video>
+              <video id="worship-audio" class="sr-only" playsinline loop preload="metadata" src="assets/audio/yesus-setia.mp4"></video>
 
               <!-- Daftar Lagu Interaktif -->
               <div class="divide-y divide-outline-variant border-y border-outline-variant" id="tracklist">
                 <!-- Lagu 1 (Aktif awal, posisi pause menunggu Play) -->
-                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-primary-container transition-colors duration-200 text-left" data-track="0" data-audio-src="assets/audio/yesus-setia.mp4" type="button">
+                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-primary-container transition-colors duration-200 text-left"
+                        data-track="0"
+                        data-audio-src="assets/audio/yesus-setia.mp4"
+                        data-cover-src="assets/images/yesus-setia.jpg"
+                        data-cover-alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan"
+                        data-title="Yesus Setia"
+                        data-credits="(Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan)"
+                        data-desc="Ditulis oleh Jason Irwan dan dibawakan bersama Pdm. Thomas Candra Susento serta Jacqlien Celosse, lagu penyembahan ini mengajak setiap jemaat mengingat kasih dan kesetiaan Tuhan Yesus di segala musim kehidupan."
+                        type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">01</span>
                     <div>
@@ -392,12 +398,20 @@
                   </div>
                 </button>
 
-                <!-- Lagu 2 -->
-                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left" data-track="1" type="button">
+                <!-- Lagu 2: Diberkatilah -->
+                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
+                        data-track="1"
+                        data-audio-src="assets/audio/diberkatilah.mp4"
+                        data-cover-src="assets/images/diberkatilah.jpg"
+                        data-cover-alt="Diberkatilah — Ps. Thomas Candra (Blessings Worship)"
+                        data-title="Diberkatilah"
+                        data-credits="(Ps. Thomas Candra • Blessings Worship)"
+                        data-desc="Lagu penyembahan yang dibawakan oleh Pdm. Thomas Candra Susento bersama Blessings Worship, meneguhkan iman jemaat untuk hidup dalam berkat, pengucapan syukur, dan penyertaan Tuhan."
+                        type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">02</span>
                     <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Dalam Pelukan Kasih Bapa</p>
+                      <p class="font-label-lg text-label-lg text-on-surface">Diberkatilah</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-4">
@@ -643,9 +657,29 @@
     const trackRows = document.querySelectorAll('.track-row');
     const spinningCd = document.getElementById('spinning-cd');
     const audioEl = document.getElementById('worship-audio');
+    const showcaseCover = document.getElementById('showcase-cover');
+    const showcaseTitle = document.getElementById('showcase-title');
+    const showcaseCredits = document.getElementById('showcase-credits');
+    const showcaseDesc = document.getElementById('showcase-desc');
 
     let activeTrackIndex = 0;
     let isPlaying = false;
+
+    function updateShowcaseFromRow(row) {
+      if (row.dataset.coverSrc && showcaseCover) {
+        showcaseCover.src = row.dataset.coverSrc;
+        showcaseCover.alt = row.dataset.coverAlt || '';
+      }
+      if (row.dataset.title && showcaseTitle) {
+        showcaseTitle.textContent = row.dataset.title;
+      }
+      if (row.dataset.credits && showcaseCredits) {
+        showcaseCredits.textContent = row.dataset.credits;
+      }
+      if (row.dataset.desc && showcaseDesc) {
+        showcaseDesc.textContent = row.dataset.desc;
+      }
+    }
 
     function syncPlayerUI() {
       if (isPlaying) {
@@ -686,21 +720,21 @@
       });
     }
 
-    function toggleYesusSetiaPlay() {
-      activeTrackIndex = 0;
-      if (audioEl.paused) {
-        audioEl.play().then(() => {
-          isPlaying = true;
-          syncPlayerUI();
-        }).catch(() => {
-          isPlaying = false;
-          syncPlayerUI();
-        });
-      } else {
+    function playActiveTrack(row) {
+      const nextSrc = row.dataset.audioSrc;
+      if (nextSrc && audioEl.getAttribute('src') !== nextSrc) {
         audioEl.pause();
+        audioEl.setAttribute('src', nextSrc);
+        audioEl.load();
+      }
+      audioEl.loop = true;
+      audioEl.play().then(() => {
+        isPlaying = true;
+        syncPlayerUI();
+      }).catch(() => {
         isPlaying = false;
         syncPlayerUI();
-      }
+      });
     }
 
     trackRows.forEach((row) => {
@@ -710,11 +744,18 @@
 
         if (hasAudio) {
           if (clickedIndex === activeTrackIndex) {
-            toggleYesusSetiaPlay();
+            if (audioEl.paused) {
+              playActiveTrack(row);
+            } else {
+              audioEl.pause();
+              isPlaying = false;
+              syncPlayerUI();
+            }
           } else {
             activeTrackIndex = clickedIndex;
+            updateShowcaseFromRow(row);
             audioEl.currentTime = 0;
-            toggleYesusSetiaPlay();
+            playActiveTrack(row);
           }
         } else {
           if (!audioEl.paused) {
