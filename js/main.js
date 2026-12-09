@@ -19,10 +19,12 @@ function toggleHeroVideo() {
   if (!video) return;
 
   if (video.paused) {
+    video.dataset.manualPaused = 'false';
     video.play().catch(() => {});
     if (icon) icon.textContent = 'pause';
     if (label) label.textContent = 'Jeda Video';
   } else {
+    video.dataset.manualPaused = 'true';
     video.pause();
     if (icon) icon.textContent = 'play_arrow';
     if (label) label.textContent = 'Putar Video';
@@ -150,19 +152,38 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-/* Transparent Floating Header -> Glassmorphism White on Scroll Past Hero */
+/* Transparent Floating Header -> Glassmorphism White on Scroll Past Hero (Zero Layout Reflow) */
 (function initHeaderScrollState() {
   const header = document.getElementById('siteHeader');
   const hero = document.getElementById('home') || document.getElementById('online-hero');
   if (!header) return;
 
-  function updateHeaderStyle() {
-    const threshold = hero ? Math.max(80, hero.offsetHeight - 96) : 120;
-    header.classList.toggle('is-scrolled', window.scrollY > threshold);
-  }
+  let cachedThreshold = hero ? Math.max(80, hero.offsetHeight - 96) : 120;
+  let lastScrolled = null;
+  let ticking = false;
 
-  window.addEventListener('scroll', updateHeaderStyle, { passive: true });
-  window.addEventListener('resize', updateHeaderStyle, { passive: true });
+  const updateHeaderStyle = () => {
+    ticking = false;
+    const isScrolled = window.scrollY > cachedThreshold;
+    if (isScrolled !== lastScrolled) {
+      lastScrolled = isScrolled;
+      header.classList.toggle('is-scrolled', isScrolled);
+    }
+  };
+
+  const recalcThreshold = () => {
+    cachedThreshold = hero ? Math.max(80, hero.offsetHeight - 96) : 120;
+    updateHeaderStyle();
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateHeaderStyle);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', recalcThreshold, { passive: true });
+  window.addEventListener('load', recalcThreshold, { once: true });
   updateHeaderStyle();
 })();
 
@@ -255,34 +276,27 @@ document.addEventListener('DOMContentLoaded', () => {
     el.setAttribute('data-lenis-prevent', '');
   });
 
-  /* 1. Lenis Smooth Scroll synced with GSAP Ticker & ScrollTrigger */
+  /* 1. Native 120Hz Compositor Wheel Scrolling + Smooth Programmatic ScrollTo */
   if (hasLenis && !prefersReducedMotion) {
     const lenis = new window.Lenis({
-      duration: 1.15,
+      duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.35
+      smoothWheel: false,
+      touchMultiplier: 1.2
     });
 
     window.iflcLenis = lenis;
 
-    lenis.on('scroll', () => {
-      if (hasScrollTrigger) {
-        window.ScrollTrigger.update();
-      }
-    });
-
     if (hasGsap) {
-      window.gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
       window.gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (time) => {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      };
-      requestAnimationFrame(raf);
+      window.gsap.ticker.add((time) => {
+        if (lenis.isScrolling) {
+          lenis.raf(time * 1000);
+          if (hasScrollTrigger) {
+            window.ScrollTrigger.update();
+          }
+        }
+      });
     }
 
     /* Smooth anchor navigation via Lenis */
@@ -293,9 +307,38 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = document.querySelector(href);
         if (!target) return;
         e.preventDefault();
-        lenis.scrollTo(target, { offset: -72, duration: 1.1 });
+        lenis.scrollTo(target, { offset: -72, duration: 0.9 });
       });
     });
+  }
+
+  /* Pause off-screen 4K Hero video, marquee & map pulses to sustain locked 120Hz compositing */
+  if ('IntersectionObserver' in window) {
+    const heroSection = document.getElementById('home');
+    const heroVideoEl = document.getElementById('heroBgVideo');
+    if (heroSection) {
+      const heroVisibilityObserver = new IntersectionObserver((entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        heroSection.classList.toggle('is-offscreen', !visible);
+        if (heroVideoEl) {
+          if (!visible && !heroVideoEl.paused) {
+            heroVideoEl.pause();
+          } else if (visible && heroVideoEl.paused && heroVideoEl.dataset.manualPaused !== 'true') {
+            heroVideoEl.play().catch(() => {});
+          }
+        }
+      }, { threshold: 0.02 });
+      heroVisibilityObserver.observe(heroSection);
+    }
+
+    const mapStage = document.getElementById('iflcBranchMap');
+    if (mapStage) {
+      const mapVisibilityObserver = new IntersectionObserver((entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        mapStage.classList.toggle('is-offscreen', !visible);
+      }, { threshold: 0.02 });
+      mapVisibilityObserver.observe(mapStage);
+    }
   }
 
   /* 2. GSAP + ScrollTrigger — Judul (h1 & h2) Muncul Per Kata Saat Di-Scroll */
@@ -308,14 +351,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       window.gsap.fromTo(
         words,
-        { yPercent: 115, opacity: 0 },
+        { yPercent: 105, opacity: 0, force3D: true },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.9,
-          stagger: 0.065,
-          ease: 'power4.out',
-          delay: 0.12,
+          duration: 0.72,
+          stagger: 0.045,
+          ease: 'power3.out',
+          delay: 0.08,
+          force3D: true,
           clearProps: 'transform'
         }
       );
@@ -334,17 +378,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (hasScrollTrigger) {
         window.gsap.fromTo(
           words,
-          { yPercent: 115, opacity: 0 },
+          { yPercent: 105, opacity: 0, force3D: true },
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.85,
-            stagger: 0.06,
+            duration: 0.68,
+            stagger: 0.04,
             ease: 'power3.out',
+            force3D: true,
             clearProps: 'transform',
             scrollTrigger: {
               trigger: h2,
-              start: 'top 88%',
+              start: 'top 90%',
               once: true
             }
           }
@@ -363,9 +408,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 3. Motion — Animasi Masuk Card (Staggered InView) & Spring Hover */
+  /* 3. Motion — Animasi Masuk Card (Staggered IO) & Spring Hover (Fine Pointer Only) */
   const cardSelector = '.branch-card, .event-slide-card, .service-card, .featured-sermon-card, .online-program-card, .online-schedule-card';
   const allCards = Array.from(document.querySelectorAll(cardSelector));
+  const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let motionInitialized = false;
 
   const initCardAnimations = () => {
@@ -390,43 +436,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       cardGroups.get(groupRoot).push(card);
 
-      /* Motion Hover Animation (Spring Lift) */
-      const isCompactCard = card.matches('.branch-card, .service-card, .online-schedule-card');
-      const liftY = isCompactCard ? -5 : -6;
-      const liftScale = isCompactCard ? 1.02 : 1.012;
+      if (supportsFineHover) {
+        const isCompactCard = card.matches('.branch-card, .service-card, .online-schedule-card');
+        const liftY = isCompactCard ? -4 : -5;
+        const liftScale = isCompactCard ? 1.015 : 1.01;
 
-      const onEnter = () => {
-        M.animate(
-          card,
-          { y: liftY, scale: liftScale },
-          { type: 'spring', stiffness: 360, damping: 24 }
-        );
-      };
+        const onEnter = () => {
+          M.animate(
+            card,
+            { y: liftY, scale: liftScale },
+            { type: 'spring', stiffness: 420, damping: 28 }
+          );
+        };
 
-      const onLeave = () => {
-        M.animate(
-          card,
-          { y: 0, scale: 1 },
-          { type: 'spring', stiffness: 320, damping: 26 }
-        );
-      };
+        const onLeave = () => {
+          M.animate(
+            card,
+            { y: 0, scale: 1 },
+            { type: 'spring', stiffness: 360, damping: 28 }
+          );
+        };
 
-      if (typeof M.hover === 'function') {
-        M.hover(card, () => {
-          onEnter();
-          return () => onLeave();
-        });
-      } else {
-        card.addEventListener('mouseenter', onEnter);
-        card.addEventListener('mouseleave', onLeave);
+        if (typeof M.hover === 'function') {
+          M.hover(card, () => {
+            onEnter();
+            return () => onLeave();
+          });
+        } else {
+          card.addEventListener('mouseenter', onEnter);
+          card.addEventListener('mouseleave', onLeave);
+        }
       }
     });
 
-    /* Motion Card Entrance Animation triggered reliably via IntersectionObserver / Motion.inView */
+    /* Single IntersectionObserver per group for crisp entrance without duplicate listeners */
     cardGroups.forEach((cards, container) => {
       cards.forEach((card) => {
         card.style.opacity = '0';
-        card.style.transform = 'translateY(28px) scale(0.96)';
+        card.style.transform = 'translate3d(0, 20px, 0) scale(0.97)';
       });
 
       let played = false;
@@ -435,32 +482,27 @@ document.addEventListener('DOMContentLoaded', () => {
         played = true;
 
         const delayOption = typeof M.stagger === 'function'
-          ? M.stagger(0.065)
+          ? M.stagger(0.04)
           : 0;
 
         M.animate(
           cards,
-          { opacity: [0, 1], y: [28, 0], scale: [0.96, 1] },
+          { opacity: [0, 1], y: [20, 0], scale: [0.97, 1] },
           {
-            duration: 0.62,
+            duration: 0.48,
             delay: delayOption,
             ease: [0.22, 1, 0.36, 1]
           }
         );
       };
 
-      if (typeof M.inView === 'function') {
-        M.inView(container, () => {
-          playEntrance();
-        }, { amount: 'some' });
-      }
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries, obs) => {
           if (entries.some((entry) => entry.isIntersecting)) {
             playEntrance();
             obs.disconnect();
           }
-        }, { threshold: 0.08 });
+        }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
         io.observe(container);
       } else {
         playEntrance();
@@ -496,44 +538,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { once: true });
   }
 
-  /* 4. Remaining Editorial Reveal Elements (.reveal-item & .reveal-portrait) */
+  /* 4. Remaining Editorial Reveal Elements (.reveal-item & .reveal-portrait) via Compositor IO */
   const revealTargets = document.querySelectorAll('.reveal-item:not(.is-visible), .reveal-portrait');
   if (!revealTargets.length) return;
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealTargets.forEach((target) => target.classList.add('is-visible'));
     return;
   }
 
-  if (hasScrollTrigger) {
-    revealTargets.forEach((target) => {
-      window.ScrollTrigger.create({
-        trigger: target,
-        start: 'top 88%',
-        once: true,
-        onEnter: () => target.classList.add('is-visible')
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
       });
-    });
-  } else if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
-      }
-    );
+    },
+    {
+      threshold: 0.08,
+      rootMargin: '0px 0px -30px 0px'
+    }
+  );
 
-    revealTargets.forEach((target) => observer.observe(target));
-  } else {
-    revealTargets.forEach((target) => target.classList.add('is-visible'));
-  }
+  revealTargets.forEach((target) => observer.observe(target));
 });
 
 /* Monochrome Interactive Indonesia & Singapore Image Map (12 Calibrated IFLC Pins) */
