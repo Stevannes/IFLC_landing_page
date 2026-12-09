@@ -386,7 +386,6 @@
                       <span class="w-0.5 bg-on-surface eq-bar-2"></span>
                       <span class="w-0.5 bg-on-surface eq-bar-3"></span>
                     </div>
-                    <span id="yesus-setia-time" class="font-label-md text-label-md text-on-surface-variant tabular-nums">0:56</span>
                     <span class="play-btn w-8 h-8 rounded-full bg-on-surface text-white flex items-center justify-center">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
@@ -407,7 +406,6 @@
                       <span class="w-0.5 bg-on-surface eq-bar-2"></span>
                       <span class="w-0.5 bg-on-surface eq-bar-3"></span>
                     </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant">5:12</span>
                     <span class="play-btn w-8 h-8 rounded-full border border-outline-variant text-on-surface flex items-center justify-center">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
@@ -428,7 +426,6 @@
                       <span class="w-0.5 bg-on-surface eq-bar-2"></span>
                       <span class="w-0.5 bg-on-surface eq-bar-3"></span>
                     </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant">4:48</span>
                     <span class="play-btn w-8 h-8 rounded-full border border-outline-variant text-on-surface flex items-center justify-center">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
@@ -449,7 +446,6 @@
                       <span class="w-0.5 bg-on-surface eq-bar-2"></span>
                       <span class="w-0.5 bg-on-surface eq-bar-3"></span>
                     </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant">5:34</span>
                     <span class="play-btn w-8 h-8 rounded-full border border-outline-variant text-on-surface flex items-center justify-center">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
@@ -470,7 +466,6 @@
                       <span class="w-0.5 bg-on-surface eq-bar-2"></span>
                       <span class="w-0.5 bg-on-surface eq-bar-3"></span>
                     </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant">4:19</span>
                     <span class="play-btn w-8 h-8 rounded-full border border-outline-variant text-on-surface flex items-center justify-center">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
@@ -648,17 +643,9 @@
     const trackRows = document.querySelectorAll('.track-row');
     const spinningCd = document.getElementById('spinning-cd');
     const audioEl = document.getElementById('worship-audio');
-    const yesusSetiaTime = document.getElementById('yesus-setia-time');
 
     let activeTrackIndex = 0;
     let isPlaying = false;
-
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
 
     function syncPlayerUI() {
       if (isPlaying) {
@@ -741,13 +728,6 @@
     });
 
     audioEl.loop = true;
-
-    audioEl.addEventListener('timeupdate', () => {
-      const duration = audioEl.duration || 56;
-      if (yesusSetiaTime && !audioEl.paused) {
-        yesusSetiaTime.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(duration)}`;
-      }
-    });
 
     audioEl.addEventListener('ended', () => {
       if (isPlaying) {
