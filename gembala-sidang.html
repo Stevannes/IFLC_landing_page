@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta name="description"
-    content="Profil Pdm. Thomas Candra Susento, S.Th. — Gembala Sidang International Father's Love Church (IFLC), perjalanan pelayanan, musik penyembahan, dan pesan pastoral.">
-  <title>Pastor Thomas Candra Susento — Profile Gembala Sidang | IFLC</title>
+    content="Profil Pdm. Thomas Candra Susento, S.Th. — Gembala Sidang International Father's Love Church (IFLC), perjalanan pelayanan, musik penyembahan, dan berkat pastoral.">
+  <title>Pdm. Thomas Candra Susento — Profil Gembala Sidang | IFLC</title>
   <link rel="icon" type="image/png" href="assets/images/iflc-logo.png">
 
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -74,7 +74,7 @@
             "DEFAULT": "0.125rem",
             "lg": "0.25rem",
             "xl": "0.5rem",
-            "full": "0.75rem"
+            "full": "9999px"
           },
           "spacing": {
             "gutter": "1.5rem",
@@ -123,11 +123,20 @@
       to { transform: rotate(360deg); }
     }
     .animate-spin-disc {
-      animation: spinSlow 14s linear infinite;
+      animation: spinSlow 7s linear infinite;
       will-change: transform;
+      border-radius: 9999px;
     }
     .animate-spin-disc.paused {
       animation-play-state: paused;
+    }
+    .cd-surface {
+      background:
+        radial-gradient(circle at center, transparent 19%, rgba(15, 23, 42, 0.08) 20%, transparent 21%, transparent 45%, rgba(255, 255, 255, 0.55) 46%, transparent 47%, transparent 72%, rgba(2, 132, 199, 0.14) 73%, transparent 74%),
+        conic-gradient(from 15deg, #bae6fd 0deg, #ffffff 42deg, #cbd5e1 95deg, #e0f2fe 152deg, #38bdf8 212deg, #f8fafc 272deg, #7dd3fc 322deg, #bae6fd 360deg);
+    }
+    .group:hover .mini-cd-spin {
+      animation: spinSlow 6s linear infinite;
     }
     @keyframes eqBar {
       0%, 100% { height: 4px; }
@@ -149,22 +158,22 @@
 </head>
 
 <body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-surface">
-  <!-- TopNavBar -->
+  <!-- Bilah Navigasi Atas -->
   <header class="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-outline-variant">
     <div class="flex justify-between items-center max-w-7xl mx-auto px-6 py-4 gap-4">
       <div class="flex items-center gap-4">
         <a class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight" href="index.html">IFLC</a>
-        <a class="hidden sm:inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:text-on-surface bg-primary-container hover:bg-tertiary-container border border-primary-fixed px-3 py-1 rounded-full transition-colors" href="index.html#about-us">
+        <a class="hidden sm:inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:text-on-surface bg-primary-container hover:bg-tertiary-container border border-primary-fixed px-3.5 py-1.5 rounded-full transition-colors" href="index.html#about-us">
           <span class="material-symbols-outlined text-[15px]">arrow_back</span>
           <span>Web Gereja</span>
         </a>
       </div>
 
       <nav class="hidden md:flex items-center gap-8">
-        <a class="font-label-lg text-label-lg text-on-surface font-semibold border-b-2 border-primary pb-1 transition-colors duration-200" href="#biography">Biography</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#worship-music">Worship Music</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#discography">Discography</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#blessing">Blessing</a>
+        <a class="font-label-lg text-label-lg text-on-surface font-semibold border-b-2 border-primary pb-1 transition-colors duration-200" href="#biography">Biografi</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#worship-music">Musik Pujian</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#discography">Diskografi</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#blessing">Berkat Pastoral</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -174,40 +183,40 @@
         </a>
         <a class="inline-flex items-center gap-2 bg-on-surface text-white font-label-lg text-label-lg px-5 py-2.5 rounded-lg hover:bg-on-secondary-fixed-variant transition-colors duration-200 shadow-sm" href="#worship-music">
           <span class="material-symbols-outlined text-[18px]">play_arrow</span>
-          <span>Listen Now</span>
+          <span>Putar Sekarang</span>
         </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. EDITORIAL HERO SECTION (SPLIT LAYOUT) -->
+    <!-- 1. HERO EDITORIAL -->
     <section class="bg-gradient-to-b from-[#eaf4ff] via-[#f5faff] to-white py-16 md:py-24 overflow-hidden">
       <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <!-- Left Column -->
+          <!-- Kolom Kiri -->
           <div class="lg:col-span-7 space-y-8 fade-up-element">
             <div class="inline-flex items-center bg-white border border-primary-fixed px-4 py-2 rounded-full shadow-sm">
-              <span class="font-label-md text-label-md text-primary tracking-wider">SENIOR PASTOR • INTERNATIONAL FATHER'S LOVE CHURCH</span>
+              <span class="font-label-md text-label-md text-primary tracking-wider">GEMBALA SIDANG • INTERNATIONAL FATHER'S LOVE CHURCH</span>
             </div>
             <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
-              Pastor Thomas Candra Susento
+              Pdm. Thomas Candra Susento, S.Th.
             </h1>
             <p class="font-headline-sm text-headline-sm italic text-on-surface-variant max-w-2xl leading-relaxed">
-              "When the heart of a shepherd bows in quiet worship, the Father's love becomes a living melody for the nations."
+              "Ketika hati seorang gembala tunduk dalam penyembahan yang teduh, kasih Bapa menjadi melodi hidup bagi bangsa-bangsa."
             </p>
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a class="inline-flex items-center gap-2.5 bg-on-surface text-white font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-on-secondary-fixed-variant transition-colors duration-200 shadow-sm" href="#worship-music">
                 <span class="material-symbols-outlined text-[20px]">play_circle</span>
-                <span>Listen to Latest Album</span>
+                <span>Dengarkan Album Terbaru</span>
               </a>
               <a class="inline-flex items-center gap-2 bg-white text-on-surface border border-on-surface/80 font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-primary-container transition-colors duration-200" href="#biography">
-                <span>Read Full Biography</span>
+                <span>Baca Biografi Lengkap</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Column: Editorial Portrait -->
+          <!-- Kolom Kanan: Potret Editorial -->
           <div class="lg:col-span-5 fade-up-element">
             <div class="relative max-w-md mx-auto lg:ml-auto">
               <div class="bg-white p-3 rounded-full border border-primary-fixed shadow-[0_12px_32px_rgba(2,132,199,0.08)]">
@@ -215,9 +224,9 @@
                   <img alt="Pdm. Thomas Candra Susento, S.Th." class="w-full h-full object-cover object-top" src="assets/images/pastor-portrait.jpg">
                 </div>
               </div>
-              <!-- Floating Frosted Glassmorphism Badge -->
+              <!-- Lencana Mengambang -->
               <div class="absolute bottom-6 left-6 right-6 sm:left-auto sm:right-6 bg-white/95 backdrop-blur-md border border-primary-fixed px-5 py-3 rounded-xl shadow-[0_12px_32px_rgba(17,24,39,0.06)]">
-                <p class="font-label-lg text-label-lg text-on-surface">Shepherd, Worshipper &amp; Songwriter</p>
+                <p class="font-label-lg text-label-lg text-on-surface">Gembala, Penyembah &amp; Penulis Lagu</p>
               </div>
             </div>
           </div>
@@ -225,57 +234,57 @@
       </div>
     </section>
 
-    <!-- 2. PASTORAL JOURNEY & CALLING (BIOGRAPHY SECTION) -->
+    <!-- 2. PERJALANAN PELAYANAN & PANGGILAN (BIOGRAFI) -->
     <section class="bg-white border-y border-outline-variant py-20 md:py-28" id="biography">
       <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <!-- Left Column: Sticky Title & Milestones -->
+          <!-- Kolom Kiri: Judul & Tonggak Pelayanan -->
           <div class="lg:col-span-5">
             <div class="lg:sticky lg:top-28 space-y-8 fade-up-element">
               <div class="space-y-3">
-                <span class="font-label-md text-label-md text-primary tracking-widest">PASTORAL JOURNEY &amp; CALLING</span>
+                <span class="font-label-md text-label-md text-primary tracking-widest">PERJALANAN PELAYANAN &amp; PANGGILAN</span>
                 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
-                  A Heart for the Father's House
+                  Hati Bagi Rumah Bapa
                 </h2>
               </div>
               <div class="flex flex-wrap gap-2.5">
                 <span class="bg-primary-container border border-primary-fixed text-on-surface font-label-md text-label-md px-3.5 py-2 rounded-lg">
-                  12+ Church Branches across Indonesia &amp; Singapore
+                  12+ Cabang Gereja di Indonesia &amp; Singapura
                 </span>
                 <span class="bg-primary-container border border-primary-fixed text-on-surface font-label-md text-label-md px-3.5 py-2 rounded-lg">
-                  Worship Ministry
+                  Pelayanan Pujian &amp; Penyembahan
                 </span>
                 <span class="bg-primary-container border border-primary-fixed text-on-surface font-label-md text-label-md px-3.5 py-2 rounded-lg">
-                  Apostolic Leadership
+                  Kepemimpinan Apostolik
                 </span>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Multi-paragraph Narrative -->
+          <!-- Kolom Kanan: Narasi Biografi -->
           <div class="lg:col-span-7 space-y-8 fade-up-element">
             <div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant max-w-[65ch]">
               <p>
-                Called to shepherd with tenderness and apostolic conviction, Pastor Thomas Candra Susento has dedicated his life to building a spiritual home where every generation encounters the transforming embrace of the Heavenly Father. Under his leadership, International Father's Love Church (IFLC) has grown into a thriving family of believers spanning across Indonesia and Singapore.
+                Dipanggil untuk menggembalakan dengan kelembutan dan keteguhan iman, Pdm. Thomas Candra Susento mendedikasikan hidupnya untuk membangun rumah rohani di mana setiap generasi mengalami pelukan kasih Bapa Surgawi yang memulihkan. Di bawah penggembalaan beliau, International Father's Love Church (IFLC) bertumbuh menjadi keluarga orang percaya yang menjangkau berbagai kota di Indonesia hingga Singapura.
               </p>
               <p>
-                Before stepping into senior pastoral governance, Pastor Thomas spent years serving quietly in the house of prayer—leading late-night worship vigils and mentoring young musicians. It was in those unhurried hours of devotion that his distinct pastoral voice was forged: a blend of biblical clarity, deep reverence, and an unshakeable burden for the nations.
+                Sebelum melangkah ke dalam mandat penggembalaan sidang, beliau menabur bertahun-tahun dalam keheningan menara doa—memimpin jam-jam penyembahan dan memperlengkapi para pemusik muda. Di ruang doa itulah suara penggembalaannya ditempa: perpaduan ketajaman firman, kerendahan hati, dan beban yang menyala-nyala bagi jiwa-jiwa.
               </p>
             </div>
 
-            <!-- Refined Pull-Quote Block -->
+            <!-- Kutipan Pastoral -->
             <blockquote class="bg-primary-container/70 border-l-4 border-primary p-6 md:p-8 rounded-r-xl my-8">
               <p class="font-headline-md text-headline-md italic text-on-surface leading-snug">
-                "True ministry never begins on a platform; it begins in the secret place, where a shepherd learns to listen to the Father's heartbeat before speaking a single word."
+                "Pelayanan sejati tidak pernah dimulai dari panggung; pelayanan dimulai di ruang tersembunyi, saat seorang gembala belajar mendengarkan detak jantung Bapa sebelum mengucapkan sepatah kata pun."
               </p>
               <footer class="mt-4 font-label-md text-label-md text-on-surface-variant">
-                — PASTOR THOMAS CANDRA SUSENTO
+                — PDM. THOMAS CANDRA SUSENTO, S.TH.
               </footer>
             </blockquote>
 
             <div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant max-w-[65ch]">
               <p>
-                Every original worship song penned by Pastor Thomas is born directly out of his personal prayer life and pastoral care for the congregation. Whether writing a quiet hymn of surrender or an anthem of hope for a hurting city, his music serves as an extension of his pulpit—inviting listeners into stillness, healing, and renewed intimacy with God.
+                Setiap lagu penyembahan yang ditulis beliau lahir langsung dari kehidupan doa pribadi dan kasih penggembalaan bagi jemaat. Baik saat menggubah himne penyerahan yang tenang maupun nyanyian pengharapan bagi kota-kota, karya musiknya menjadi perpanjangan mimbar—membawa pendengar masuk ke dalam keheningan, kesembuhan, dan keintiman bersama Tuhan.
               </p>
             </div>
           </div>
@@ -283,65 +292,67 @@
       </div>
     </section>
 
-    <!-- 3. FEATURED WORSHIP ALBUM SHOWCASE (ANIMATED SPINNING CD & ALBUM ART) -->
+    <!-- 3. ETALASE ALBUM PUJIAN UNGGULAN (CD BERPUTAR & SAMPUL ALBUM) -->
     <section class="bg-primary-container py-20 md:py-28" id="worship-music">
       <div class="max-w-7xl mx-auto px-6">
         <div class="bg-white rounded-xl border border-primary-fixed shadow-[0_12px_32px_rgba(2,132,199,0.08)] p-8 md:p-12 lg:p-16 fade-up-element">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <!-- Left Side: Visual Vinyl/CD Showcase -->
-            <div class="lg:col-span-5 flex justify-center">
-              <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center">
-                <!-- Spinning CD peeking out from the right -->
-                <div class="animate-spin-disc absolute right-0 translate-x-1/3 w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-gradient-to-tr from-sky-200 via-white to-primary-fixed border border-outline-variant shadow-lg flex items-center justify-center" id="spinning-cd">
-                  <!-- Metallic sheen rings -->
-                  <div class="w-48 h-48 sm:w-60 sm:h-60 rounded-full border border-on-surface/10 flex items-center justify-center">
-                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-on-surface/10 flex items-center justify-center">
-                      <!-- Custom Black & White Center Label -->
-                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-on-surface text-white flex flex-col items-center justify-center text-center p-2 border-4 border-white">
+            <!-- Sisi Kiri: Visual Sampul Album & Piringan CD Berputar -->
+            <div class="lg:col-span-5 flex justify-center py-4">
+              <div class="relative w-56 h-56 sm:w-64 sm:h-64 -translate-x-10 sm:-translate-x-12 flex items-center">
+                <!-- Piringan CD Bulat Asli Berputar di Sebelah Kanan -->
+                <div class="animate-spin-disc cd-surface absolute left-[46%] w-52 h-52 sm:w-60 sm:h-60 rounded-full border border-sky-300/80 shadow-xl flex items-center justify-center" id="spinning-cd" style="border-radius: 9999px;">
+                  <!-- Garis Alur Piringan CD -->
+                  <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-slate-900/10 flex items-center justify-center" style="border-radius: 9999px;">
+                    <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full border border-slate-900/10 flex items-center justify-center relative" style="border-radius: 9999px;">
+                      <!-- Penanda putaran tipis agar rotasi CD terlihat jelas -->
+                      <span class="absolute top-1.5 w-2 h-2 rounded-full bg-primary/70" style="border-radius: 9999px;"></span>
+                      <!-- Label Tengah CD Hitam -->
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-on-surface text-white flex flex-col items-center justify-center text-center p-2 border-4 border-white shadow-inner" style="border-radius: 9999px;">
                         <span class="font-label-sm text-label-sm tracking-widest">IFLC</span>
                         <span class="font-label-sm text-label-sm opacity-75">2025</span>
-                        <div class="w-3 h-3 rounded-full bg-white mt-1"></div>
+                        <div class="w-3.5 h-3.5 rounded-full bg-white ring-2 ring-sky-200 mt-1" style="border-radius: 9999px;"></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Foreground Square Album Cover Sleeve -->
-                <div class="relative z-10 w-60 h-60 sm:w-72 sm:h-72 rounded-xl overflow-hidden shadow-2xl border border-outline-variant bg-on-surface">
-                  <img alt="IFLC Worship - In The Father's Embrace" class="w-full h-full object-cover" src="assets/images/album-embrace.png">
-                  <div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent flex flex-col justify-end p-5">
-                    <span class="font-label-sm text-label-sm text-on-primary/80 tracking-widest">IFLC WORSHIP</span>
-                    <p class="font-headline-sm text-headline-sm text-on-primary">In The Father's Embrace</p>
+                <!-- Sampul Album Persegi di Depan -->
+                <div class="relative z-10 w-56 h-56 sm:w-64 sm:h-64 rounded-xl overflow-hidden shadow-2xl border border-outline-variant bg-on-surface">
+                  <img alt="Pujian IFLC - Dalam Pelukan Kasih Bapa" class="w-full h-full object-cover" src="assets/images/album-embrace.png">
+                  <div class="absolute inset-0 bg-gradient-to-t from-on-surface/85 via-transparent to-transparent flex flex-col justify-end p-5">
+                    <span class="font-label-sm text-label-sm text-white/80 tracking-widest">PUJIAN IFLC</span>
+                    <p class="font-headline-sm text-headline-sm text-white">Dalam Pelukan Kasih Bapa</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right Side: Album Details & Interactive Tracklist -->
+            <!-- Sisi Kanan: Detail Album & Daftar Lagu Interaktif -->
             <div class="lg:col-span-7 space-y-6">
               <div class="space-y-3">
-                <span class="inline-block bg-primary-container border border-primary-fixed text-on-surface font-label-md text-label-md px-3.5 py-1.5 rounded-full">
-                  ORIGINAL WORSHIP RELEASE
+                <span class="inline-block bg-primary-container border border-primary-fixed text-primary font-label-md text-label-md px-3.5 py-1.5 rounded-full">
+                  KARYA PUJIAN &amp; PENYEMBAHAN
                 </span>
                 <div class="flex flex-wrap items-baseline gap-3">
                   <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
-                    In The Father's Embrace
+                    Dalam Pelukan Kasih Bapa
                   </h2>
                   <span class="font-label-lg text-label-lg text-on-surface-variant">(2025)</span>
                 </div>
                 <p class="font-body-md text-body-md text-on-surface-variant">
-                  Recorded live in quiet sanctuary sessions, this five-track collection captures Pastor Thomas Candra Susento's prayers for stillness, surrender, and the unfailing peace of the Father's house.
+                  Direkam secara langsung dalam suasana ibadah yang khusyuk, koleksi lima lagu ini merekam doa Pdm. Thomas Candra Susento akan keteduhan, penyerahan diri, dan damai sejahtera di rumah Bapa.
                 </p>
               </div>
 
-              <!-- Interactive Tracklist -->
+              <!-- Daftar Lagu Interaktif -->
               <div class="divide-y divide-outline-variant border-y border-outline-variant" id="tracklist">
-                <!-- Track 1 (Active by default) -->
+                <!-- Lagu 1 (Aktif awal) -->
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-primary-container transition-colors duration-200 text-left" data-track="0" type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">01</span>
                     <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Abba, I Belong to You</p>
+                      <p class="font-label-lg text-label-lg text-on-surface">Abba, Aku Milik-Mu</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-4">
@@ -357,12 +368,12 @@
                   </div>
                 </button>
 
-                <!-- Track 2 -->
+                <!-- Lagu 2 -->
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left" data-track="1" type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">02</span>
                     <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Stillness in Your Sanctuary</p>
+                      <p class="font-label-lg text-label-lg text-on-surface">Keteduhan di Tempat Kudus-Mu</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-4">
@@ -378,12 +389,12 @@
                   </div>
                 </button>
 
-                <!-- Track 3 -->
+                <!-- Lagu 3 -->
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left" data-track="2" type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">03</span>
                     <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Mercy That Never Fails</p>
+                      <p class="font-label-lg text-label-lg text-on-surface">Anugerah yang Tak Pernah Gagal</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-4">
@@ -399,12 +410,12 @@
                   </div>
                 </button>
 
-                <!-- Track 4 -->
+                <!-- Lagu 4 -->
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left" data-track="3" type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">04</span>
                     <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Altar of Surrender</p>
+                      <p class="font-label-lg text-label-lg text-on-surface">Mezbah Penyerahan</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-4">
@@ -420,12 +431,12 @@
                   </div>
                 </button>
 
-                <!-- Track 5 -->
+                <!-- Lagu 5 -->
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left" data-track="4" type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">05</span>
                     <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Benediction (The Father's Peace)</p>
+                      <p class="font-label-lg text-label-lg text-on-surface">Berkat Pengutusan (Damai Bapa)</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-4">
@@ -442,7 +453,7 @@
                 </button>
               </div>
 
-              <!-- Streaming Platform Badges -->
+              <!-- Platform Pemutar Musik -->
               <div class="flex flex-wrap items-center gap-3 pt-2">
                 <a class="inline-flex items-center gap-2 bg-on-surface text-white font-label-md text-label-md px-4 py-2 rounded-full hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://open.spotify.com/" rel="noopener noreferrer" target="_blank">
                   <span class="material-symbols-outlined text-[16px]">graphic_eq</span>
@@ -463,74 +474,86 @@
       </div>
     </section>
 
-    <!-- 4. DISCOGRAPHY & SINGLES CAROUSEL (ADDITIONAL RELEASES) -->
+    <!-- 4. DISKOGRAFI & RILISAN LAINNYA -->
     <section class="bg-white py-20 md:py-28" id="discography">
       <div class="max-w-7xl mx-auto px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 fade-up-element">
           <div class="space-y-2">
-            <span class="font-label-md text-label-md text-primary tracking-widest">DISCOGRAPHY</span>
+            <span class="font-label-md text-label-md text-primary tracking-widest">DISKOGRAFI</span>
             <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
-              Earlier Worship Releases
+              Rilisan Pujian Sebelumnya
             </h2>
           </div>
           <p class="font-body-md text-body-md text-on-surface-variant max-w-md">
-            Explore previous singles and live sanctuary recordings from Pastor Thomas Candra Susento.
+            Jelajahi single dan rekaman pujian langsung sebelumnya dari Pdm. Thomas Candra Susento.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Card 1 -->
+          <!-- Kartu 1 -->
           <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm">
             <div class="relative mb-5">
-              <div class="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-gradient-to-tr from-sky-200 to-primary-container border border-outline-variant opacity-0 group-hover:opacity-100 group-hover:translate-x-3 transition-all duration-300"></div>
+              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-sky-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-4 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
+                <div class="w-8 h-8 rounded-full bg-on-surface border-2 border-white flex items-center justify-center" style="border-radius: 9999px;">
+                  <div class="w-2 h-2 rounded-full bg-white" style="border-radius: 9999px;"></div>
+                </div>
+              </div>
               <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
-                <img alt="Morning Mercies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-morning-mercies.png">
+                <img alt="Kemurahan di Pagi Hari" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-morning-mercies.png">
               </div>
             </div>
             <div class="flex items-center justify-between gap-4">
               <div>
                 <span class="font-label-sm text-label-sm text-on-surface-variant">2024 • SINGLE</span>
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Morning Mercies</h3>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Kemurahan di Pagi Hari</h3>
               </div>
-              <a aria-label="Play Morning Mercies" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
+              <a aria-label="Putar Kemurahan di Pagi Hari" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
                 <span class="material-symbols-outlined text-[20px]">play_arrow</span>
               </a>
             </div>
           </article>
 
-          <!-- Card 2 -->
+          <!-- Kartu 2 -->
           <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm">
             <div class="relative mb-5">
-              <div class="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-gradient-to-tr from-sky-200 to-primary-container border border-outline-variant opacity-0 group-hover:opacity-100 group-hover:translate-x-3 transition-all duration-300"></div>
+              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-sky-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-4 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
+                <div class="w-8 h-8 rounded-full bg-on-surface border-2 border-white flex items-center justify-center" style="border-radius: 9999px;">
+                  <div class="w-2 h-2 rounded-full bg-white" style="border-radius: 9999px;"></div>
+                </div>
+              </div>
               <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
-                <img alt="Candlelight Vigil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-candlelight.png">
+                <img alt="Doa Malam yang Kudus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-candlelight.png">
               </div>
             </div>
             <div class="flex items-center justify-between gap-4">
               <div>
                 <span class="font-label-sm text-label-sm text-on-surface-variant">2023 • LIVE EP</span>
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Candlelight Vigil</h3>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Doa Malam yang Kudus</h3>
               </div>
-              <a aria-label="Play Candlelight Vigil" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
+              <a aria-label="Putar Doa Malam yang Kudus" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
                 <span class="material-symbols-outlined text-[20px]">play_arrow</span>
               </a>
             </div>
           </article>
 
-          <!-- Card 3 -->
+          <!-- Kartu 3 -->
           <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm">
             <div class="relative mb-5">
-              <div class="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-gradient-to-tr from-sky-200 to-primary-container border border-outline-variant opacity-0 group-hover:opacity-100 group-hover:translate-x-3 transition-all duration-300"></div>
+              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-sky-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-4 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
+                <div class="w-8 h-8 rounded-full bg-on-surface border-2 border-white flex items-center justify-center" style="border-radius: 9999px;">
+                  <div class="w-2 h-2 rounded-full bg-white" style="border-radius: 9999px;"></div>
+                </div>
+              </div>
               <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
-                <img alt="Pure &amp; Unblemished" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-pure.png">
+                <img alt="Murni &amp; Tak Bercacat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-pure.png">
               </div>
             </div>
             <div class="flex items-center justify-between gap-4">
               <div>
                 <span class="font-label-sm text-label-sm text-on-surface-variant">2022 • SINGLE</span>
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Pure &amp; Unblemished</h3>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Murni &amp; Tak Bercacat</h3>
               </div>
-              <a aria-label="Play Pure &amp; Unblemished" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
+              <a aria-label="Putar Murni &amp; Tak Bercacat" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
                 <span class="material-symbols-outlined text-[20px]">play_arrow</span>
               </a>
             </div>
@@ -539,9 +562,9 @@
       </div>
     </section>
 
-    <!-- 5. CLOSING PASTORAL BLESSING & FOOTER CTA -->
+    <!-- 5. BERKAT PASTORAL & AJAKAN LOKASI IBADAH -->
     <section class="relative bg-gradient-to-b from-[#eaf4ff] to-[#f4f9ff] py-20 md:py-28 overflow-hidden" id="blessing">
-      <!-- Subtle White Cross Watermark -->
+      <!-- Watermark Salib Putih Lembut -->
       <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-70">
         <div class="relative w-64 h-64 flex items-center justify-center">
           <div class="w-6 h-64 bg-white rounded-full"></div>
@@ -549,16 +572,16 @@
         </div>
       </div>
       <div class="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-8 fade-up-element">
-        <span class="font-label-md text-label-md text-primary tracking-widest">PASTORAL BLESSING</span>
+        <span class="font-label-md text-label-md text-primary tracking-widest">BERKAT PASTORAL</span>
         <blockquote class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface leading-relaxed">
-          "May the Father's unfailing love anchor your home, quiet your spirit, and fill your days with His enduring peace."
+          "Kiranya kasih Bapa yang tak pernah gagal meneguhkan rumah tanggamu, menenangkan jiwamu, dan memenuhi hari-harimu dengan damai sejahtera-Nya yang kekal."
         </blockquote>
         <p class="font-label-lg text-label-lg text-on-surface-variant">
-          — Pastor Thomas Candra Susento
+          — Pdm. Thomas Candra Susento, S.Th.
         </p>
         <div class="pt-2">
           <a class="inline-flex items-center gap-2 bg-on-surface text-white font-label-lg text-label-lg px-7 py-3.5 rounded-lg hover:bg-on-secondary-fixed-variant transition-colors duration-200 shadow-sm" href="index.html#locations">
-            <span>IFLC Church Locations &amp; Service Schedule</span>
+            <span>Lokasi Gereja &amp; Jadwal Ibadah IFLC</span>
             <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
           </a>
         </div>
@@ -571,13 +594,13 @@
     <div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto px-6 py-8 gap-6">
       <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
         <a class="font-headline-sm text-headline-sm text-on-surface font-bold" href="index.html">IFLC</a>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 International Father's Love Church. All rights reserved.</p>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 International Father's Love Church. Hak cipta dilindungi.</p>
       </div>
       <nav class="flex flex-wrap items-center justify-center gap-6">
-        <a class="font-label-md text-label-md text-on-surface font-semibold transition-colors duration-200" href="#biography">Biography</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#worship-music">Worship Music</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#discography">Discography</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#blessing">Blessing</a>
+        <a class="font-label-md text-label-md text-on-surface font-semibold transition-colors duration-200" href="#biography">Biografi</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#worship-music">Musik Pujian</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#discography">Diskografi</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-200" href="#blessing">Berkat Pastoral</a>
         <a class="font-label-md text-label-md text-primary hover:text-on-surface font-semibold transition-colors duration-200" href="index.html">Kembali ke Web IFLC</a>
       </nav>
     </div>
@@ -595,7 +618,7 @@
 
     document.querySelectorAll('.fade-up-element').forEach((el) => observer.observe(el));
 
-    // Interactive Tracklist & Spinning CD Controller
+    // Pengontrol Daftar Lagu Interaktif & CD Berputar
     const trackRows = document.querySelectorAll('.track-row');
     const spinningCd = document.getElementById('spinning-cd');
     let activeTrackIndex = 0;
