@@ -161,6 +161,30 @@
     .group:hover .mini-cd-spin {
       animation: spinSlow 6s linear infinite;
     }
+    #cd-drawer {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      will-change: transform, opacity;
+    }
+    #cd-drawer.is-swapping {
+      transform: translate3d(-44%, 0, 0) scale(0.92);
+      opacity: 0.72;
+    }
+    #sleeve-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      will-change: transform, opacity;
+    }
+    #sleeve-card.is-swapping {
+      transform: translate3d(0, 8px, 0) scale(0.95) rotate(-1.5deg);
+      opacity: 0.35;
+    }
+    #showcase-info {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      will-change: transform, opacity;
+    }
+    #showcase-info.is-swapping {
+      transform: translate3d(0, 10px, 0);
+      opacity: 0;
+    }
     @keyframes eqBar {
       0%, 100% { height: 4px; }
       50% { height: 14px; }
@@ -320,37 +344,39 @@
       <div class="max-w-7xl mx-auto px-6">
         <div class="bg-white rounded-xl border border-primary-fixed shadow-[0_12px_32px_rgba(2,132,199,0.08)] p-6 sm:p-10 md:p-12 lg:p-14 fade-up-element">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <!-- Sisi Kiri: Visual Sampul Lagu Yesus Setia & Vinyl/CD Hitam Mengkilap Ukuran Besar -->
-            <div class="lg:col-span-6 flex justify-center py-4">
-              <div class="relative w-44 h-44 sm:w-72 sm:h-72 lg:w-[268px] lg:h-[268px] xl:w-[300px] xl:h-[300px] -translate-x-10 sm:-translate-x-20 lg:-translate-x-16 xl:-translate-x-20 flex items-center">
-                <!-- Piringan Vinyl/CD Hitam Mengkilap Murni Ukuran Besar ala Music Kit (Awal Jeda/Pause) -->
-                <div class="animate-spin-disc paused cd-surface absolute left-[48%] w-[168px] h-[168px] sm:w-[276px] sm:h-[276px] lg:w-[258px] lg:h-[258px] xl:w-[288px] xl:h-[288px] rounded-full border border-neutral-800 flex items-center justify-center" id="spinning-cd" style="border-radius: 9999px;">
-                  <!-- Alur Kilau Vinyl Luar -->
-                  <div class="w-[136px] h-[136px] sm:w-56 sm:h-56 lg:w-52 lg:h-52 xl:w-56 xl:h-56 rounded-full border border-white/10 flex items-center justify-center" style="border-radius: 9999px;">
-                    <div class="w-24 h-24 sm:w-40 sm:h-40 rounded-full border border-white/10 flex items-center justify-center relative" style="border-radius: 9999px;">
-                      <!-- Penanda putaran tipis -->
-                      <span class="absolute top-2 w-1.5 h-1.5 rounded-full bg-white/35" style="border-radius: 9999px;"></span>
-                      <!-- Label Tengah Vinyl Hitam Mengkilap (Tanpa Biru, Lubang Persis di Tengah) -->
-                      <div class="relative w-16 h-16 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-[#2a2a2e] via-[#121215] to-[#050506] text-white flex flex-col items-center justify-between py-2.5 sm:py-4 border border-neutral-600/80 shadow-inner" style="border-radius: 9999px;">
-                        <span class="font-label-sm text-[8px] sm:text-[10px] tracking-[0.2em] text-neutral-300 font-semibold">IFLC</span>
-                        <!-- Lubang Tengah Persis di Poros Putar -->
-                        <div class="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white ring-2 ring-neutral-500/70 shadow-sm" style="border-radius: 9999px;"></div>
-                        <span class="font-label-sm text-[8px] sm:text-[10px] tracking-widest text-neutral-400">2025</span>
+            <!-- Sisi Kiri: Visual Sampul & Vinyl/CD Hitam Mengkilap Ukuran Besar (ala Music Kit) -->
+            <div class="lg:col-span-7 flex justify-center py-6">
+              <div class="relative w-52 h-52 sm:w-80 sm:h-80 lg:w-[320px] lg:h-[320px] xl:w-[368px] xl:h-[368px] -translate-x-10 sm:-translate-x-20 lg:-translate-x-16 xl:-translate-x-20 flex items-center">
+                <!-- Piringan Vinyl/CD Hitam Mengkilap Ukuran Besar dengan Laci Animasi -->
+                <div id="cd-drawer" class="absolute left-[48%] w-[198px] h-[198px] sm:w-[306px] sm:h-[306px] lg:w-[306px] lg:h-[306px] xl:w-[354px] xl:h-[354px] flex items-center justify-center">
+                  <div class="animate-spin-disc paused cd-surface w-full h-full rounded-full border border-neutral-800 flex items-center justify-center" id="spinning-cd" style="border-radius: 9999px;">
+                    <!-- Alur Kilau Vinyl Luar -->
+                    <div class="w-[82%] h-[82%] rounded-full border border-white/10 flex items-center justify-center" style="border-radius: 9999px;">
+                      <div class="w-[62%] h-[62%] rounded-full border border-white/10 flex items-center justify-center relative" style="border-radius: 9999px;">
+                        <!-- Penanda putaran tipis -->
+                        <span class="absolute top-2.5 w-1.5 h-1.5 rounded-full bg-white/35" style="border-radius: 9999px;"></span>
+                        <!-- Label Tengah Vinyl Hitam Mengkilap (Tanpa Biru, Lubang Persis di Tengah) -->
+                        <div class="relative w-[56%] h-[56%] rounded-full bg-gradient-to-br from-[#2a2a2e] via-[#121215] to-[#050506] text-white flex flex-col items-center justify-between py-2.5 sm:py-4 border border-neutral-600/80 shadow-inner" style="border-radius: 9999px;">
+                          <span class="font-label-sm text-[8px] sm:text-[11px] tracking-[0.2em] text-neutral-300 font-semibold">IFLC</span>
+                          <!-- Lubang Tengah Persis di Poros Putar -->
+                          <div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-white ring-2 ring-neutral-500/70 shadow-sm" style="border-radius: 9999px;"></div>
+                          <span class="font-label-sm text-[8px] sm:text-[11px] tracking-widest text-neutral-400">2025</span>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Sampul Lagu Persegi di Depan (Foto Sampul Berganti Mengikuti Lagu Aktif) -->
-                <div class="relative z-10 w-44 h-44 sm:w-72 sm:h-72 lg:w-[268px] lg:h-[268px] xl:w-[300px] xl:h-[300px] rounded-lg overflow-hidden shadow-[16px_0_32px_rgba(0,0,0,0.5)] border border-neutral-900/20 bg-neutral-950">
-                  <img id="showcase-cover" alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan" class="w-full h-full object-cover transition-opacity duration-300" src="assets/images/yesus-setia.jpg">
+                <!-- Sampul Lagu Persegi di Depan (Foto Sampul Berganti Halus Mengikuti Lagu Aktif) -->
+                <div id="sleeve-card" class="relative z-10 w-52 h-52 sm:w-80 sm:h-80 lg:w-[320px] lg:h-[320px] xl:w-[368px] xl:h-[368px] rounded-lg overflow-hidden shadow-[20px_0_40px_rgba(0,0,0,0.5)] border border-neutral-900/20 bg-neutral-950">
+                  <img id="showcase-cover" alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan" class="w-full h-full object-cover" src="assets/images/yesus-setia.jpg">
                 </div>
               </div>
             </div>
 
             <!-- Sisi Kanan: Detail Lagu & Daftar Pujian Interaktif -->
-            <div class="lg:col-span-6 space-y-6">
-              <div class="space-y-3">
+            <div class="lg:col-span-5 space-y-6">
+              <div id="showcase-info" class="space-y-3">
                 <span id="showcase-badge" class="inline-block bg-primary-container border border-primary-fixed text-primary font-label-md text-label-md px-3.5 py-1.5 rounded-full">
                   SINGLE PUJIAN &amp; PENYEMBAHAN
                 </span>
@@ -656,6 +682,9 @@
     // Catatan: Awal dimuat selalu dalam keadaan pause menunggu tombol Play ditekan pengguna
     const trackRows = document.querySelectorAll('.track-row');
     const spinningCd = document.getElementById('spinning-cd');
+    const cdDrawer = document.getElementById('cd-drawer');
+    const sleeveCard = document.getElementById('sleeve-card');
+    const showcaseInfo = document.getElementById('showcase-info');
     const audioEl = document.getElementById('worship-audio');
     const showcaseCover = document.getElementById('showcase-cover');
     const showcaseTitle = document.getElementById('showcase-title');
@@ -664,6 +693,15 @@
 
     let activeTrackIndex = 0;
     let isPlaying = false;
+    let swapTimer = null;
+
+    // Preload semua sampul lagu agar pergantian animasi berlangsung mulus tanpa jeda loading
+    trackRows.forEach((row) => {
+      if (row.dataset.coverSrc) {
+        const preload = new Image();
+        preload.src = row.dataset.coverSrc;
+      }
+    });
 
     function updateShowcaseFromRow(row) {
       if (row.dataset.coverSrc && showcaseCover) {
@@ -679,6 +717,23 @@
       if (row.dataset.desc && showcaseDesc) {
         showcaseDesc.textContent = row.dataset.desc;
       }
+    }
+
+    function animateTrackSwitch(row, onAfterSwap) {
+      clearTimeout(swapTimer);
+      if (cdDrawer) cdDrawer.classList.add('is-swapping');
+      if (sleeveCard) sleeveCard.classList.add('is-swapping');
+      if (showcaseInfo) showcaseInfo.classList.add('is-swapping');
+
+      swapTimer = setTimeout(() => {
+        updateShowcaseFromRow(row);
+        requestAnimationFrame(() => {
+          if (sleeveCard) sleeveCard.classList.remove('is-swapping');
+          if (showcaseInfo) showcaseInfo.classList.remove('is-swapping');
+          if (cdDrawer) cdDrawer.classList.remove('is-swapping');
+          if (typeof onAfterSwap === 'function') onAfterSwap();
+        });
+      }, 240);
     }
 
     function syncPlayerUI() {
@@ -753,9 +808,9 @@
             }
           } else {
             activeTrackIndex = clickedIndex;
-            updateShowcaseFromRow(row);
             audioEl.currentTime = 0;
             playActiveTrack(row);
+            animateTrackSwitch(row);
           }
         } else {
           if (!audioEl.paused) {
