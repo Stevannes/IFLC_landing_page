@@ -405,6 +405,7 @@
                         data-title="Yesus Setia"
                         data-credits="(Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan)"
                         data-desc="Ditulis oleh Jason Irwan dan dibawakan bersama Pdm. Thomas Candra Susento serta Jacqlien Celosse, lagu penyembahan ini mengajak setiap jemaat mengingat kasih dan kesetiaan Tuhan Yesus di segala musim kehidupan."
+                        data-youtube-url="https://youtu.be/zXehrjfrmao?si=tXRE0gd1ODkIKXcP"
                         type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">01</span>
@@ -433,6 +434,7 @@
                         data-title="Diberkatilah"
                         data-credits="(Ps. Thomas Candra • Blessings Worship)"
                         data-desc="Lagu penyembahan yang dibawakan oleh Pdm. Thomas Candra Susento bersama Blessings Worship, meneguhkan iman jemaat untuk hidup dalam berkat, pengucapan syukur, dan penyertaan Tuhan."
+                        data-youtube-url="https://youtu.be/Ka2xasa98sM?si=-wNJW1q5CGUsfKyg"
                         type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">02</span>
@@ -461,6 +463,7 @@
                         data-title="DISAAT TAK SETIA TUHAN SETIA"
                         data-credits="(Ps. Thomas Candra • IFLC Worship)"
                         data-desc="Lagu penyembahan langsung bersama Ps. Thomas Candra dan tim IFLC Worship yang menyatakan kesetiaan Tuhan Yesus yang tidak pernah berubah meski di tengah kelemahan manusia."
+                        data-youtube-url="https://youtu.be/wVras4kdJRM?si=bCXhhCvcrlNQE-7c"
                         type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">03</span>
@@ -489,6 +492,7 @@
                         data-title="Ku Mau Iring-Mu"
                         data-credits="(Ps. Thomas Candra)"
                         data-desc="Nyanyian penyerahan diri dan komitmen setia mengiring Tuhan Yesus seumur hidup bersama Pdm. Thomas Candra Susento."
+                        data-youtube-url="https://youtu.be/_6hKlepUxvE?si=_MIAXfTHsjcYZOE9"
                         type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">04</span>
@@ -517,6 +521,7 @@
                         data-title="Selalu Ditolong Tuhan"
                         data-credits="(Ps. Thomas Candra feat. Dave Gerard Que)"
                         data-desc="Lagu penyembahan kolaborasi Ps. Thomas Candra dan Dave Gerard Que yang menguatkan hati bahwa pertolongan Tuhan selalu tepat pada waktunya."
+                        data-youtube-url="https://youtu.be/Ugi8HSKGqpE?si=niGqY0W39GvW9cLz"
                         type="button">
                   <div class="flex items-center gap-4">
                     <span class="font-label-md text-label-md text-on-surface-variant w-5">05</span>
@@ -537,19 +542,11 @@
                 </button>
               </div>
 
-              <!-- Platform Pemutar Musik -->
+              <!-- Platform Pemutar Musik (YouTube) -->
               <div class="flex flex-wrap items-center gap-3 pt-2">
-                <a class="inline-flex items-center gap-2 bg-on-surface text-white font-label-md text-label-md px-4 py-2 rounded-full hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://open.spotify.com/" rel="noopener noreferrer" target="_blank">
-                  <span class="material-symbols-outlined text-[16px]">graphic_eq</span>
-                  <span>Spotify</span>
-                </a>
-                <a class="inline-flex items-center gap-2 bg-white text-on-surface border border-on-surface/80 font-label-md text-label-md px-4 py-2 rounded-full hover:bg-primary-container transition-colors duration-200" href="https://music.apple.com/" rel="noopener noreferrer" target="_blank">
-                  <span class="material-symbols-outlined text-[16px]">music_note</span>
-                  <span>Apple Music</span>
-                </a>
-                <a class="inline-flex items-center gap-2 bg-white text-on-surface border border-on-surface/80 font-label-md text-label-md px-4 py-2 rounded-full hover:bg-primary-container transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
-                  <span class="material-symbols-outlined text-[16px]">smart_display</span>
-                  <span>YouTube Music</span>
+                <a id="showcase-youtube-link" class="inline-flex items-center gap-2 bg-on-surface text-white font-label-md text-label-md px-5 py-2.5 rounded-full hover:bg-on-secondary-fixed-variant transition-colors duration-200 shadow-sm" href="https://youtu.be/zXehrjfrmao?si=tXRE0gd1ODkIKXcP" rel="noopener noreferrer" target="_blank">
+                  <span class="material-symbols-outlined text-[18px]">smart_display</span>
+                  <span id="showcase-youtube-label">Tonton di YouTube — Yesus Setia</span>
                 </a>
               </div>
             </div>
@@ -714,6 +711,8 @@
     const showcaseTitle = document.getElementById('showcase-title');
     const showcaseCredits = document.getElementById('showcase-credits');
     const showcaseDesc = document.getElementById('showcase-desc');
+    const showcaseYoutubeLink = document.getElementById('showcase-youtube-link');
+    const showcaseYoutubeLabel = document.getElementById('showcase-youtube-label');
 
     let activeTrackIndex = 0;
     let isPlaying = false;
@@ -740,6 +739,12 @@
       }
       if (row.dataset.desc && showcaseDesc) {
         showcaseDesc.textContent = row.dataset.desc;
+      }
+      if (row.dataset.youtubeUrl && showcaseYoutubeLink) {
+        showcaseYoutubeLink.href = row.dataset.youtubeUrl;
+      }
+      if (row.dataset.title && showcaseYoutubeLabel) {
+        showcaseYoutubeLabel.textContent = `Tonton di YouTube — ${row.dataset.title}`;
       }
     }
 
