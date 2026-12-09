@@ -365,8 +365,8 @@
                 </p>
               </div>
 
-              <!-- Pemutar Audio Interaktif (Awal Pause, Diputar Saat Tombol Play Ditekan) -->
-              <video id="worship-audio" class="sr-only" playsinline preload="metadata">
+              <!-- Pemutar Audio Interaktif (Awal Pause, Diputar Loop Saat Tombol Play Ditekan) -->
+              <video id="worship-audio" class="sr-only" playsinline loop preload="metadata">
                 <source src="assets/audio/yesus-setia.mp4" type="video/mp4">
               </video>
 
@@ -740,6 +740,8 @@
       });
     });
 
+    audioEl.loop = true;
+
     audioEl.addEventListener('timeupdate', () => {
       const duration = audioEl.duration || 56;
       if (yesusSetiaTime && !audioEl.paused) {
@@ -748,12 +750,10 @@
     });
 
     audioEl.addEventListener('ended', () => {
-      isPlaying = false;
-      audioEl.currentTime = 0;
-      if (yesusSetiaTime) {
-        yesusSetiaTime.textContent = formatTime(audioEl.duration || 56);
+      if (isPlaying) {
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
       }
-      syncPlayerUI();
     });
 
     syncPlayerUI();
