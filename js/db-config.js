@@ -4,8 +4,8 @@
  * - Jika Anda mengisi supabaseUrl & supabaseAnonKey, halaman GitHub Pages otomatis membaca dari Supabase Postgres + Storage
  */
 window.IFLC_DB_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://jmmrhjfwsvavcsoztive.supabase.co',
+  supabaseAnonKey: 'sb_publishable_LWhfQOJo3K3hjDVuIppUXQ_xFoCxaMJ',
   fallbackJsonPath: 'database/iflc_data.json',
   defaultRemoteHeroVideoUrl: 'https://stevannes.github.io/IFLC_landing_page/assets/videos/hero-worship.mp4'
 };
@@ -20,9 +20,11 @@ window.loadIflcDatabase = async function loadIflcDatabase() {
   if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
     const base = cfg.supabaseUrl.replace(/\/+$/, '');
     const headers = {
-      apikey: cfg.supabaseAnonKey,
-      Authorization: `Bearer ${cfg.supabaseAnonKey}`
+      apikey: cfg.supabaseAnonKey
     };
+    if (cfg.supabaseAnonKey.startsWith('eyJ')) {
+      headers.Authorization = `Bearer ${cfg.supabaseAnonKey}`;
+    }
 
     try {
       const [branchesRes, mediaRes, songsRes] = await Promise.all([

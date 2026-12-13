@@ -120,7 +120,17 @@ INSERT INTO storage.buckets (id, name, public)
 VALUES ('iflc-media', 'iflc-media', true)
 ON CONFLICT (id) DO NOTHING;
 
--- Aktifkan Public Read (RLS) agar Website Statis GitHub Pages dapat membaca data
+-- Aktifkan Public Read (GRANT + RLS) agar Website Statis GitHub Pages dapat membaca data
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON
+  public.branches,
+  public.worship_schedules,
+  public.events,
+  public.online_programs,
+  public.media_assets,
+  public.pastor_songs
+TO anon, authenticated;
+
 ALTER TABLE public.branches ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.worship_schedules ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.events ENABLE ROW LEVEL SECURITY;
