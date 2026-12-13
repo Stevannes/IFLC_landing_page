@@ -25,14 +25,16 @@ window.loadIflcDatabase = async function loadIflcDatabase() {
     };
 
     try {
-      const [branchesRes, mediaRes] = await Promise.all([
+      const [branchesRes, mediaRes, songsRes] = await Promise.all([
         fetch(`${base}/rest/v1/branches?select=*&order=sort_order.asc`, { headers }),
-        fetch(`${base}/rest/v1/media_assets?asset_key=eq.hero_background_video&select=*`, { headers })
+        fetch(`${base}/rest/v1/media_assets?select=*`, { headers }),
+        fetch(`${base}/rest/v1/pastor_songs?select=*&order=sort_order.asc`, { headers })
       ]);
 
       if (branchesRes.ok && mediaRes.ok) {
         const branchesRows = await branchesRes.json();
         const mediaRows = await mediaRes.json();
+        const songsRows = songsRes.ok ? await songsRes.json() : [];
 
         const mappedBranches = branchesRows.map((b) => ({
           id: b.slug,
@@ -52,7 +54,9 @@ window.loadIflcDatabase = async function loadIflcDatabase() {
 
         window.__IFLC_DB__ = {
           branches: mappedBranches,
-          heroVideo: mediaRows[0] || null
+          heroVideo: mediaRows.find((m) => m.asset_key === 'hero_background_video') || null,
+          mediaAssets: mediaRows,
+          pastorSongs: songsRows
         };
         return window.__IFLC_DB__;
       }
@@ -68,6 +72,8 @@ window.loadIflcDatabase = async function loadIflcDatabase() {
       window.__IFLC_DB__ = {
         branches: json.branches || [],
         heroVideo: (json.media_assets && json.media_assets.hero_background_video) || null,
+        mediaAssets: json.media_assets ? Object.values(json.media_assets) : [],
+        pastorSongs: json.pastor_songs || [],
         worshipSchedules: json.worship_schedules || [],
         events: json.events || [],
         onlinePrograms: json.online_programs || []

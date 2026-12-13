@@ -25,9 +25,326 @@
       "media_type": "image",
       "mime_type": "image/webp",
       "local_path": "assets/images/iflc-vision-bg.webp",
-      "remote_url": "https://raw.githubusercontent.com/Stevannes/IFLC_landing_page/main/assets/images/iflc-vision-bg.webp"
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/iflc-vision-bg.webp",
+      "file_size_bytes": 48486
+    },
+    "iflc_logo": {
+      "asset_key": "iflc_logo",
+      "title": "Logo Resmi IFLC (International Father's Love Church)",
+      "media_type": "image",
+      "mime_type": "image/png",
+      "local_path": "assets/images/iflc-logo.png",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/iflc-logo.png",
+      "file_size_bytes": 7145
+    },
+    "hero_video_poster": {
+      "asset_key": "hero_video_poster",
+      "title": "Poster Video Latar Hero IFLC",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/hero-video-poster.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/hero-video-poster.jpg",
+      "file_size_bytes": 83879
+    },
+    "worship_hero_photo": {
+      "asset_key": "worship_hero_photo",
+      "title": "Foto Penyembahan Hero IFLC",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/worship-hero.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/worship-hero.jpg",
+      "file_size_bytes": 737399
+    },
+    "tangerang_branch_photo": {
+      "asset_key": "tangerang_branch_photo",
+      "title": "Gedung Ibadah IFLC Cabang Tangerang",
+      "media_type": "image",
+      "mime_type": "image/webp",
+      "local_path": "assets/images/iflc-tangerang.webp",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/iflc-tangerang.webp",
+      "file_size_bytes": 35388
+    },
+    "indonesia_singapore_map": {
+      "asset_key": "indonesia_singapore_map",
+      "title": "Peta Jangkauan Cabang IFLC Indonesia & Singapura",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/indonesia-singapore-map.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/indonesia-singapore-map.jpg",
+      "file_size_bytes": 494915
+    },
+    "pastor_portrait": {
+      "asset_key": "pastor_portrait",
+      "title": "Foto Potret Gembala Sidang Pdm. Thomas Candra Susento, S.Th.",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/pastor-portrait.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/pastor-portrait.jpg",
+      "file_size_bytes": 552054
+    },
+    "song_yesus_setia_audio": {
+      "asset_key": "song_yesus_setia_audio",
+      "title": "Audio Lagu: Yesus Setia",
+      "media_type": "audio",
+      "mime_type": "video/mp4",
+      "local_path": "assets/audio/yesus-setia.mp4",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/yesus-setia.mp4",
+      "poster_path": "assets/images/yesus-setia.jpg",
+      "file_size_bytes": 57507045
+    },
+    "song_diberkatilah_audio": {
+      "asset_key": "song_diberkatilah_audio",
+      "title": "Audio Lagu: Diberkatilah",
+      "media_type": "audio",
+      "mime_type": "video/mp4",
+      "local_path": "assets/audio/diberkatilah.mp4",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/diberkatilah.mp4",
+      "poster_path": "assets/images/diberkatilah.jpg",
+      "file_size_bytes": 35579032
+    },
+    "song_disaat_tak_setia_audio": {
+      "asset_key": "song_disaat_tak_setia_audio",
+      "title": "Audio Lagu: DISAAT TAK SETIA TUHAN SETIA",
+      "media_type": "audio",
+      "mime_type": "audio/mpeg",
+      "local_path": "assets/audio/disaat-tak-setia.mp3",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/disaat-tak-setia.mp3",
+      "poster_path": "assets/images/disaat-tak-setia.jpg",
+      "file_size_bytes": 1167808
+    },
+    "song_ku_mau_iring_mu_audio": {
+      "asset_key": "song_ku_mau_iring_mu_audio",
+      "title": "Audio Lagu: Ku Mau Iring-Mu",
+      "media_type": "audio",
+      "mime_type": "video/mp4",
+      "local_path": "assets/audio/ku-mau-iring-mu.mp4",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/ku-mau-iring-mu.mp4",
+      "poster_path": "assets/images/ku-mau-iring-mu.jpg",
+      "file_size_bytes": 90705244
+    },
+    "song_selalu_ditolong_tuhan_audio": {
+      "asset_key": "song_selalu_ditolong_tuhan_audio",
+      "title": "Audio Lagu: Selalu Ditolong Tuhan",
+      "media_type": "audio",
+      "mime_type": "audio/mp4",
+      "local_path": "assets/audio/selalu-ditolong-tuhan.m4a",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/selalu-ditolong-tuhan.m4a",
+      "poster_path": "assets/images/selalu-ditolong-tuhan.jpg",
+      "file_size_bytes": 3475863
+    },
+    "song_yesus_setia_cover": {
+      "asset_key": "song_yesus_setia_cover",
+      "title": "Sampul Lagu: Yesus Setia",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/yesus-setia.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/yesus-setia.jpg",
+      "file_size_bytes": 73933
+    },
+    "song_diberkatilah_cover": {
+      "asset_key": "song_diberkatilah_cover",
+      "title": "Sampul Lagu: Diberkatilah",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/diberkatilah.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/diberkatilah.jpg",
+      "file_size_bytes": 494631
+    },
+    "song_disaat_tak_setia_cover": {
+      "asset_key": "song_disaat_tak_setia_cover",
+      "title": "Sampul Lagu: DISAAT TAK SETIA TUHAN SETIA",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/disaat-tak-setia.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/disaat-tak-setia.jpg",
+      "file_size_bytes": 602195
+    },
+    "song_ku_mau_iring_mu_cover": {
+      "asset_key": "song_ku_mau_iring_mu_cover",
+      "title": "Sampul Lagu: Ku Mau Iring-Mu",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/ku-mau-iring-mu.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/ku-mau-iring-mu.jpg",
+      "file_size_bytes": 629616
+    },
+    "song_selalu_ditolong_tuhan_cover": {
+      "asset_key": "song_selalu_ditolong_tuhan_cover",
+      "title": "Sampul Lagu: Selalu Ditolong Tuhan",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/selalu-ditolong-tuhan.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/selalu-ditolong-tuhan.jpg",
+      "file_size_bytes": 608394
+    },
+    "album_embrace_cover": {
+      "asset_key": "album_embrace_cover",
+      "title": "Sampul Diskografi: Dalam Pelukan Kasih Bapa",
+      "media_type": "image",
+      "mime_type": "image/png",
+      "local_path": "assets/images/album-embrace.png",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/album-embrace.png",
+      "file_size_bytes": 689672
+    },
+    "album_morning_mercies_cover": {
+      "asset_key": "album_morning_mercies_cover",
+      "title": "Sampul Diskografi: Kemurahan di Pagi Hari",
+      "media_type": "image",
+      "mime_type": "image/png",
+      "local_path": "assets/images/album-morning-mercies.png",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/album-morning-mercies.png",
+      "file_size_bytes": 591631
+    },
+    "album_candlelight_cover": {
+      "asset_key": "album_candlelight_cover",
+      "title": "Sampul Diskografi: Doa Malam yang Kudus",
+      "media_type": "image",
+      "mime_type": "image/png",
+      "local_path": "assets/images/album-candlelight.png",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/album-candlelight.png",
+      "file_size_bytes": 507817
+    },
+    "album_pure_cover": {
+      "asset_key": "album_pure_cover",
+      "title": "Sampul Album: Murni & Tak Bercacat",
+      "media_type": "image",
+      "mime_type": "image/png",
+      "local_path": "assets/images/album-pure.png",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/album-pure.png",
+      "file_size_bytes": 654745
+    },
+    "event_christmas_celebration": {
+      "asset_key": "event_christmas_celebration",
+      "title": "Poster Acara: Christmas Celebration",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/event-christmas-celebration.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/event-christmas-celebration.jpg",
+      "file_size_bytes": 261516
+    },
+    "event_ibadah_natal": {
+      "asset_key": "event_ibadah_natal",
+      "title": "Poster Acara: Ibadah Perayaan Natal",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/event-ibadah-natal.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/event-ibadah-natal.jpg",
+      "file_size_bytes": 241102
+    },
+    "event_grateful_journey": {
+      "asset_key": "event_grateful_journey",
+      "title": "Poster Acara: Grateful for the Journey",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/event-grateful-journey.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/event-grateful-journey.jpg",
+      "file_size_bytes": 210036
+    },
+    "event_start_right": {
+      "asset_key": "event_start_right",
+      "title": "Poster Acara: Don't Just Start, Start Right!",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/event-start-right.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/event-start-right.jpg",
+      "file_size_bytes": 203150
+    },
+    "program_morning_blessing": {
+      "asset_key": "program_morning_blessing",
+      "title": "Poster Program: Morning Blessing HD",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/morning-blessing-hd.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/morning-blessing-hd.jpg",
+      "file_size_bytes": 235623
+    },
+    "program_thoms_ngopi_bareng": {
+      "asset_key": "program_thoms_ngopi_bareng",
+      "title": "Poster Program: Thoms Ngopi Bareng HD",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "local_path": "assets/images/thoms-ngopi-bareng-hd.jpg",
+      "remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/thoms-ngopi-bareng-hd.jpg",
+      "file_size_bytes": 644983
     }
   },
+  "pastor_songs": [
+    {
+      "slug": "yesus-setia",
+      "track_number": 1,
+      "title": "Yesus Setia",
+      "credits": "(Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan)",
+      "description": "Ditulis oleh Jason Irwan dan dibawakan bersama Pdm. Thomas Candra Susento serta Jacqlien Celosse, lagu penyembahan ini mengajak setiap jemaat mengingat kasih dan kesetiaan Tuhan Yesus di segala musim kehidupan.",
+      "audio_path": "assets/audio/yesus-setia.mp4",
+      "audio_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/yesus-setia.mp4",
+      "audio_mime_type": "video/mp4",
+      "audio_size_bytes": 57507045,
+      "cover_image_path": "assets/images/yesus-setia.jpg",
+      "cover_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/yesus-setia.jpg",
+      "youtube_url": "https://youtu.be/zXehrjfrmao?si=tXRE0gd1ODkIKXcP",
+      "is_looping": true
+    },
+    {
+      "slug": "diberkatilah",
+      "track_number": 2,
+      "title": "Diberkatilah",
+      "credits": "(Ps. Thomas Candra • Blessings Worship)",
+      "description": "Lagu penyembahan yang dibawakan oleh Pdm. Thomas Candra Susento bersama Blessings Worship, meneguhkan iman jemaat untuk hidup dalam berkat, pengucapan syukur, dan penyertaan Tuhan.",
+      "audio_path": "assets/audio/diberkatilah.mp4",
+      "audio_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/diberkatilah.mp4",
+      "audio_mime_type": "video/mp4",
+      "audio_size_bytes": 35579032,
+      "cover_image_path": "assets/images/diberkatilah.jpg",
+      "cover_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/diberkatilah.jpg",
+      "youtube_url": "https://youtu.be/Ka2xasa98sM?si=-wNJW1q5CGUsfKyg",
+      "is_looping": true
+    },
+    {
+      "slug": "disaat-tak-setia-tuhan-setia",
+      "track_number": 3,
+      "title": "DISAAT TAK SETIA TUHAN SETIA",
+      "credits": "(Ps. Thomas Candra • IFLC Worship)",
+      "description": "Lagu penyembahan langsung bersama Ps. Thomas Candra dan tim IFLC Worship yang menyatakan kesetiaan Tuhan Yesus yang tidak pernah berubah meski di tengah kelemahan manusia.",
+      "audio_path": "assets/audio/disaat-tak-setia.mp3",
+      "audio_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/disaat-tak-setia.mp3",
+      "audio_mime_type": "audio/mpeg",
+      "audio_size_bytes": 1167808,
+      "cover_image_path": "assets/images/disaat-tak-setia.jpg",
+      "cover_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/disaat-tak-setia.jpg",
+      "youtube_url": "https://youtu.be/wVras4kdJRM?si=bCXhhCvcrlNQE-7c",
+      "is_looping": true
+    },
+    {
+      "slug": "ku-mau-iring-mu",
+      "track_number": 4,
+      "title": "Ku Mau Iring-Mu",
+      "credits": "(Ps. Thomas Candra)",
+      "description": "Nyanyian penyerahan diri dan komitmen setia mengiring Tuhan Yesus seumur hidup bersama Pdm. Thomas Candra Susento.",
+      "audio_path": "assets/audio/ku-mau-iring-mu.mp4",
+      "audio_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/ku-mau-iring-mu.mp4",
+      "audio_mime_type": "video/mp4",
+      "audio_size_bytes": 90705244,
+      "cover_image_path": "assets/images/ku-mau-iring-mu.jpg",
+      "cover_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/ku-mau-iring-mu.jpg",
+      "youtube_url": "https://youtu.be/_6hKlepUxvE?si=_MIAXfTHsjcYZOE9",
+      "is_looping": true
+    },
+    {
+      "slug": "selalu-ditolong-tuhan",
+      "track_number": 5,
+      "title": "Selalu Ditolong Tuhan",
+      "credits": "(Ps. Thomas Candra feat. Dave Gerard Que)",
+      "description": "Lagu penyembahan kolaborasi Ps. Thomas Candra dan Dave Gerard Que yang menguatkan hati bahwa pertolongan Tuhan selalu tepat pada waktunya.",
+      "audio_path": "assets/audio/selalu-ditolong-tuhan.m4a",
+      "audio_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/audio/selalu-ditolong-tuhan.m4a",
+      "audio_mime_type": "audio/mp4",
+      "audio_size_bytes": 3475863,
+      "cover_image_path": "assets/images/selalu-ditolong-tuhan.jpg",
+      "cover_remote_url": "https://stevannes.github.io/IFLC_landing_page/assets/images/selalu-ditolong-tuhan.jpg",
+      "youtube_url": "https://youtu.be/Ugi8HSKGqpE?si=niGqY0W39GvW9cLz",
+      "is_looping": true
+    }
+  ],
   "branches": [
     {
       "id": "pontianak",

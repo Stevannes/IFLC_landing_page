@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS public.online_programs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 5. Tabel Media & Video Website (Menyimpan URL Video Latar Hero)
+-- 5. Tabel Media Website (Video, Audio Lagu & Seluruh Gambar Resmi IFLC)
 CREATE TABLE IF NOT EXISTS public.media_assets (
   id BIGSERIAL PRIMARY KEY,
   asset_key TEXT UNIQUE NOT NULL,
@@ -93,8 +93,28 @@ CREATE TABLE IF NOT EXISTS public.media_assets (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 6. Tabel Lagu Pujian Gembala Sidang IFLC (Audio + Sampul + Link YouTube)
+CREATE TABLE IF NOT EXISTS public.pastor_songs (
+  id BIGSERIAL PRIMARY KEY,
+  slug TEXT UNIQUE NOT NULL,
+  track_number INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  credits TEXT NOT NULL,
+  description TEXT NOT NULL,
+  audio_path TEXT NOT NULL,
+  audio_remote_url TEXT NOT NULL,
+  audio_mime_type TEXT NOT NULL,
+  audio_size_bytes BIGINT,
+  cover_image_path TEXT NOT NULL,
+  cover_remote_url TEXT NOT NULL,
+  youtube_url TEXT NOT NULL,
+  is_looping BOOLEAN NOT NULL DEFAULT TRUE,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- =============================================================================
--- Storage Bucket Publik untuk Video & Media (Khusus Supabase Storage)
+-- Storage Bucket Publik untuk Video, Audio & Gambar (Khusus Supabase Storage)
 -- =============================================================================
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('iflc-media', 'iflc-media', true)
@@ -106,6 +126,7 @@ ALTER TABLE public.worship_schedules ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.online_programs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.media_assets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pastor_songs ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Public read branches" ON public.branches;
 CREATE POLICY "Public read branches" ON public.branches FOR SELECT USING (true);
@@ -122,24 +143,159 @@ CREATE POLICY "Public read online_programs" ON public.online_programs FOR SELECT
 DROP POLICY IF EXISTS "Public read media_assets" ON public.media_assets;
 CREATE POLICY "Public read media_assets" ON public.media_assets FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "Public read pastor_songs" ON public.pastor_songs;
+CREATE POLICY "Public read pastor_songs" ON public.pastor_songs FOR SELECT USING (true);
+
 -- =============================================================================
--- Seed Data Resmi IFLC
+-- Seed Data Resmi Media Assets (1 Video + 5 Lagu + 22 Gambar = 28 Aset)
 -- =============================================================================
 INSERT INTO public.media_assets (asset_key, title, media_type, mime_type, local_path, remote_url, poster_path, file_size_bytes, metadata)
-VALUES (
-  'hero_background_video',
-  'IFLC Hero Worship Background Video (4K 60fps)',
-  'video',
-  'video/mp4',
-  'assets/videos/hero-worship.mp4',
-  'https://stevannes.github.io/IFLC_landing_page/assets/videos/hero-worship.mp4',
-  'assets/images/hero-video-poster.jpg',
-  43183328,
-  '{"resolution": "3840x2160", "fps": 60, "duration_seconds": 45, "faststart": true, "muted_loop": true}'::JSONB
-)
+VALUES
+  ('hero_background_video', 'IFLC Hero Worship Background Video (4K 60fps)', 'video', 'video/mp4', 'assets/videos/hero-worship.mp4', 'https://stevannes.github.io/IFLC_landing_page/assets/videos/hero-worship.mp4', 'assets/images/hero-video-poster.jpg', 43183328, '{"resolution": "3840x2160", "fps": 60, "duration_seconds": 45, "faststart": true, "muted_loop": true}'::JSONB),
+
+  -- Audio Lagu Pujian Gembala Sidang
+  ('song_yesus_setia_audio', 'Audio Lagu: Yesus Setia', 'audio', 'video/mp4', 'assets/audio/yesus-setia.mp4', 'https://stevannes.github.io/IFLC_landing_page/assets/audio/yesus-setia.mp4', 'assets/images/yesus-setia.jpg', 57507045, '{"track_number": 1, "loop": true}'::JSONB),
+  ('song_diberkatilah_audio', 'Audio Lagu: Diberkatilah', 'audio', 'video/mp4', 'assets/audio/diberkatilah.mp4', 'https://stevannes.github.io/IFLC_landing_page/assets/audio/diberkatilah.mp4', 'assets/images/diberkatilah.jpg', 35579032, '{"track_number": 2, "loop": true}'::JSONB),
+  ('song_disaat_tak_setia_audio', 'Audio Lagu: DISAAT TAK SETIA TUHAN SETIA', 'audio', 'audio/mpeg', 'assets/audio/disaat-tak-setia.mp3', 'https://stevannes.github.io/IFLC_landing_page/assets/audio/disaat-tak-setia.mp3', 'assets/images/disaat-tak-setia.jpg', 1167808, '{"track_number": 3, "loop": true}'::JSONB),
+  ('song_ku_mau_iring_mu_audio', 'Audio Lagu: Ku Mau Iring-Mu', 'audio', 'video/mp4', 'assets/audio/ku-mau-iring-mu.mp4', 'https://stevannes.github.io/IFLC_landing_page/assets/audio/ku-mau-iring-mu.mp4', 'assets/images/ku-mau-iring-mu.jpg', 90705244, '{"track_number": 4, "loop": true}'::JSONB),
+  ('song_selalu_ditolong_tuhan_audio', 'Audio Lagu: Selalu Ditolong Tuhan', 'audio', 'audio/mp4', 'assets/audio/selalu-ditolong-tuhan.m4a', 'https://stevannes.github.io/IFLC_landing_page/assets/audio/selalu-ditolong-tuhan.m4a', 'assets/images/selalu-ditolong-tuhan.jpg', 3475863, '{"track_number": 5, "loop": true}'::JSONB),
+
+  -- Gambar Utama Website & Gembala Sidang
+  ('iflc_logo', 'Logo Resmi IFLC (International Father''s Love Church)', 'image', 'image/png', 'assets/images/iflc-logo.png', 'https://stevannes.github.io/IFLC_landing_page/assets/images/iflc-logo.png', NULL, 7145, '{"section": "brand"}'::JSONB),
+  ('hero_video_poster', 'Poster Video Latar Hero IFLC', 'image', 'image/jpeg', 'assets/images/hero-video-poster.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/hero-video-poster.jpg', NULL, 83879, '{"section": "hero"}'::JSONB),
+  ('worship_hero_photo', 'Foto Penyembahan Hero IFLC', 'image', 'image/jpeg', 'assets/images/worship-hero.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/worship-hero.jpg', NULL, 737399, '{"section": "hero"}'::JSONB),
+  ('vision_hall_photo', 'Ruang Ibadah International Father''s Love Church', 'image', 'image/webp', 'assets/images/iflc-vision-bg.webp', 'https://stevannes.github.io/IFLC_landing_page/assets/images/iflc-vision-bg.webp', NULL, 48486, '{"section": "vision"}'::JSONB),
+  ('tangerang_branch_photo', 'Gedung Ibadah IFLC Cabang Tangerang', 'image', 'image/webp', 'assets/images/iflc-tangerang.webp', 'https://stevannes.github.io/IFLC_landing_page/assets/images/iflc-tangerang.webp', NULL, 35388, '{"section": "branches", "slug": "tangerang"}'::JSONB),
+  ('indonesia_singapore_map', 'Peta Jangkauan Cabang IFLC Indonesia & Singapura', 'image', 'image/jpeg', 'assets/images/indonesia-singapore-map.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/indonesia-singapore-map.jpg', NULL, 494915, '{"section": "locations"}'::JSONB),
+  ('pastor_portrait', 'Foto Potret Gembala Sidang Pdm. Thomas Candra Susento, S.Th.', 'image', 'image/jpeg', 'assets/images/pastor-portrait.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/pastor-portrait.jpg', NULL, 552054, '{"section": "gembala-sidang"}'::JSONB),
+
+  -- Sampul Lagu Gembala Sidang & Diskografi
+  ('song_yesus_setia_cover', 'Sampul Lagu: Yesus Setia', 'image', 'image/jpeg', 'assets/images/yesus-setia.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/yesus-setia.jpg', NULL, 73933, '{"section": "gembala-sidang", "track_number": 1}'::JSONB),
+  ('song_diberkatilah_cover', 'Sampul Lagu: Diberkatilah', 'image', 'image/jpeg', 'assets/images/diberkatilah.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/diberkatilah.jpg', NULL, 494631, '{"section": "gembala-sidang", "track_number": 2}'::JSONB),
+  ('song_disaat_tak_setia_cover', 'Sampul Lagu: DISAAT TAK SETIA TUHAN SETIA', 'image', 'image/jpeg', 'assets/images/disaat-tak-setia.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/disaat-tak-setia.jpg', NULL, 602195, '{"section": "gembala-sidang", "track_number": 3}'::JSONB),
+  ('song_ku_mau_iring_mu_cover', 'Sampul Lagu: Ku Mau Iring-Mu', 'image', 'image/jpeg', 'assets/images/ku-mau-iring-mu.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/ku-mau-iring-mu.jpg', NULL, 629616, '{"section": "gembala-sidang", "track_number": 4}'::JSONB),
+  ('song_selalu_ditolong_tuhan_cover', 'Sampul Lagu: Selalu Ditolong Tuhan', 'image', 'image/jpeg', 'assets/images/selalu-ditolong-tuhan.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/selalu-ditolong-tuhan.jpg', NULL, 608394, '{"section": "gembala-sidang", "track_number": 5}'::JSONB),
+  ('album_embrace_cover', 'Sampul Diskografi: Dalam Pelukan Kasih Bapa', 'image', 'image/png', 'assets/images/album-embrace.png', 'https://stevannes.github.io/IFLC_landing_page/assets/images/album-embrace.png', NULL, 689672, '{"section": "discography"}'::JSONB),
+  ('album_morning_mercies_cover', 'Sampul Diskografi: Kemurahan di Pagi Hari', 'image', 'image/png', 'assets/images/album-morning-mercies.png', 'https://stevannes.github.io/IFLC_landing_page/assets/images/album-morning-mercies.png', NULL, 591631, '{"section": "discography"}'::JSONB),
+  ('album_candlelight_cover', 'Sampul Diskografi: Doa Malam yang Kudus', 'image', 'image/png', 'assets/images/album-candlelight.png', 'https://stevannes.github.io/IFLC_landing_page/assets/images/album-candlelight.png', NULL, 507817, '{"section": "discography"}'::JSONB),
+  ('album_pure_cover', 'Sampul Album: Murni & Tak Bercacat', 'image', 'image/png', 'assets/images/album-pure.png', 'https://stevannes.github.io/IFLC_landing_page/assets/images/album-pure.png', NULL, 654745, '{"section": "discography"}'::JSONB),
+
+  -- Gambar Acara Spesial & Program Online
+  ('event_christmas_celebration', 'Poster Acara: Christmas Celebration', 'image', 'image/jpeg', 'assets/images/event-christmas-celebration.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/event-christmas-celebration.jpg', NULL, 261516, '{"section": "events"}'::JSONB),
+  ('event_ibadah_natal', 'Poster Acara: Ibadah Perayaan Natal', 'image', 'image/jpeg', 'assets/images/event-ibadah-natal.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/event-ibadah-natal.jpg', NULL, 241102, '{"section": "events"}'::JSONB),
+  ('event_grateful_journey', 'Poster Acara: Grateful for the Journey', 'image', 'image/jpeg', 'assets/images/event-grateful-journey.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/event-grateful-journey.jpg', NULL, 210036, '{"section": "events"}'::JSONB),
+  ('event_start_right', 'Poster Acara: Don''t Just Start, Start Right!', 'image', 'image/jpeg', 'assets/images/event-start-right.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/event-start-right.jpg', NULL, 203150, '{"section": "events"}'::JSONB),
+  ('program_morning_blessing', 'Poster Program: Morning Blessing HD', 'image', 'image/jpeg', 'assets/images/morning-blessing-hd.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/morning-blessing-hd.jpg', NULL, 235623, '{"section": "online-service"}'::JSONB),
+  ('program_thoms_ngopi_bareng', 'Poster Program: Thoms Ngopi Bareng HD', 'image', 'image/jpeg', 'assets/images/thoms-ngopi-bareng-hd.jpg', 'https://stevannes.github.io/IFLC_landing_page/assets/images/thoms-ngopi-bareng-hd.jpg', NULL, 644983, '{"section": "online-service"}'::JSONB)
 ON CONFLICT (asset_key) DO UPDATE SET
+  title = EXCLUDED.title,
+  media_type = EXCLUDED.media_type,
+  mime_type = EXCLUDED.mime_type,
+  local_path = EXCLUDED.local_path,
   remote_url = EXCLUDED.remote_url,
+  poster_path = EXCLUDED.poster_path,
+  file_size_bytes = EXCLUDED.file_size_bytes,
   metadata = EXCLUDED.metadata;
+
+-- =============================================================================
+-- Seed Data 5 Lagu Pujian Gembala Sidang (pastor_songs)
+-- =============================================================================
+INSERT INTO public.pastor_songs (slug, track_number, title, credits, description, audio_path, audio_remote_url, audio_mime_type, audio_size_bytes, cover_image_path, cover_remote_url, youtube_url, is_looping, sort_order)
+VALUES
+  (
+    'yesus-setia',
+    1,
+    'Yesus Setia',
+    '(Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan)',
+    'Ditulis oleh Jason Irwan dan dibawakan bersama Pdm. Thomas Candra Susento serta Jacqlien Celosse, lagu penyembahan ini mengajak setiap jemaat mengingat kasih dan kesetiaan Tuhan Yesus di segala musim kehidupan.',
+    'assets/audio/yesus-setia.mp4',
+    'https://stevannes.github.io/IFLC_landing_page/assets/audio/yesus-setia.mp4',
+    'video/mp4',
+    57507045,
+    'assets/images/yesus-setia.jpg',
+    'https://stevannes.github.io/IFLC_landing_page/assets/images/yesus-setia.jpg',
+    'https://youtu.be/zXehrjfrmao?si=tXRE0gd1ODkIKXcP',
+    true,
+    1
+  ),
+  (
+    'diberkatilah',
+    2,
+    'Diberkatilah',
+    '(Ps. Thomas Candra • Blessings Worship)',
+    'Lagu penyembahan yang dibawakan oleh Pdm. Thomas Candra Susento bersama Blessings Worship, meneguhkan iman jemaat untuk hidup dalam berkat, pengucapan syukur, dan penyertaan Tuhan.',
+    'assets/audio/diberkatilah.mp4',
+    'https://stevannes.github.io/IFLC_landing_page/assets/audio/diberkatilah.mp4',
+    'video/mp4',
+    35579032,
+    'assets/images/diberkatilah.jpg',
+    'https://stevannes.github.io/IFLC_landing_page/assets/images/diberkatilah.jpg',
+    'https://youtu.be/Ka2xasa98sM?si=-wNJW1q5CGUsfKyg',
+    true,
+    2
+  ),
+  (
+    'disaat-tak-setia-tuhan-setia',
+    3,
+    'DISAAT TAK SETIA TUHAN SETIA',
+    '(Ps. Thomas Candra • IFLC Worship)',
+    'Lagu penyembahan langsung bersama Ps. Thomas Candra dan tim IFLC Worship yang menyatakan kesetiaan Tuhan Yesus yang tidak pernah berubah meski di tengah kelemahan manusia.',
+    'assets/audio/disaat-tak-setia.mp3',
+    'https://stevannes.github.io/IFLC_landing_page/assets/audio/disaat-tak-setia.mp3',
+    'audio/mpeg',
+    1167808,
+    'assets/images/disaat-tak-setia.jpg',
+    'https://stevannes.github.io/IFLC_landing_page/assets/images/disaat-tak-setia.jpg',
+    'https://youtu.be/wVras4kdJRM?si=bCXhhCvcrlNQE-7c',
+    true,
+    3
+  ),
+  (
+    'ku-mau-iring-mu',
+    4,
+    'Ku Mau Iring-Mu',
+    '(Ps. Thomas Candra)',
+    'Nyanyian penyerahan diri dan komitmen setia mengiring Tuhan Yesus seumur hidup bersama Pdm. Thomas Candra Susento.',
+    'assets/audio/ku-mau-iring-mu.mp4',
+    'https://stevannes.github.io/IFLC_landing_page/assets/audio/ku-mau-iring-mu.mp4',
+    'video/mp4',
+    90705244,
+    'assets/images/ku-mau-iring-mu.jpg',
+    'https://stevannes.github.io/IFLC_landing_page/assets/images/ku-mau-iring-mu.jpg',
+    'https://youtu.be/_6hKlepUxvE?si=_MIAXfTHsjcYZOE9',
+    true,
+    4
+  ),
+  (
+    'selalu-ditolong-tuhan',
+    5,
+    'Selalu Ditolong Tuhan',
+    '(Ps. Thomas Candra feat. Dave Gerard Que)',
+    'Lagu penyembahan kolaborasi Ps. Thomas Candra dan Dave Gerard Que yang menguatkan hati bahwa pertolongan Tuhan selalu tepat pada waktunya.',
+    'assets/audio/selalu-ditolong-tuhan.m4a',
+    'https://stevannes.github.io/IFLC_landing_page/assets/audio/selalu-ditolong-tuhan.m4a',
+    'audio/mp4',
+    3475863,
+    'assets/images/selalu-ditolong-tuhan.jpg',
+    'https://stevannes.github.io/IFLC_landing_page/assets/images/selalu-ditolong-tuhan.jpg',
+    'https://youtu.be/Ugi8HSKGqpE?si=niGqY0W39GvW9cLz',
+    true,
+    5
+  )
+ON CONFLICT (slug) DO UPDATE SET
+  track_number = EXCLUDED.track_number,
+  title = EXCLUDED.title,
+  credits = EXCLUDED.credits,
+  description = EXCLUDED.description,
+  audio_path = EXCLUDED.audio_path,
+  audio_remote_url = EXCLUDED.audio_remote_url,
+  audio_mime_type = EXCLUDED.audio_mime_type,
+  audio_size_bytes = EXCLUDED.audio_size_bytes,
+  cover_image_path = EXCLUDED.cover_image_path,
+  cover_remote_url = EXCLUDED.cover_remote_url,
+  youtube_url = EXCLUDED.youtube_url,
+  is_looping = EXCLUDED.is_looping,
+  sort_order = EXCLUDED.sort_order;
 
 INSERT INTO public.branches (slug, code_label, name, region, badge, island, role, address, maps_url, image_path, tz_note, pos_x, pos_y, is_hq, label_pos, sort_order)
 VALUES
