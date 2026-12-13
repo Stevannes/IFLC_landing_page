@@ -166,13 +166,33 @@
           <img alt="Ibadah IFLC"
             class="w-full h-full object-cover opacity-85 brightness-[0.82] contrast-[1.06] ken-burns"
             id="heroBgFallback" src="assets/images/hero-video-poster.jpg">
-          <!-- Auto-Playing Full-Bleed Native 4K Landscape Background Video (Database-Backed) -->
-          <video autoplay
-            class="absolute inset-0 w-full h-full object-cover opacity-85 brightness-[0.82] contrast-[1.06]"
+          <!-- Auto-Playing Full-Bleed Background Video (Mobile Faststart 720p / Desktop 4K) -->
+          <video autoplay muted loop playsinline webkit-playsinline preload="metadata"
+            class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 brightness-[0.82] contrast-[1.06]"
+            data-mobile-src="assets/videos/hero-worship-mobile.mp4?v=720p-fast"
+            data-desktop-src="assets/videos/hero-worship.mp4?v=4k-compact"
             data-remote-src="https://stevannes.github.io/IFLC_landing_page/assets/videos/hero-worship.mp4"
-            id="heroBgVideo" loop muted playsinline poster="assets/images/hero-video-poster.jpg" preload="auto">
-            <source src="assets/videos/hero-worship.mp4?v=4k-compact" type="video/mp4">
+            id="heroBgVideo" poster="assets/images/hero-video-poster.jpg">
           </video>
+          <script>
+            (function () {
+              var v = document.getElementById('heroBgVideo');
+              if (!v) return;
+              var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+              var useMobile = (window.matchMedia && window.matchMedia('(max-width: 1023px), (pointer: coarse)').matches) || Boolean(conn && conn.saveData);
+              var mobileSrc = v.getAttribute('data-mobile-src') || 'assets/videos/hero-worship-mobile.mp4?v=720p-fast';
+              var desktopSrc = v.getAttribute('data-desktop-src') || 'assets/videos/hero-worship.mp4?v=4k-compact';
+              v.defaultMuted = true;
+              v.muted = true;
+              v.playsInline = true;
+              v.loop = true;
+              v.setAttribute('muted', '');
+              v.setAttribute('playsinline', '');
+              v.setAttribute('webkit-playsinline', '');
+              v.src = useMobile ? mobileSrc : desktopSrc;
+              v.play().catch(function () {});
+            })();
+          </script>
         </div>
 
         <!-- Aesthetic Dark Cinematic Overlays & Subtle Crimson Vignette -->
@@ -1154,8 +1174,8 @@
     window.Motion = { animate, inView, hover, stagger };
     window.dispatchEvent(new CustomEvent('iflc:motion-ready'));
   </script>
-  <script src="js/db-config.js?v=20261208"></script>
-  <script src="js/main.js?v=20261208"></script>
+  <script src="js/db-config.js?v=20261213"></script>
+  <script src="js/main.js?v=20261213-v2"></script>
 </body>
 
 </html>

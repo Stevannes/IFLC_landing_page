@@ -895,14 +895,20 @@ function renderBranchPins() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  /* Auto-activate and continuously loop Hero Background Video with Database / GitHub LFS fallback */
+  /* Auto-activate and continuously loop Hero Background Video with Mobile Faststart + Remote fallback */
   const heroVideo = document.getElementById('heroBgVideo');
   const heroFallback = document.getElementById('heroBgFallback');
 
   if (heroVideo) {
-    heroVideo.loop = true;
+    heroVideo.defaultMuted = true;
     heroVideo.muted = true;
+    heroVideo.playsInline = true;
+    heroVideo.loop = true;
+    heroVideo.setAttribute('muted', '');
+    heroVideo.setAttribute('playsinline', '');
+    heroVideo.setAttribute('webkit-playsinline', '');
 
+    let switchedToMobile = false;
     let switchedToRemote = false;
 
     const getRemoteVideoUrl = (db) => {
@@ -912,55 +918,112 @@ document.addEventListener('DOMContentLoaded', () => {
       return dbUrl || attrUrl || cfgUrl || '';
     };
 
+    const tryPlayHeroVideo = () => {
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      const promise = heroVideo.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {});
+      }
+    };
+
     const switchToRemoteVideo = (remoteUrl) => {
       if (switchedToRemote || !remoteUrl) return false;
       switchedToRemote = true;
       heroVideo.innerHTML = '';
       heroVideo.src = remoteUrl;
       heroVideo.load();
-      heroVideo.play().catch(() => {});
+      tryPlayHeroVideo();
       return true;
     };
 
-    const activateHeroVideo = () => {
-      heroVideo.classList.remove('hidden');
+    const showActiveVideo = () => {
+      heroVideo.classList.remove('hidden', 'opacity-0');
+      heroVideo.classList.add('opacity-85');
       if (heroFallback) heroFallback.classList.add('hidden');
-      heroVideo.play().catch(() => {});
     };
 
-    if (heroVideo.readyState >= 2) {
-      activateHeroVideo();
-    } else {
-      heroVideo.addEventListener('canplay', activateHeroVideo, { once: true });
+    const detachGestureUnlock = () => {
+      window.removeEventListener('touchstart', unlockHeroPlayback);
+      window.removeEventListener('pointerdown', unlockHeroPlayback);
+      window.removeEventListener('click', unlockHeroPlayback);
+      window.removeEventListener('scroll', unlockHeroPlayback);
+    };
+
+    function unlockHeroPlayback() {
+      if (heroVideo.dataset.manualPaused === 'true') {
+        detachGestureUnlock();
+        return;
+      }
+      if (heroVideo.paused) {
+        tryPlayHeroVideo();
+      } else if (!heroVideo.paused && heroVideo.currentTime > 0) {
+        showActiveVideo();
+        detachGestureUnlock();
+      }
     }
+
+    window.addEventListener('touchstart', unlockHeroPlayback, { passive: true });
+    window.addEventListener('pointerdown', unlockHeroPlayback, { passive: true });
+    window.addEventListener('click', unlockHeroPlayback, { passive: true });
+    window.addEventListener('scroll', unlockHeroPlayback, { passive: true });
+
+    if (!heroVideo.paused && heroVideo.currentTime > 0) {
+      showActiveVideo();
+      detachGestureUnlock();
+    } else {
+      heroVideo.addEventListener('canplay', () => {
+        if (heroVideo.dataset.manualPaused !== 'true') {
+          tryPlayHeroVideo();
+        }
+      }, { once: true });
+
+      heroVideo.addEventListener('playing', () => {
+        showActiveVideo();
+        detachGestureUnlock();
+      });
+
+      heroVideo.addEventListener('timeupdate', () => {
+        if (!heroVideo.paused && heroVideo.currentTime > 0.05) {
+          showActiveVideo();
+          detachGestureUnlock();
+        }
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && heroVideo.paused && heroVideo.dataset.manualPaused !== 'true') {
+        tryPlayHeroVideo();
+      }
+    });
 
     heroVideo.addEventListener('ended', () => {
       heroVideo.currentTime = 0;
-      heroVideo.play().catch(() => {});
+      tryPlayHeroVideo();
     });
 
-    heroVideo.addEventListener('error', () => {
+    const handleVideoError = () => {
+      const mobileSrc = heroVideo.getAttribute('data-mobile-src');
+      const currentSrc = heroVideo.currentSrc || heroVideo.getAttribute('src') || '';
+      if (!switchedToMobile && mobileSrc && !currentSrc.includes('hero-worship-mobile.mp4')) {
+        switchedToMobile = true;
+        heroVideo.innerHTML = '';
+        heroVideo.src = mobileSrc;
+        heroVideo.load();
+        tryPlayHeroVideo();
+        return;
+      }
       const fallbackUrl = getRemoteVideoUrl(window.__IFLC_DB__);
       if (switchToRemoteVideo(fallbackUrl)) return;
       heroVideo.classList.add('hidden');
       if (heroFallback) heroFallback.classList.remove('hidden');
-    });
+    };
 
-    /* Detect Git LFS pointer files on GitHub Pages and switch to database/media remote URL */
-    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-      const sourceEl = heroVideo.querySelector('source');
-      const primarySrc = (sourceEl && sourceEl.getAttribute('src')) || heroVideo.currentSrc;
-      if (primarySrc && !primarySrc.startsWith('http')) {
-        fetch(primarySrc, { headers: { Range: 'bytes=0-127' } })
-          .then((res) => (res.ok ? res.text() : ''))
-          .then((snippet) => {
-            if (snippet && snippet.includes('https://git-lfs.github.com/spec/v1')) {
-              const db = window.__IFLC_DB__;
-              switchToRemoteVideo(getRemoteVideoUrl(db));
-            }
-          })
-          .catch(() => {});
-      }
+    heroVideo.addEventListener('error', handleVideoError);
+    heroVideo.querySelectorAll('source').forEach((s) => s.addEventListener('error', handleVideoError));
+
+    if (heroVideo.dataset.manualPaused !== 'true') {
+      tryPlayHeroVideo();
     }
   }
 
