@@ -99,6 +99,11 @@
   </script>
 
   <link rel="stylesheet" href="../css/styles.css?v=20261213-r">
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
@@ -107,7 +112,8 @@
   <header class="site-header fixed top-0 w-full z-50 transition-all duration-300" id="siteHeader">
     <div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter">
       <a class="flex items-center gap-3 shrink-0" href="../index.html">
-        <span class="header-logo-wrap h-10 w-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300">
+        <span
+          class="header-logo-wrap h-10 w-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300">
           <img alt="Logo International Father's Love Church (IFLC)" class="h-full w-full object-contain"
             src="../assets/images/iflc-logo.png">
         </span>
@@ -139,14 +145,15 @@
       </div>
     </div>
 
-    <div class="hidden md:hidden bg-white border-b border-outline-variant px-margin py-space-md shadow-lg" id="mobileMenu">
+    <div class="hidden md:hidden bg-white border-b border-outline-variant px-margin py-space-md shadow-lg"
+      id="mobileMenu">
       <div class="flex flex-col gap-space-sm">
         <a class="font-label-lg text-label-lg uppercase text-on-surface hover:text-accent font-semibold py-1 transition-colors"
           href="../index.html" onclick="closeMobileMenu()">Beranda</a>
         <a class="font-label-lg text-label-lg uppercase text-on-surface hover:text-accent font-semibold py-1 transition-colors"
           href="../layanan.html" onclick="closeMobileMenu()">Layanan</a>
-        <a class="font-label-lg text-label-lg uppercase text-accent font-semibold py-1"
-          href="../index.html#locations" onclick="closeMobileMenu()">Cabang</a>
+        <a class="font-label-lg text-label-lg uppercase text-accent font-semibold py-1" href="../index.html#locations"
+          onclick="closeMobileMenu()">Cabang</a>
         <a class="font-label-lg text-label-lg uppercase text-on-surface hover:text-accent font-semibold py-1 transition-colors"
           href="../online-service.html" onclick="closeMobileMenu()">Online Service</a>
       </div>
@@ -155,14 +162,16 @@
 
   <main>
     <!-- 1. Atmospheric City Hero Banner -->
-    <section class="relative w-full overflow-hidden bg-[#121214] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24" id="online-hero">
+    <section class="relative w-full overflow-hidden bg-[#121214] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24"
+      id="online-hero">
       <div class="absolute inset-0 bg-cover bg-center opacity-40"
         style="background-image: url('../assets/images/iflc-vision-bg.webp');"></div>
       <div class="hero-vignette-overlay opacity-90"></div>
       <div class="hero-tint-overlay"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-margin">
-        <div class="flex flex-wrap items-center gap-2 font-label-sm text-[11px] uppercase tracking-wider text-white/75 mb-5">
+        <div
+          class="flex flex-wrap items-center gap-2 font-label-sm text-[11px] uppercase tracking-wider text-white/75 mb-5">
           <a class="hover:text-white transition-colors" href="../index.html">Beranda</a>
           <span>/</span>
           <a class="hover:text-white transition-colors" href="../index.html#locations">Cabang IFLC</a>
@@ -183,7 +192,8 @@
             </h1>
 
             <p class="font-body-lg text-white/85 max-w-2xl">
-              Pusat IFLC • Kalimantan Barat — Tempat persekutuan keluarga rohani, ibadah Minggu bersama, dan pelayanan kasih Bapa.
+              Pusat IFLC • Kalimantan Barat — Tempat persekutuan keluarga rohani, ibadah Minggu bersama, dan pelayanan
+              kasih Bapa.
             </p>
           </div>
 
@@ -206,7 +216,8 @@
     </section>
 
     <!-- 2. Dedicated City Detail Page (Gereja, Ibadah, Persembahan) -->
-    <section class="w-full bg-surface-container-low py-14 lg:py-20 border-b border-outline-variant/60" id="branchPageCard">
+    <section class="w-full bg-surface-container-low py-14 lg:py-20 border-b border-outline-variant/60"
+      id="branchPageCard">
       <div class="max-w-7xl mx-auto px-margin">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -226,13 +237,16 @@
 
             <div class="p-6 sm:p-8">
               <div class="mb-6">
-                <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold block mb-1">01 / PUSAT • KALBAR</span>
-                <h2 class="font-headline-md text-[28px] sm:text-[34px] leading-tight text-on-surface">IFLC Pontianak</h2>
+                <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold block mb-1">01
+                  / PUSAT • KALBAR</span>
+                <h2 class="font-headline-md text-[28px] sm:text-[34px] leading-tight text-on-surface">IFLC Pontianak
+                </h2>
                 <p class="font-body-sm text-[14px] text-on-surface-variant mt-1">Pusat IFLC • Kalimantan Barat</p>
               </div>
 
               <!-- 3-Tab Segmented Pill Bar: Gereja | Ibadah | Persembahan -->
-              <div class="grid grid-cols-3 rounded-full border border-outline-variant/90 bg-surface-container-low p-1 mb-7"
+              <div
+                class="grid grid-cols-3 rounded-full border border-outline-variant/90 bg-surface-container-low p-1 mb-7"
                 role="tablist">
                 <button aria-selected="true"
                   class="branch-tab-btn is-active rounded-full py-2.5 px-3 font-body-sm text-[13px] font-semibold text-center"
@@ -257,23 +271,26 @@
                   <div class="flex items-start gap-3">
                     <span class="material-symbols-outlined text-[22px] text-accent shrink-0 mt-0.5">location_on</span>
                     <div>
-                      <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block mb-1">Alamat &amp; Lokasi Gereja</span>
-                      <p class="font-body-md text-[15px] leading-6 text-on-surface-variant">IFLC Pontianak, Jl. Adisucipto KM 7,8 No. 4 (Belakang Apotek DS), Pontianak, Kalimantan Barat, Indonesia</p>
+                      <span
+                        class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block mb-1">Alamat
+                        &amp; Lokasi Gereja</span>
+                      <p class="font-body-md text-[15px] leading-6 text-on-surface-variant">IFLC Pontianak, Jl.
+                        Adisucipto KM 7,8 No. 4 (Belakang Apotek DS), Pontianak, Kalimantan Barat, Indonesia</p>
                     </div>
                   </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
                   <a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-sm"
-                    href="https://maps.app.goo.gl/xhNEWJWj16o9fW4w9" rel="noopener noreferrer" target="_blank">
+                    href="https://maps.app.goo.gl/265CHJ7kUE54yepk8" rel="noopener noreferrer" target="_blank">
                     <span>Lihat Lokasi</span>
                     <span class="material-symbols-outlined text-[16px]">open_in_new</span>
                   </a>
 
                   <a aria-label="WhatsApp Hotline Sekretariat IFLC Pontianak"
                     class="w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant/80 text-on-surface-variant hover:bg-accent hover:border-accent hover:text-white transition-colors flex items-center justify-center"
-                    href="https://wa.me/62816988008?text=Shalom%20IFLC%2C%20saya%20ingin%20informasi%20gereja%20%26%20ibadah%20IFLC%20Pontianak" rel="noopener noreferrer" target="_blank"
-                    title="Hotline Sekretariat (0816-988-008)">
+                    href="https://wa.me/62816988008?text=Shalom%20IFLC%2C%20saya%20ingin%20informasi%20gereja%20%26%20ibadah%20IFLC%20Pontianak"
+                    rel="noopener noreferrer" target="_blank" title="Hotline Sekretariat (0816-988-008)">
                     <span class="material-symbols-outlined text-[20px]">chat</span>
                   </a>
 
@@ -296,31 +313,47 @@
               <!-- Tab 2: Ibadah -->
               <div class="branch-tab-panel hidden" data-branch-panel="ibadah" role="tabpanel">
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold">Jadwal Ibadah Cabang</span>
+                  <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold">Jadwal
+                    Ibadah Cabang</span>
                   <span class="font-body-sm text-[12px] text-on-surface-variant">Waktu Indonesia Barat (WIB)</span>
                 </div>
 
                 <div class="flex flex-col gap-3 mb-6">
-                  <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
+                  <div
+                    class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
                     <div>
-                      <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 1 • Ibadah Pagi</span>
+                      <span
+                        class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi
+                        1 • Ibadah Pagi</span>
                       <span class="font-headline-sm text-[18px] text-on-surface">Ibadah Raya 1</span>
                     </div>
-                    <span class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">06:00 – 08:00 WIB</span>
+                    <span
+                      class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">06:00
+                      – 08:00 WIB</span>
                   </div>
-                  <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
+                  <div
+                    class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
                     <div>
-                      <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 2 • Ibadah Siang</span>
+                      <span
+                        class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi
+                        2 • Ibadah Siang</span>
                       <span class="font-headline-sm text-[18px] text-on-surface">Ibadah Raya 2</span>
                     </div>
-                    <span class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">10:00 – 12:00 WIB</span>
+                    <span
+                      class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">10:00
+                      – 12:00 WIB</span>
                   </div>
-                  <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
+                  <div
+                    class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/70">
                     <div>
-                      <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi 3 • Ibadah Sore &amp; Sekolah Minggu</span>
+                      <span
+                        class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block">Sesi
+                        3 • Ibadah Sore &amp; Sekolah Minggu</span>
                       <span class="font-headline-sm text-[18px] text-on-surface">Ibadah Raya 3</span>
                     </div>
-                    <span class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">17:00 – 19:00 WIB</span>
+                    <span
+                      class="px-3.5 py-1 rounded-full bg-white border border-accent-border text-accent font-body-sm text-[12px] font-semibold shrink-0">17:00
+                      – 19:00 WIB</span>
                   </div>
                 </div>
 
@@ -334,19 +367,24 @@
               <!-- Tab 3: Persembahan -->
               <div class="branch-tab-panel hidden" data-branch-panel="persembahan" role="tabpanel">
                 <div class="p-5 rounded-2xl bg-accent-soft/70 border border-accent-border/80 mb-5">
-                  <span class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block mb-1">Persembahan &amp; Persepuluhan</span>
+                  <span
+                    class="font-label-sm text-[10px] uppercase tracking-wider text-accent font-semibold block mb-1">Persembahan
+                    &amp; Persepuluhan</span>
                   <p class="font-headline-sm text-[20px] text-on-surface mb-2">IFLC Pontianak</p>
                   <p class="font-body-sm text-[13px] leading-relaxed text-on-surface-variant italic">
-                    "Hendaklah masing-masing memberikan menurut kerelaan hatinya, sebab Allah mengasihi orang yang memberi dengan sukacita." — 2 Korintus 9:7
+                    "Hendaklah masing-masing memberikan menurut kerelaan hatinya, sebab Allah mengasihi orang yang
+                    memberi dengan sukacita." — 2 Korintus 9:7
                   </p>
                 </div>
 
                 <p class="font-body-sm text-[14px] leading-relaxed text-on-surface-variant mb-6">
-                  Untuk mendapatkan informasi nomor rekening resmi atau QRIS persembahan &amp; persepuluhan IFLC Pontianak, silakan hubungi Sekretariat resmi kami melalui Hotline WhatsApp di bawah ini.
+                  Untuk mendapatkan informasi nomor rekening resmi atau QRIS persembahan &amp; persepuluhan IFLC
+                  Pontianak, silakan hubungi Sekretariat resmi kami melalui Hotline WhatsApp di bawah ini.
                 </p>
 
                 <a class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-sm"
-                  href="https://wa.me/62816988008?text=Shalom%20Sekretariat%20IFLC%2C%20saya%20ingin%20informasi%20rekening%2FQRIS%20persembahan%20untuk%20IFLC%20Pontianak" rel="noopener noreferrer" target="_blank">
+                  href="https://wa.me/62816988008?text=Shalom%20Sekretariat%20IFLC%2C%20saya%20ingin%20informasi%20rekening%2FQRIS%20persembahan%20untuk%20IFLC%20Pontianak"
+                  rel="noopener noreferrer" target="_blank">
                   <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
                   <span>Hubungi Sekretariat Persembahan (WA)</span>
                 </a>
@@ -357,7 +395,9 @@
           <!-- Right Column: Quick Summary & Companion Actions -->
           <div class="lg:col-span-5 flex flex-col gap-6">
             <div class="rounded-3xl bg-white border border-outline-variant/80 p-6 sm:p-7 shadow-md">
-              <span class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold block mb-1">Ringkasan Cabang</span>
+              <span
+                class="font-label-sm text-[11px] uppercase tracking-wider text-accent font-semibold block mb-1">Ringkasan
+                Cabang</span>
               <h3 class="font-headline-sm text-[24px] text-on-surface mb-5">Info Cepat IFLC Pontianak</h3>
 
               <dl class="flex flex-col gap-4 text-[14px]">
@@ -375,7 +415,9 @@
                 </div>
                 <div class="flex items-start justify-between gap-4 pb-3 border-b border-outline-variant/60">
                   <dt class="text-on-surface-variant">Jam Ibadah</dt>
-                  <dd class="font-semibold text-accent text-right"><span class="block">Ibadah Raya 1: 06:00 – 08:00 WIB</span><span class="block">Ibadah Raya 2: 10:00 – 12:00 WIB</span><span class="block">Ibadah Raya 3: 17:00 – 19:00 WIB</span></dd>
+                  <dd class="font-semibold text-accent text-right"><span class="block">Ibadah Raya 1: 06:00 – 08:00
+                      WIB</span><span class="block">Ibadah Raya 2: 10:00 – 12:00 WIB</span><span class="block">Ibadah
+                      Raya 3: 17:00 – 19:00 WIB</span></dd>
                 </div>
                 <div class="flex items-start justify-between gap-4">
                   <dt class="text-on-surface-variant">Hotline Sekretariat</dt>
@@ -385,7 +427,8 @@
 
               <div class="mt-6 flex flex-col gap-2.5">
                 <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-body-sm text-[13px] font-semibold transition-colors shadow-sm"
-                  href="https://wa.me/62816988008?text=Shalom%20IFLC%2C%20saya%20ingin%20informasi%20gereja%20%26%20ibadah%20IFLC%20Pontianak" rel="noopener noreferrer" target="_blank">
+                  href="https://wa.me/62816988008?text=Shalom%20IFLC%2C%20saya%20ingin%20informasi%20gereja%20%26%20ibadah%20IFLC%20Pontianak"
+                  rel="noopener noreferrer" target="_blank">
                   <span class="material-symbols-outlined text-[18px]">chat</span>
                   <span>Chat Hotline Sekretariat (0816-988-008)</span>
                 </a>
@@ -393,10 +436,13 @@
             </div>
 
             <div class="rounded-3xl bg-[#160b0c] text-white p-6 sm:p-7 border border-accent-dark/50 shadow-md">
-              <span class="font-label-sm text-[10px] uppercase tracking-wider text-inverse-primary font-semibold block mb-2">TERHUBUNG ONLINE</span>
+              <span
+                class="font-label-sm text-[10px] uppercase tracking-wider text-inverse-primary font-semibold block mb-2">TERHUBUNG
+                ONLINE</span>
               <h3 class="font-headline-sm text-[22px] text-white mb-2">Online Service IFLC</h3>
               <p class="font-body-sm text-[13px] text-white/80 leading-relaxed mb-5">
-                Ikuti juga <strong>Morning Blessing</strong> (Senin – Sabtu, 05:00 WIB) dan <strong>Thoms Ngopi Bareng</strong> (Senin &amp; Jumat, 19:00 WIB) live di YouTube &amp; Zoom.
+                Ikuti juga <strong>Morning Blessing</strong> (Senin – Sabtu, 05:00 WIB) dan <strong>Thoms Ngopi
+                  Bareng</strong> (Senin &amp; Jumat, 19:00 WIB) live di YouTube &amp; Zoom.
               </p>
               <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent hover:bg-accent-light text-white font-body-sm text-[13px] font-semibold transition-colors"
                 href="../online-service.html">
@@ -415,7 +461,8 @@
       <div class="max-w-7xl mx-auto px-margin">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <span class="font-label-lg text-label-lg uppercase text-accent block mb-space-xs">JARINGAN PELAYANAN IFLC</span>
+            <span class="font-label-lg text-label-lg uppercase text-accent block mb-space-xs">JARINGAN PELAYANAN
+              IFLC</span>
             <h2 class="font-headline-md text-[28px] sm:text-[34px] text-on-surface">Jelajahi Kota Lainnya</h2>
           </div>
           <a class="inline-flex items-center gap-1.5 font-label-sm text-[12px] uppercase tracking-wider text-accent font-semibold hover:text-accent-dark transition-colors"
@@ -426,101 +473,131 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm is-active bg-accent text-white border-accent" href="pontianak.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm is-active bg-accent text-white border-accent"
+            href="pontianak.html">
             <div>
-              <span class="branch-index font-label-sm text-label-sm uppercase block text-white/85">01 / PUSAT • KALBAR</span>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-white/85">01 / PUSAT •
+                KALBAR</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Pontianak</span>
               <span class="branch-meta font-body-sm text-[12px] text-white/80">Sedang Dibuka</span>
             </div>
             <span class="branch-arrow material-symbols-outlined text-[18px] text-white">check_circle</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="simpang-pangaal.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="simpang-pangaal.html">
             <div>
-              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">02 / KALIMANTAN BARAT</span>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">02 / KALIMANTAN
+                BARAT</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Simpang Pangaal</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="ringo.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="ringo.html">
             <div>
-              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">03 / KALIMANTAN BARAT</span>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">03 / KALIMANTAN
+                BARAT</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Ringo</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="palangkaraya.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="palangkaraya.html">
             <div>
-              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">04 / KALIMANTAN TENGAH</span>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">04 / KALIMANTAN
+                TENGAH</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Palangkaraya</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="medan.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="medan.html">
             <div>
-              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">05 / SUMATERA UTARA</span>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">05 / SUMATERA
+                UTARA</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Medan</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="singapura.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="singapura.html">
             <div>
-              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">07 / INTERNASIONAL</span>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">07 /
+                INTERNASIONAL</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Singapura</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="batam.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="batam.html">
             <div>
-              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">06 / KEPULAUAN RIAU</span>
+              <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">06 / KEPULAUAN
+                RIAU</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Batam</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="lampung.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="lampung.html">
             <div>
               <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">08 / LAMPUNG</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Lampung</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="tangerang.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="tangerang.html">
             <div>
               <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">09 / BANTEN</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Tangerang</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="tegal.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="tegal.html">
             <div>
               <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">10 / JAWA TENGAH</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Tegal</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="semarang.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="semarang.html">
             <div>
               <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">11 / JAWA TENGAH</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Semarang</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
-          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60" href="surabaya.html">
+          <a class="branch-card text-left p-4 border transition-all flex items-center justify-between gap-3 group shadow-sm bg-white border-outline-variant/60 hover:border-accent/60"
+            href="surabaya.html">
             <div>
               <span class="branch-index font-label-sm text-label-sm uppercase block text-accent">12 / JAWA TIMUR</span>
               <span class="font-headline-sm text-[19px] leading-7 block">Surabaya</span>
               <span class="branch-meta font-body-sm text-[12px] text-on-surface-variant">Cabang IFLC</span>
             </div>
-            <span class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            <span
+              class="branch-arrow material-symbols-outlined text-[18px] text-accent group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </a>
         </div>
       </div>
@@ -538,21 +615,29 @@
             </div>
             <span class="font-headline-sm text-headline-sm text-white">IFLC</span>
           </div>
-          <p class="font-body-sm text-body-sm text-white/80 max-w-sm">International Father's Love Church. Didirikan 14 Februari 2014 oleh Pdm. Thomas Candra Susento, S.Th. — melayani mujizat, kesembuhan ilahi, dan pewartaan Injil bagi bangsa-bangsa.</p>
+          <p class="font-body-sm text-body-sm text-white/80 max-w-sm">International Father's Love Church. Didirikan 14
+            Februari 2014 oleh Pdm. Thomas Candra Susento, S.Th. — melayani mujizat, kesembuhan ilahi, dan pewartaan
+            Injil bagi bangsa-bangsa.</p>
         </div>
 
         <div class="md:col-span-3 flex flex-col gap-space-xs">
           <span class="font-label-lg text-label-lg uppercase text-white mb-space-xs">CABANG PONTIANAK</span>
-          <p class="font-body-sm text-body-sm text-white/80">Pusat IFLC • Kalimantan Barat<br>Hotline Sekretariat: 0816-988-008</p>
-          <p class="font-body-sm text-body-sm text-white/80 mt-space-xs">Ibadah Raya 1: 06:00 – 08:00 WIB<br>Ibadah Raya 2: 10:00 – 12:00 WIB<br>Ibadah Raya 3: 17:00 – 19:00 WIB</p>
+          <p class="font-body-sm text-body-sm text-white/80">Pusat IFLC • Kalimantan Barat<br>Hotline Sekretariat:
+            0816-988-008</p>
+          <p class="font-body-sm text-body-sm text-white/80 mt-space-xs">Ibadah Raya 1: 06:00 – 08:00 WIB<br>Ibadah Raya
+            2: 10:00 – 12:00 WIB<br>Ibadah Raya 3: 17:00 – 19:00 WIB</p>
         </div>
 
         <div class="md:col-span-2 flex flex-col gap-space-xs">
           <span class="font-label-lg text-label-lg uppercase text-white mb-space-xs">NAVIGASI</span>
-          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors" href="../index.html">Beranda</a>
-          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors" href="../index.html#locations">Cabang IFLC</a>
-          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors" href="../online-service.html">Online Service</a>
-          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors" href="../index.html#events">Acara</a>
+          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors"
+            href="../index.html">Beranda</a>
+          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors"
+            href="../index.html#locations">Cabang IFLC</a>
+          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors"
+            href="../online-service.html">Online Service</a>
+          <a class="font-body-sm text-body-sm text-white/80 hover:text-white transition-colors"
+            href="../index.html#events">Acara</a>
         </div>
 
         <div class="md:col-span-2 flex flex-col gap-space-xs">
