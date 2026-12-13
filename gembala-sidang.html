@@ -687,6 +687,7 @@
     </div>
   </footer>
 
+  <script src="js/db-config.js?v=20261213"></script>
   <script>
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
@@ -862,6 +863,30 @@
     });
 
     syncPlayerUI();
+
+    // Sinkronisasi metadata lagu dari database (Supabase jika aktif / iflc_data.json)
+    if (typeof window.loadIflcDatabase === 'function') {
+      window.loadIflcDatabase().then((db) => {
+        if (!db || !Array.isArray(db.pastorSongs) || db.pastorSongs.length === 0) return;
+        db.pastorSongs.forEach((song, idx) => {
+          const row = trackRows[idx];
+          if (!row) return;
+          if (song.title) {
+            row.dataset.title = song.title;
+            const titleEl = row.querySelector('p');
+            if (titleEl) titleEl.textContent = song.title;
+          }
+          if (song.credits) row.dataset.credits = song.credits;
+          if (song.description) row.dataset.desc = song.description;
+          if (song.youtube_url) row.dataset.youtubeUrl = song.youtube_url;
+          if (song.cover_image_path) row.dataset.coverSrc = song.cover_image_path;
+          if (song.audio_path) row.dataset.audioSrc = song.audio_path;
+        });
+        if (!isPlaying && trackRows[activeTrackIndex]) {
+          updateShowcaseFromRow(trackRows[activeTrackIndex]);
+        }
+      }).catch(() => {});
+    }
   </script>
 </body>
 
