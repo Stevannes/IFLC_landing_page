@@ -6,6 +6,8 @@ html,
 body {
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -611,6 +613,12 @@ html.lenis body {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .event-slide-card {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+  }
+}
+
 @media (min-width: 1024px) {
   .event-slide-card {
     flex: 0 0 calc((100% - 3rem) / 3);
@@ -733,5 +741,98 @@ html.lenis body {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* Mobile & Tablet Responsive Auto-Layout Refinements (360px - 1023px) */
+@media (max-width: 1023px) {
+  .px-margin {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .py-space-xl {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .px-margin {
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+  }
+
+  .p-margin {
+    padding: 1rem;
+  }
+
+  .py-space-xl {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .site-header > div {
+    height: 4.25rem;
+    gap: 0.625rem;
+  }
+
+  .site-header > div > a {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .site-header > div > a > div {
+    min-width: 0;
+  }
+
+  .site-header .header-logo-wrap {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .site-header .header-logo-wrap img {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .site-header .header-brand-title {
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  .site-header .header-brand-sub {
+    font-size: 9px;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .iflc-map-stage {
+    aspect-ratio: 16 / 10;
+  }
+
+  .iflc-pin-label {
+    font-size: 7.5px;
+    padding: 1px 3.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .branch-tab-btn {
+    font-size: 12px !important;
+    padding-left: 0.25rem !important;
+    padding-right: 0.25rem !important;
+    white-space: nowrap;
+  }
+
+  [data-branch-panel="ibadah"] > .flex-col > div {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #branchPageCard dl > div {
+    gap: 0.75rem;
   }
 }
