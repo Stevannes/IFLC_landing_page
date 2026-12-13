@@ -1,0 +1,7 @@
+storage/
+artisan
+README.md
+database/*.sql
+*.log
+.DS_Store
+Thumbs.db
