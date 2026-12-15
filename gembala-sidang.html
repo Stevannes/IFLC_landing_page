@@ -583,86 +583,137 @@
       </div>
     </section>
 
-    <!-- 4. DISKOGRAFI & RILISAN LAINNYA -->
+    <!-- 4. DISKOGRAFI & LAGU PUJIAN GEMBALA SIDANG -->
     <section class="bg-white py-14 sm:py-20 md:py-28" id="discography">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12 fade-up-element">
           <div class="space-y-2">
             <span class="font-label-md text-label-md text-primary tracking-widest">DISKOGRAFI</span>
             <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
-              Rilisan Pujian Sebelumnya
+              Karya Pujian &amp; Penyembahan
             </h2>
           </div>
           <p class="font-body-md text-body-md text-on-surface-variant max-w-md">
-            Jelajahi single dan rekaman pujian langsung sebelumnya dari Pdm. Thomas Candra Susento.
+            Jelajahi 5 single pujian dan penyembahan resmi bersama Pdm. Thomas Candra Susento di YouTube atau putar langsung di pemutar CD.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Kartu 1 -->
-          <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm overflow-hidden">
-            <div class="relative mb-5">
+          <!-- Lagu 01: Yesus Setia -->
+          <article class="discography-card group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm overflow-hidden flex flex-col justify-between" data-track-index="0">
+            <button aria-label="Putar Yesus Setia di Pemutar CD" class="relative mb-5 block w-full text-left cursor-pointer" onclick="selectDiscographyTrack(0)" type="button">
               <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-neutral-800 opacity-0 group-hover:opacity-100 group-hover:translate-x-5 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
                 <div class="w-12 h-12 rounded-full bg-neutral-900 border border-neutral-600 flex items-center justify-center" style="border-radius: 9999px;">
                   <div class="w-2.5 h-2.5 rounded-full bg-white" style="border-radius: 9999px;"></div>
                 </div>
               </div>
-              <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
-                <img alt="Dalam Pelukan Kasih Bapa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-embrace.png">
+              <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant bg-neutral-950">
+                <img alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan" class="discography-cover w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/yesus-setia.jpg">
               </div>
-            </div>
+            </button>
             <div class="flex items-center justify-between gap-4">
-              <div>
-                <span class="font-label-sm text-label-sm text-on-surface-variant">2025 • ALBUM</span>
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Dalam Pelukan Kasih Bapa</h3>
+              <div class="min-w-0">
+                <span class="font-label-sm text-label-sm text-primary uppercase font-semibold">SINGLE 01 • YOUTUBE</span>
+                <h3 class="discography-title font-headline-sm text-headline-sm text-on-surface mt-1">Yesus Setia</h3>
+                <p class="discography-credits font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan</p>
               </div>
-              <a aria-label="Putar Dalam Pelukan Kasih Bapa" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
+              <a aria-label="Tonton Yesus Setia di YouTube" class="discography-yt w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://youtu.be/zXehrjfrmao?si=tXRE0gd1ODkIKXcP" rel="noopener noreferrer" target="_blank" title="Tonton di YouTube">
                 <span class="material-symbols-outlined text-[20px]">play_arrow</span>
               </a>
             </div>
           </article>
 
-          <!-- Kartu 2 -->
-          <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm overflow-hidden">
-            <div class="relative mb-5">
+          <!-- Lagu 02: Diberkatilah -->
+          <article class="discography-card group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm overflow-hidden flex flex-col justify-between" data-track-index="1">
+            <button aria-label="Putar Diberkatilah di Pemutar CD" class="relative mb-5 block w-full text-left cursor-pointer" onclick="selectDiscographyTrack(1)" type="button">
               <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-neutral-800 opacity-0 group-hover:opacity-100 group-hover:translate-x-5 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
                 <div class="w-12 h-12 rounded-full bg-neutral-900 border border-neutral-600 flex items-center justify-center" style="border-radius: 9999px;">
                   <div class="w-2.5 h-2.5 rounded-full bg-white" style="border-radius: 9999px;"></div>
                 </div>
               </div>
-              <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
-                <img alt="Kemurahan di Pagi Hari" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-morning-mercies.png">
+              <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant bg-neutral-950">
+                <img alt="Diberkatilah — Ps. Thomas Candra • Blessings Worship" class="discography-cover w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/diberkatilah.jpg">
               </div>
-            </div>
+            </button>
             <div class="flex items-center justify-between gap-4">
-              <div>
-                <span class="font-label-sm text-label-sm text-on-surface-variant">2024 • SINGLE</span>
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Kemurahan di Pagi Hari</h3>
+              <div class="min-w-0">
+                <span class="font-label-sm text-label-sm text-primary uppercase font-semibold">SINGLE 02 • YOUTUBE</span>
+                <h3 class="discography-title font-headline-sm text-headline-sm text-on-surface mt-1">Diberkatilah</h3>
+                <p class="discography-credits font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Ps. Thomas Candra • Blessings Worship</p>
               </div>
-              <a aria-label="Putar Kemurahan di Pagi Hari" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
+              <a aria-label="Tonton Diberkatilah di YouTube" class="discography-yt w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://youtu.be/Ka2xasa98sM?si=-wNJW1q5CGUsfKyg" rel="noopener noreferrer" target="_blank" title="Tonton di YouTube">
                 <span class="material-symbols-outlined text-[20px]">play_arrow</span>
               </a>
             </div>
           </article>
 
-          <!-- Kartu 3 -->
-          <article class="group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm overflow-hidden">
-            <div class="relative mb-5">
+          <!-- Lagu 03: DISAAT TAK SETIA TUHAN SETIA -->
+          <article class="discography-card group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm overflow-hidden flex flex-col justify-between" data-track-index="2">
+            <button aria-label="Putar DISAAT TAK SETIA TUHAN SETIA di Pemutar CD" class="relative mb-5 block w-full text-left cursor-pointer" onclick="selectDiscographyTrack(2)" type="button">
               <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-neutral-800 opacity-0 group-hover:opacity-100 group-hover:translate-x-5 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
                 <div class="w-12 h-12 rounded-full bg-neutral-900 border border-neutral-600 flex items-center justify-center" style="border-radius: 9999px;">
                   <div class="w-2.5 h-2.5 rounded-full bg-white" style="border-radius: 9999px;"></div>
                 </div>
               </div>
-              <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant">
-                <img alt="Doa Malam yang Kudus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/album-candlelight.png">
+              <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant bg-neutral-950">
+                <img alt="DISAAT TAK SETIA TUHAN SETIA — Ps. Thomas Candra • IFLC Worship" class="discography-cover w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/disaat-tak-setia.jpg">
               </div>
-            </div>
+            </button>
             <div class="flex items-center justify-between gap-4">
-              <div>
-                <span class="font-label-sm text-label-sm text-on-surface-variant">2023 • LIVE EP</span>
-                <h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Doa Malam yang Kudus</h3>
+              <div class="min-w-0">
+                <span class="font-label-sm text-label-sm text-primary uppercase font-semibold">SINGLE 03 • LIVE WORSHIP</span>
+                <h3 class="discography-title font-headline-sm text-headline-sm text-on-surface mt-1 leading-snug">DISAAT TAK SETIA TUHAN SETIA</h3>
+                <p class="discography-credits font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Ps. Thomas Candra • IFLC Worship</p>
               </div>
-              <a aria-label="Putar Doa Malam yang Kudus" class="w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://www.youtube.com/@FATHERSLOVECHURCH" rel="noopener noreferrer" target="_blank">
+              <a aria-label="Tonton DISAAT TAK SETIA TUHAN SETIA di YouTube" class="discography-yt w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://youtu.be/wVras4kdJRM?si=bCXhhCvcrlNQE-7c" rel="noopener noreferrer" target="_blank" title="Tonton di YouTube">
+                <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Lagu 04: Ku Mau Iring-Mu -->
+          <article class="discography-card group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm overflow-hidden flex flex-col justify-between" data-track-index="3">
+            <button aria-label="Putar Ku Mau Iring-Mu di Pemutar CD" class="relative mb-5 block w-full text-left cursor-pointer" onclick="selectDiscographyTrack(3)" type="button">
+              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-neutral-800 opacity-0 group-hover:opacity-100 group-hover:translate-x-5 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
+                <div class="w-12 h-12 rounded-full bg-neutral-900 border border-neutral-600 flex items-center justify-center" style="border-radius: 9999px;">
+                  <div class="w-2.5 h-2.5 rounded-full bg-white" style="border-radius: 9999px;"></div>
+                </div>
+              </div>
+              <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant bg-neutral-950">
+                <img alt="Ku Mau Iring-Mu — Ps. Thomas Candra" class="discography-cover w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/ku-mau-iring-mu.jpg">
+              </div>
+            </button>
+            <div class="flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <span class="font-label-sm text-label-sm text-primary uppercase font-semibold">SINGLE 04 • YOUTUBE</span>
+                <h3 class="discography-title font-headline-sm text-headline-sm text-on-surface mt-1">Ku Mau Iring-Mu</h3>
+                <p class="discography-credits font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Ps. Thomas Candra</p>
+              </div>
+              <a aria-label="Tonton Ku Mau Iring-Mu di YouTube" class="discography-yt w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://youtu.be/_6hKlepUxvE?si=_MIAXfTHsjcYZOE9" rel="noopener noreferrer" target="_blank" title="Tonton di YouTube">
+                <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Lagu 05: Selalu Ditolong Tuhan -->
+          <article class="discography-card group bg-white border border-outline-variant rounded-xl p-5 hover:border-primary-fixed transition-colors duration-300 fade-up-element shadow-sm overflow-hidden flex flex-col justify-between" data-track-index="4">
+            <button aria-label="Putar Selalu Ditolong Tuhan di Pemutar CD" class="relative mb-5 block w-full text-left cursor-pointer" onclick="selectDiscographyTrack(4)" type="button">
+              <div class="mini-cd-spin cd-surface absolute right-0 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-neutral-800 opacity-0 group-hover:opacity-100 group-hover:translate-x-5 transition-all duration-300 flex items-center justify-center" style="border-radius: 9999px;">
+                <div class="w-12 h-12 rounded-full bg-neutral-900 border border-neutral-600 flex items-center justify-center" style="border-radius: 9999px;">
+                  <div class="w-2.5 h-2.5 rounded-full bg-white" style="border-radius: 9999px;"></div>
+                </div>
+              </div>
+              <div class="relative z-10 aspect-square rounded-lg overflow-hidden border border-outline-variant bg-neutral-950">
+                <img alt="Selalu Ditolong Tuhan — Ps. Thomas Candra feat. Dave Gerard Que" class="discography-cover w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/selalu-ditolong-tuhan.jpg">
+              </div>
+            </button>
+            <div class="flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <span class="font-label-sm text-label-sm text-primary uppercase font-semibold">SINGLE 05 • YOUTUBE</span>
+                <h3 class="discography-title font-headline-sm text-headline-sm text-on-surface mt-1">Selalu Ditolong Tuhan</h3>
+                <p class="discography-credits font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Ps. Thomas Candra feat. Dave Gerard Que</p>
+              </div>
+              <a aria-label="Tonton Selalu Ditolong Tuhan di YouTube" class="discography-yt w-10 h-10 rounded-full bg-on-surface text-white flex items-center justify-center shrink-0 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="https://youtu.be/Ugi8HSKGqpE?si=niGqY0W39GvW9cLz" rel="noopener noreferrer" target="_blank" title="Tonton di YouTube">
                 <span class="material-symbols-outlined text-[20px]">play_arrow</span>
               </a>
             </div>
@@ -892,23 +943,48 @@
 
     syncPlayerUI();
 
+    window.selectDiscographyTrack = function (idx) {
+      const row = trackRows[idx];
+      const musicSection = document.getElementById('worship-music');
+      if (musicSection) {
+        musicSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (row && (idx !== activeTrackIndex || audioEl.paused)) {
+        row.click();
+      }
+    };
+
     // Sinkronisasi metadata lagu dari database (Supabase jika aktif / iflc_data.json)
     if (typeof window.loadIflcDatabase === 'function') {
       window.loadIflcDatabase().then((db) => {
         if (!db || !Array.isArray(db.pastorSongs) || db.pastorSongs.length === 0) return;
+        const discoCards = document.querySelectorAll('.discography-card');
         db.pastorSongs.forEach((song, idx) => {
           const row = trackRows[idx];
-          if (!row) return;
-          if (song.title) {
-            row.dataset.title = song.title;
-            const titleEl = row.querySelector('p');
-            if (titleEl) titleEl.textContent = song.title;
+          if (row) {
+            if (song.title) {
+              row.dataset.title = song.title;
+              const titleEl = row.querySelector('p');
+              if (titleEl) titleEl.textContent = song.title;
+            }
+            if (song.credits) row.dataset.credits = song.credits;
+            if (song.description) row.dataset.desc = song.description;
+            if (song.youtube_url) row.dataset.youtubeUrl = song.youtube_url;
+            if (song.cover_image_path) row.dataset.coverSrc = song.cover_image_path;
+            if (song.audio_path) row.dataset.audioSrc = song.audio_path;
           }
-          if (song.credits) row.dataset.credits = song.credits;
-          if (song.description) row.dataset.desc = song.description;
-          if (song.youtube_url) row.dataset.youtubeUrl = song.youtube_url;
-          if (song.cover_image_path) row.dataset.coverSrc = song.cover_image_path;
-          if (song.audio_path) row.dataset.audioSrc = song.audio_path;
+
+          const card = discoCards[idx];
+          if (card) {
+            const titleEl = card.querySelector('.discography-title');
+            const creditsEl = card.querySelector('.discography-credits');
+            const coverEl = card.querySelector('.discography-cover');
+            const ytEl = card.querySelector('.discography-yt');
+            if (titleEl && song.title) titleEl.textContent = song.title;
+            if (creditsEl && song.credits) creditsEl.textContent = song.credits.replace(/^\(|\)$/g, '');
+            if (coverEl && song.cover_image_path) coverEl.src = song.cover_image_path;
+            if (ytEl && song.youtube_url) ytEl.href = song.youtube_url;
+          }
         });
         if (!isPlaying && trackRows[activeTrackIndex]) {
           updateShowcaseFromRow(trackRows[activeTrackIndex]);
