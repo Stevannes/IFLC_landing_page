@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
     rel="stylesheet">
 
   <!-- Tailwind CSS CDN & White-Primary + Crimson-Red-Secondary Tokens -->
@@ -927,62 +927,72 @@
         </div>
       </section>
 
-      <!-- 5. Senior Pastor & Identity Section -->
-      <section class="w-full bg-surface-container-low py-16 sm:py-24 lg:py-32 scroll-mt-20" id="about-us">
-        <div class="max-w-7xl mx-auto px-margin">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
-            <!-- Left Column: Portrait -->
-            <div class="md:col-span-5 relative max-w-sm mx-auto w-full md:max-w-none">
-              <div
-                class="reveal-portrait relative overflow-hidden bg-surface-container-low shadow-xl border border-outline-variant/60">
-                <img alt="Pdm. Thomas Candra Susento, S.Th. — Gembala Sidang IFLC"
-                  class="w-full aspect-[3/4] object-cover object-top"
-                  src="assets/images/pastor-portrait.jpg?v=20261215-3">
-                <div class="absolute bottom-4 left-4 bg-accent/95 backdrop-blur-md px-space-md py-space-xs shadow-md">
-                  <span class="font-label-sm text-label-sm uppercase text-white">GEMBALA SIDANG • IFLC</span>
-                </div>
-              </div>
+      <!-- 5. Senior Pastor & Identity Section (Editorial Split White/Black Showcase) -->
+      <section class="relative w-full bg-[#111113] text-white pt-12 sm:pt-16 pb-16 sm:pb-24 lg:pb-28 overflow-hidden scroll-mt-20" id="about-us">
+        <!-- Upper White Half + Subtle Oversized Background Typography -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-[230px] sm:h-[290px] md:h-[325px] bg-white flex items-center justify-center overflow-hidden">
+          <span class="select-none font-sans font-bold tracking-tight text-black/[0.06] text-[56px] sm:text-[108px] lg:text-[148px] whitespace-nowrap leading-none">
+            Gembala — Sidang
+          </span>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-margin">
+          <!-- Portrait Overlapping White/Black Split + Brush Signature -->
+          <div class="flex flex-col md:flex-row md:items-end justify-center">
+            <div class="reveal-portrait relative w-full max-w-[290px] sm:max-w-[350px] md:max-w-[390px] lg:max-w-[420px] mx-auto md:mx-0 overflow-hidden bg-[#1a1a1d] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+              <img alt="Pdm. Thomas Candra Susento, S.Th. — Gembala Sidang IFLC"
+                class="w-full aspect-[3/4] object-cover object-top"
+                src="assets/images/pastor-portrait.jpg?v=20261215-3">
             </div>
 
-            <!-- Right Column: Editorial Copy -->
-            <div class="md:col-span-7 flex flex-col justify-center">
-              <div class="reveal-item" style="transition-delay: 150ms;">
-                <span
-                  class="font-label-lg text-[16px] sm:text-[18px] leading-snug tracking-[0.18em] font-semibold uppercase text-accent mb-space-sm block">GEMBALA
-                  SIDANG</span>
-                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-space-lg">
-                  Pdm. Thomas Candra Susento, S.Th.</h2>
-              </div>
-              <div
-                class="reveal-item flex flex-col gap-space-md text-on-surface-variant font-body-lg text-body-lg mb-space-lg"
-                style="transition-delay: 250ms;">
-                <p>
-                  International Father's Love Church (IFLC) didirikan pada tanggal 14 Februari 2014 oleh Gembala Sidang
-                  Pdm. Thomas Candra Susento, S.Th. Memulai pelayanan mujizat &amp; kesembuhan ilahi di Pontianak,
-                  Kalimantan Barat, hingga kini IFLC sudah berkembang di beberapa kota di Indonesia yaitu Tangerang,
-                  Palangka Raya, Batam, dan memiliki pos/satelit pelayanan di Surabaya, Tegal, Semarang, Bali, Medan,
-                  Manado, Kupang, Bandung, hingga negara Singapura.
-                </p>
-                <p>
-                  Tuhan terus mengembangkan pelayanan Ps. Thomas Candra melalui media sosial hingga dapat menjangkau
-                  banyak jiwa. Banyak orang menerima mujizat Tuhan, disembuhkan, dipulihkan, dan dibebaskan dari sakit
-                  penyakit via Zoom online, YouTube, Facebook, dll. Saat ini Ps. Thomas Candra terus melayani Tuhan,
-                  memuji dan menyembah Tuhan, dan terus mewartakan Injil Tuhan ke kota-kota di Indonesia bahkan luar
-                  negeri. Biar banyak jiwa dimenangkan, nama Tuhan selalu dimuliakan dan diagungkan. Haleluya Yessss!
-                </p>
-              </div>
-              <div class="reveal-item flex flex-wrap items-center gap-space-sm" style="transition-delay: 300ms;">
-                <a href="gembala-sidang.html"
-                  class="inline-flex items-center gap-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary px-7 py-3.5 font-label-md text-label-md font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5">
-                  <span>Lihat Selengkapnya</span>
-                  <span aria-hidden="true" class="text-base leading-none">&rarr;</span>
-                </a>
-                <a href="https://www.youtube.com/@ThomsHallyessTV" rel="noopener noreferrer" target="_blank"
-                  class="inline-flex items-center gap-2 rounded-full bg-white hover:bg-accent-soft border border-accent-border text-accent px-6 py-3.5 font-label-md text-label-md font-bold uppercase tracking-wider shadow-sm transition-all duration-300 hover:border-accent hover:-translate-y-0.5">
-                  <span class="material-symbols-outlined text-[18px]">smart_display</span>
-                  <span>YouTube Gembala Sidang</span>
-                </a>
-              </div>
+            <div class="reveal-item relative z-20 -mt-10 md:mt-0 md:-ml-14 md:pb-8 self-center md:self-end text-center md:text-left" style="transition-delay: 120ms;">
+              <p class="text-[36px] sm:text-[46px] md:text-[52px] lg:text-[58px] leading-[1.06] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]"
+                style="font-family: 'Kaushan Script', cursive;">
+                Ps. Thomas<br>Candra
+              </p>
+              <p class="mt-2.5 font-label-sm text-[11px] sm:text-[12px] uppercase tracking-[0.22em] text-white/65">
+                — GEMBALA SIDANG
+              </p>
+            </div>
+          </div>
+
+          <!-- Editorial Bio Copy & Compact Action Buttons Below Portrait -->
+          <div class="max-w-3xl mx-auto mt-10 sm:mt-14 pt-8 border-t border-white/10 text-center">
+            <div class="reveal-item" style="transition-delay: 150ms;">
+              <h2 class="font-headline-lg text-[26px] sm:text-[32px] lg:text-[38px] leading-tight text-white mb-5">
+                Pdm. Thomas Candra Susento, S.Th.
+              </h2>
+            </div>
+
+            <div class="reveal-item flex flex-col gap-4 text-white/80 font-body-md sm:font-body-lg text-[15px] sm:text-[17px] leading-relaxed mb-8"
+              style="transition-delay: 220ms;">
+              <p>
+                International Father's Love Church (IFLC) didirikan pada tanggal 14 Februari 2014 oleh Gembala Sidang
+                Pdm. Thomas Candra Susento, S.Th. Memulai pelayanan mujizat &amp; kesembuhan ilahi di Pontianak,
+                Kalimantan Barat, hingga kini IFLC sudah berkembang di beberapa kota di Indonesia yaitu Tangerang,
+                Palangka Raya, Batam, dan memiliki pos/satelit pelayanan di Surabaya, Tegal, Semarang, Bali, Medan,
+                Manado, Kupang, Bandung, hingga negara Singapura.
+              </p>
+              <p>
+                Tuhan terus mengembangkan pelayanan Ps. Thomas Candra melalui media sosial hingga dapat menjangkau
+                banyak jiwa. Banyak orang menerima mujizat Tuhan, disembuhkan, dipulihkan, dan dibebaskan dari sakit
+                penyakit via Zoom online, YouTube, Facebook, dll. Saat ini Ps. Thomas Candra terus melayani Tuhan,
+                memuji dan menyembah Tuhan, dan terus mewartakan Injil Tuhan ke kota-kota di Indonesia bahkan luar
+                negeri. Biar banyak jiwa dimenangkan, nama Tuhan selalu dimuliakan dan diagungkan. Haleluya Yessss!
+              </p>
+            </div>
+
+            <div class="reveal-item flex flex-wrap items-center justify-center gap-3" style="transition-delay: 280ms;">
+              <a href="gembala-sidang.html"
+                class="inline-flex items-center gap-2 rounded-full bg-white hover:bg-neutral-200 text-[#111113] px-6 py-2.5 font-label-md text-[12px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:-translate-y-0.5">
+                <span>Lihat Selengkapnya</span>
+                <span aria-hidden="true" class="text-sm leading-none">&rarr;</span>
+              </a>
+              <a href="https://www.youtube.com/@ThomsHallyessTV" rel="noopener noreferrer" target="_blank"
+                class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 px-3.5 py-2 font-label-sm text-[11px] font-semibold tracking-wide transition-colors">
+                <span class="material-symbols-outlined text-[15px]">smart_display</span>
+                <span>YouTube Gembala Sidang</span>
+              </a>
             </div>
           </div>
         </div>
@@ -1002,7 +1012,8 @@
               class="font-display-lg text-[32px] sm:text-display-lg-mobile md:text-display-lg text-on-surface mb-space-md">
               Penyembahan</h2>
             <p class="font-body-md sm:font-body-lg sm:text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-              Berakar pada Firman, menyembah Tuhan dalam roh dan kebenaran, serta menghadirkan kasih Bapa bagi setiap generasi.
+              Berakar pada Firman, menyembah Tuhan dalam roh dan kebenaran, serta menghadirkan kasih Bapa bagi setiap
+              generasi.
             </p>
           </div>
         </div>
