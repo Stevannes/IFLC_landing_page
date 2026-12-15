@@ -185,8 +185,12 @@
       animation: spinSlow 6s linear infinite;
     }
     #cd-drawer {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transform: translate3d(-12%, 0, 0);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
       will-change: transform, opacity;
+    }
+    #cd-drawer.is-playing {
+      transform: translate3d(0, 0, 0);
     }
     #cd-drawer.is-swapping {
       transform: translate3d(-44%, 0, 0) scale(0.92);
@@ -356,20 +360,20 @@
       </div>
     </section>
 
-    <!-- 3. ETALASE LAGU PUJIAN UNGGULAN (CD VINYL HITAM MENGKILAP & SAMPUL YESUS SETIA) -->
-    <section class="relative bg-primary-container py-14 sm:py-20 md:py-28 overflow-hidden" id="worship-music">
-      <!-- Latar Belakang Video Tipis Estetik (Mengikuti Lagu Aktif) -->
-      <div class="pointer-events-none absolute inset-0 overflow-hidden" id="showcase-bg-wrap">
-        <video id="showcase-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata"
-          class="w-full h-full object-cover opacity-0 scale-105 blur-[1px] transition-opacity duration-700"
-          src="assets/videos/bg-yesus-setia.mp4"></video>
-        <div class="absolute inset-0 bg-gradient-to-b from-[#eaf4ff]/75 via-[#eaf4ff]/60 to-[#eaf4ff]/82"></div>
-      </div>
+    <!-- 3. ETALASE LAGU PUJIAN UNGGULAN (TEMA GELAP SPOTIFY CANVAS + CD VINYL BERPUTAR) -->
+    <section class="relative bg-zinc-950 text-white py-14 sm:py-20 md:py-28 overflow-hidden" id="worship-music">
+      <!-- Latar Belakang Video Full-Bleed Mengikuti Lagu Aktif -->
+      <video id="bg-music-video" muted loop playsinline webkit-playsinline preload="metadata"
+        class="absolute inset-0 w-full h-full object-cover z-0 opacity-25 transition-opacity duration-700"
+        src="assets/videos/bg-yesus-setia.mp4"></video>
+      <!-- Lapisan Vignette & Kaca Gelap Agar Teks Tetap Kontras & Jelas -->
+      <div class="pointer-events-none absolute inset-0 z-0 bg-black/65 backdrop-blur-[2px]"></div>
+      <div class="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-zinc-950/75 via-transparent to-zinc-950/85"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="bg-white/92 backdrop-blur-md rounded-xl border border-primary-fixed shadow-[0_12px_32px_rgba(2,132,199,0.08)] p-5 sm:p-10 md:p-12 lg:p-14 overflow-hidden fade-up-element">
+        <div class="bg-zinc-900/45 backdrop-blur-md rounded-2xl border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.65)] p-5 sm:p-10 md:p-12 lg:p-14 overflow-hidden fade-up-element">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
-            <!-- Sisi Kiri: Visual Sampul & Vinyl/CD Hitam Mengkilap Ukuran Besar (ala Music Kit) -->
+            <!-- Sisi Kiri: Visual Sampul & Vinyl/CD Hitam Mengkilap Ukuran Besar -->
             <div class="lg:col-span-7 flex justify-center py-4 sm:py-6">
               <div class="relative w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[310px] lg:h-[310px] xl:w-[368px] xl:h-[368px] -translate-x-[22%] flex items-center">
                 <!-- Piringan Vinyl/CD Hitam Mengkilap Ukuran Besar dengan Laci Animasi -->
@@ -380,7 +384,7 @@
                       <div class="w-[62%] h-[62%] rounded-full border border-white/10 flex items-center justify-center relative" style="border-radius: 9999px;">
                         <!-- Penanda putaran tipis -->
                         <span class="absolute top-2 sm:top-2.5 w-1.5 h-1.5 rounded-full bg-white/35" style="border-radius: 9999px;"></span>
-                        <!-- Label Tengah Vinyl Hitam Mengkilap (Tanpa Biru, Lubang Persis di Tengah) -->
+                        <!-- Label Tengah Vinyl Hitam Mengkilap -->
                         <div class="relative w-[56%] h-[56%] rounded-full bg-gradient-to-br from-[#2a2a2e] via-[#121215] to-[#050506] text-white flex flex-col items-center justify-between py-2 sm:py-4 border border-neutral-600/80 shadow-inner" style="border-radius: 9999px;">
                           <span class="font-label-sm text-[7px] sm:text-[10px] md:text-[11px] tracking-[0.2em] text-neutral-300 font-semibold">IFLC</span>
                           <!-- Lubang Tengah Persis di Poros Putar -->
@@ -393,25 +397,25 @@
                 </div>
 
                 <!-- Sampul Lagu Persegi di Depan (Foto Sampul Berganti Halus Mengikuti Lagu Aktif) -->
-                <div id="sleeve-card" class="relative z-10 w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[310px] lg:h-[310px] xl:w-[368px] xl:h-[368px] rounded-lg overflow-hidden shadow-[20px_0_40px_rgba(0,0,0,0.5)] border border-neutral-900/20 bg-neutral-950">
+                <div id="sleeve-card" class="relative z-10 w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[310px] lg:h-[310px] xl:w-[368px] xl:h-[368px] rounded-lg overflow-hidden shadow-[20px_0_45px_rgba(0,0,0,0.75)] border border-white/15 bg-neutral-950">
                   <img id="showcase-cover" alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan" class="w-full h-full object-cover" src="assets/images/yesus-setia.jpg">
                 </div>
               </div>
             </div>
 
-            <!-- Sisi Kanan: Detail Lagu & Daftar Pujian Interaktif -->
+            <!-- Sisi Kanan: Detail Lagu & Daftar Pujian Interaktif (Dark Glassmorphism) -->
             <div class="lg:col-span-5 space-y-6">
               <div id="showcase-info" class="space-y-3">
-                <span id="showcase-badge" class="inline-block bg-primary-container border border-primary-fixed text-primary font-label-md text-label-md px-3.5 py-1.5 rounded-full">
+                <span id="showcase-badge" class="inline-block bg-white/10 text-sky-300 border border-white/15 backdrop-blur-sm font-label-md text-label-md px-3.5 py-1.5 rounded-full">
                   SINGLE PUJIAN &amp; PENYEMBAHAN
                 </span>
                 <div class="flex flex-wrap items-baseline gap-3">
-                  <h2 id="showcase-title" class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+                  <h2 id="showcase-title" class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-white">
                     Yesus Setia
                   </h2>
-                  <span id="showcase-credits" class="font-label-lg text-label-lg text-on-surface-variant">(Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan)</span>
+                  <span id="showcase-credits" class="font-label-lg text-label-lg text-zinc-300">(Ps. Thomas Candra • Jacqlien Celosse • Jason Irwan)</span>
                 </div>
-                <p id="showcase-desc" class="font-body-md text-body-md text-on-surface-variant">
+                <p id="showcase-desc" class="font-body-md text-body-md text-zinc-400">
                   Ditulis oleh Jason Irwan dan dibawakan bersama Pdm. Thomas Candra Susento serta Jacqlien Celosse, lagu penyembahan ini mengajak setiap jemaat mengingat kasih dan kesetiaan Tuhan Yesus di segala musim kehidupan.
                 </p>
               </div>
@@ -419,13 +423,15 @@
               <!-- Pemutar Audio Interaktif (Awal Pause, Diputar Loop Saat Tombol Play Ditekan) -->
               <video id="worship-audio" class="sr-only" playsinline loop preload="metadata" src="assets/audio/yesus-setia.mp4"></video>
 
-              <!-- Daftar Lagu Interaktif -->
-              <div class="divide-y divide-outline-variant border-y border-outline-variant" id="tracklist">
-                <!-- Lagu 1 (Aktif awal, posisi pause menunggu Play) -->
-                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-primary-container transition-colors duration-200 text-left"
+              <!-- Daftar Lagu Interaktif (Semua Lagu dengan Sinkronisasi Audio & Video Latar) -->
+              <div class="flex flex-col gap-2.5" id="tracklist">
+                <!-- Lagu 1 -->
+                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-white/15 border border-white/30 shadow-[0_0_24px_rgba(255,255,255,0.08)] rounded-xl transition-all duration-200 text-left"
                         data-track="0"
+                        data-audio="assets/audio/yesus-setia.mp4"
                         data-audio-src="assets/audio/yesus-setia.mp4"
-                        data-bg-video="assets/videos/bg-yesus-setia.mp4"
+                        data-video="assets/videos/bg-yesus-setia.mp4"
+                        data-video-fallback="assets/videos/hero-worship-mobile.mp4"
                         data-cover-src="assets/images/yesus-setia.jpg"
                         data-cover-alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan"
                         data-title="Yesus Setia"
@@ -433,29 +439,31 @@
                         data-desc="Ditulis oleh Jason Irwan dan dibawakan bersama Pdm. Thomas Candra Susento serta Jacqlien Celosse, lagu penyembahan ini mengajak setiap jemaat mengingat kasih dan kesetiaan Tuhan Yesus di segala musim kehidupan."
                         data-youtube-url="https://youtu.be/zXehrjfrmao?si=tXRE0gd1ODkIKXcP"
                         type="button">
-                  <div class="flex items-center gap-4">
-                    <span class="font-label-md text-label-md text-on-surface-variant w-5">01</span>
-                    <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Yesus Setia</p>
+                  <div class="flex items-center gap-4 min-w-0">
+                    <span class="track-num font-label-md text-label-md text-zinc-300 w-5 shrink-0">01</span>
+                    <div class="min-w-0">
+                      <p class="font-label-lg text-label-lg text-white">Yesus Setia</p>
                     </div>
                   </div>
-                  <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-3.5 shrink-0">
                     <div class="eq-bars hidden items-end gap-0.5 h-4">
-                      <span class="w-0.5 bg-on-surface eq-bar-1"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-2"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-3"></span>
+                      <span class="w-0.5 bg-white eq-bar-1"></span>
+                      <span class="w-0.5 bg-white eq-bar-2"></span>
+                      <span class="w-0.5 bg-white eq-bar-3"></span>
                     </div>
-                    <span class="play-btn w-8 h-8 rounded-full bg-on-surface text-white flex items-center justify-center">
+                    <span class="play-btn w-8 h-8 rounded-full bg-white text-zinc-950 flex items-center justify-center transition-colors">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
                   </div>
                 </button>
 
                 <!-- Lagu 2: Diberkatilah -->
-                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
+                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all duration-200 text-left"
                         data-track="1"
+                        data-audio="assets/audio/diberkatilah.mp4"
                         data-audio-src="assets/audio/diberkatilah.mp4"
-                        data-bg-video="assets/videos/bg-diberkatilah.mp4"
+                        data-video="assets/videos/bg-diberkatilah.mp4"
+                        data-video-fallback="assets/videos/hero-worship-mobile.mp4"
                         data-cover-src="assets/images/diberkatilah.jpg"
                         data-cover-alt="Diberkatilah — Ps. Thomas Candra (Blessings Worship)"
                         data-title="Diberkatilah"
@@ -463,29 +471,31 @@
                         data-desc="Lagu penyembahan yang dibawakan oleh Pdm. Thomas Candra Susento bersama Blessings Worship, meneguhkan iman jemaat untuk hidup dalam berkat, pengucapan syukur, dan penyertaan Tuhan."
                         data-youtube-url="https://youtu.be/Ka2xasa98sM?si=-wNJW1q5CGUsfKyg"
                         type="button">
-                  <div class="flex items-center gap-4">
-                    <span class="font-label-md text-label-md text-on-surface-variant w-5">02</span>
-                    <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Diberkatilah</p>
+                  <div class="flex items-center gap-4 min-w-0">
+                    <span class="track-num font-label-md text-label-md text-zinc-400 w-5 shrink-0">02</span>
+                    <div class="min-w-0">
+                      <p class="font-label-lg text-label-lg text-white">Diberkatilah</p>
                     </div>
                   </div>
-                  <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-3.5 shrink-0">
                     <div class="eq-bars hidden items-end gap-0.5 h-4">
-                      <span class="w-0.5 bg-on-surface eq-bar-1"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-2"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-3"></span>
+                      <span class="w-0.5 bg-white eq-bar-1"></span>
+                      <span class="w-0.5 bg-white eq-bar-2"></span>
+                      <span class="w-0.5 bg-white eq-bar-3"></span>
                     </div>
-                    <span class="play-btn w-8 h-8 rounded-full border border-outline-variant text-on-surface flex items-center justify-center">
+                    <span class="play-btn w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center transition-colors">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
                   </div>
                 </button>
 
                 <!-- Lagu 3: DISAAT TAK SETIA TUHAN SETIA -->
-                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
+                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all duration-200 text-left"
                         data-track="2"
+                        data-audio="assets/audio/disaat-tak-setia.mp3"
                         data-audio-src="assets/audio/disaat-tak-setia.mp3"
-                        data-bg-video=""
+                        data-video="videos/disaat-tak-setia.mp4"
+                        data-video-fallback="assets/videos/hero-worship-mobile.mp4"
                         data-cover-src="assets/images/disaat-tak-setia.jpg"
                         data-cover-alt="DISAAT TAK SETIA TUHAN SETIA — IFLC Worship &amp; Ps. Thomas Candra"
                         data-title="DISAAT TAK SETIA TUHAN SETIA"
@@ -493,29 +503,31 @@
                         data-desc="Lagu penyembahan langsung bersama Ps. Thomas Candra dan tim IFLC Worship yang menyatakan kesetiaan Tuhan Yesus yang tidak pernah berubah meski di tengah kelemahan manusia."
                         data-youtube-url="https://youtu.be/wVras4kdJRM?si=bCXhhCvcrlNQE-7c"
                         type="button">
-                  <div class="flex items-center gap-4">
-                    <span class="font-label-md text-label-md text-on-surface-variant w-5">03</span>
-                    <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">DISAAT TAK SETIA TUHAN SETIA</p>
+                  <div class="flex items-center gap-4 min-w-0">
+                    <span class="track-num font-label-md text-label-md text-zinc-400 w-5 shrink-0">03</span>
+                    <div class="min-w-0">
+                      <p class="font-label-lg text-label-lg text-white">DISAAT TAK SETIA TUHAN SETIA</p>
                     </div>
                   </div>
-                  <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-3.5 shrink-0">
                     <div class="eq-bars hidden items-end gap-0.5 h-4">
-                      <span class="w-0.5 bg-on-surface eq-bar-1"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-2"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-3"></span>
+                      <span class="w-0.5 bg-white eq-bar-1"></span>
+                      <span class="w-0.5 bg-white eq-bar-2"></span>
+                      <span class="w-0.5 bg-white eq-bar-3"></span>
                     </div>
-                    <span class="play-btn w-8 h-8 rounded-full border border-outline-variant text-on-surface flex items-center justify-center">
+                    <span class="play-btn w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center transition-colors">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
                   </div>
                 </button>
 
                 <!-- Lagu 4: Ku Mau Iring-Mu -->
-                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
+                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all duration-200 text-left"
                         data-track="3"
+                        data-audio="assets/audio/ku-mau-iring-mu.mp4"
                         data-audio-src="assets/audio/ku-mau-iring-mu.mp4"
-                        data-bg-video="assets/videos/bg-ku-mau-iring-mu.mp4"
+                        data-video="assets/videos/bg-ku-mau-iring-mu.mp4"
+                        data-video-fallback="assets/videos/hero-worship-mobile.mp4"
                         data-cover-src="assets/images/ku-mau-iring-mu.jpg"
                         data-cover-alt="Ku Mau Iring-Mu — Ps. Thomas Candra"
                         data-title="Ku Mau Iring-Mu"
@@ -523,29 +535,31 @@
                         data-desc="Nyanyian penyerahan diri dan komitmen setia mengiring Tuhan Yesus seumur hidup bersama Pdm. Thomas Candra Susento."
                         data-youtube-url="https://youtu.be/_6hKlepUxvE?si=_MIAXfTHsjcYZOE9"
                         type="button">
-                  <div class="flex items-center gap-4">
-                    <span class="font-label-md text-label-md text-on-surface-variant w-5">04</span>
-                    <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Ku Mau Iring-Mu</p>
+                  <div class="flex items-center gap-4 min-w-0">
+                    <span class="track-num font-label-md text-label-md text-zinc-400 w-5 shrink-0">04</span>
+                    <div class="min-w-0">
+                      <p class="font-label-lg text-label-lg text-white">Ku Mau Iring-Mu</p>
                     </div>
                   </div>
-                  <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-3.5 shrink-0">
                     <div class="eq-bars hidden items-end gap-0.5 h-4">
-                      <span class="w-0.5 bg-on-surface eq-bar-1"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-2"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-3"></span>
+                      <span class="w-0.5 bg-white eq-bar-1"></span>
+                      <span class="w-0.5 bg-white eq-bar-2"></span>
+                      <span class="w-0.5 bg-white eq-bar-3"></span>
                     </div>
-                    <span class="play-btn w-8 h-8 rounded-full border border-outline-variant text-on-surface flex items-center justify-center">
+                    <span class="play-btn w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center transition-colors">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
                   </div>
                 </button>
 
                 <!-- Lagu 5: Selalu Ditolong Tuhan -->
-                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
+                <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all duration-200 text-left"
                         data-track="4"
+                        data-audio="assets/audio/selalu-ditolong-tuhan.m4a"
                         data-audio-src="assets/audio/selalu-ditolong-tuhan.m4a"
-                        data-bg-video=""
+                        data-video="videos/selalu-ditolong-tuhan.mp4"
+                        data-video-fallback="assets/videos/hero-worship-mobile.mp4"
                         data-cover-src="assets/images/selalu-ditolong-tuhan.jpg"
                         data-cover-alt="Selalu Ditolong Tuhan — Ps. Thomas Candra feat. Dave Gerard Que"
                         data-title="Selalu Ditolong Tuhan"
@@ -553,19 +567,19 @@
                         data-desc="Lagu penyembahan kolaborasi Ps. Thomas Candra dan Dave Gerard Que yang menguatkan hati bahwa pertolongan Tuhan selalu tepat pada waktunya."
                         data-youtube-url="https://youtu.be/Ugi8HSKGqpE?si=niGqY0W39GvW9cLz"
                         type="button">
-                  <div class="flex items-center gap-4">
-                    <span class="font-label-md text-label-md text-on-surface-variant w-5">05</span>
-                    <div>
-                      <p class="font-label-lg text-label-lg text-on-surface">Selalu Ditolong Tuhan</p>
+                  <div class="flex items-center gap-4 min-w-0">
+                    <span class="track-num font-label-md text-label-md text-zinc-400 w-5 shrink-0">05</span>
+                    <div class="min-w-0">
+                      <p class="font-label-lg text-label-lg text-white">Selalu Ditolong Tuhan</p>
                     </div>
                   </div>
-                  <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-3.5 shrink-0">
                     <div class="eq-bars hidden items-end gap-0.5 h-4">
-                      <span class="w-0.5 bg-on-surface eq-bar-1"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-2"></span>
-                      <span class="w-0.5 bg-on-surface eq-bar-3"></span>
+                      <span class="w-0.5 bg-white eq-bar-1"></span>
+                      <span class="w-0.5 bg-white eq-bar-2"></span>
+                      <span class="w-0.5 bg-white eq-bar-3"></span>
                     </div>
-                    <span class="play-btn w-8 h-8 rounded-full border border-outline-variant text-on-surface flex items-center justify-center">
+                    <span class="play-btn w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center transition-colors">
                       <span class="material-symbols-outlined text-[18px]">play_arrow</span>
                     </span>
                   </div>
@@ -574,7 +588,7 @@
 
               <!-- Platform Pemutar Musik (YouTube) -->
               <div class="flex flex-wrap items-center gap-3 pt-2">
-                <a id="showcase-youtube-link" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-on-surface text-white font-label-md text-label-md px-5 py-2.5 rounded-full hover:bg-on-secondary-fixed-variant transition-colors duration-200 shadow-sm text-center" href="https://youtu.be/zXehrjfrmao?si=tXRE0gd1ODkIKXcP" rel="noopener noreferrer" target="_blank">
+                <a id="showcase-youtube-link" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-white text-zinc-950 font-label-md text-label-md font-bold px-5 py-2.5 rounded-full hover:bg-zinc-200 transition-colors duration-200 shadow-sm text-center" href="https://youtu.be/zXehrjfrmao?si=tXRE0gd1ODkIKXcP" rel="noopener noreferrer" target="_blank">
                   <span class="material-symbols-outlined text-[18px]">smart_display</span>
                   <span id="showcase-youtube-label">Tonton di YouTube — Yesus Setia</span>
                 </a>
@@ -753,60 +767,63 @@
     const showcaseDesc = document.getElementById('showcase-desc');
     const showcaseYoutubeLink = document.getElementById('showcase-youtube-link');
     const showcaseYoutubeLabel = document.getElementById('showcase-youtube-label');
-    const bgVideoEl = document.getElementById('showcase-bg-video');
+    const bgVideoEl = document.getElementById('bg-music-video');
     const musicSectionEl = document.getElementById('worship-music');
 
     let activeTrackIndex = 0;
     let isPlaying = false;
     let swapTimer = null;
 
-    function updateBackgroundVideo(bgSrc) {
-      if (!bgVideoEl) return;
+    function syncBackgroundVideo(row, shouldPlay) {
+      if (!bgVideoEl || !row) return;
       bgVideoEl.defaultMuted = true;
       bgVideoEl.muted = true;
       bgVideoEl.playsInline = true;
       bgVideoEl.loop = true;
 
-      if (!bgSrc) {
-        bgVideoEl.classList.remove('opacity-25');
-        bgVideoEl.classList.add('opacity-0');
-        setTimeout(() => {
-          if (bgVideoEl.classList.contains('opacity-0')) {
-            bgVideoEl.pause();
-          }
-        }, 500);
+      const primaryVid = row.dataset.video || row.dataset.bgVideo || '';
+      const fallbackVid = row.dataset.videoFallback || 'assets/videos/hero-worship-mobile.mp4';
+      const targetSrc = primaryVid || fallbackVid;
+
+      if (!targetSrc) {
+        bgVideoEl.pause();
+        bgVideoEl.classList.remove('opacity-75');
+        bgVideoEl.classList.add('opacity-25');
         return;
       }
 
       const currentAttr = bgVideoEl.getAttribute('src') || '';
-      if (currentAttr !== bgSrc) {
-        bgVideoEl.classList.remove('opacity-25');
-        bgVideoEl.classList.add('opacity-0');
-        bgVideoEl.setAttribute('src', bgSrc);
+      if (currentAttr !== targetSrc) {
+        bgVideoEl.dataset.fallbackUsed = 'false';
+        bgVideoEl.dataset.fallbackSrc = fallbackVid;
+        bgVideoEl.classList.remove('opacity-75');
+        bgVideoEl.classList.add('opacity-25');
+        bgVideoEl.setAttribute('src', targetSrc);
         bgVideoEl.load();
       }
 
-      const showBg = () => {
-        bgVideoEl.classList.remove('opacity-0');
-        bgVideoEl.classList.add('opacity-25');
-      };
-
-      if (bgVideoEl.readyState >= 2) {
-        showBg();
+      if (shouldPlay) {
+        bgVideoEl.classList.remove('opacity-25');
+        bgVideoEl.classList.add('opacity-75');
+        bgVideoEl.play().catch(() => {});
       } else {
-        bgVideoEl.addEventListener('playing', showBg, { once: true });
+        bgVideoEl.pause();
+        bgVideoEl.classList.remove('opacity-75');
+        bgVideoEl.classList.add('opacity-25');
       }
-      bgVideoEl.play().catch(() => {});
     }
 
     if (bgVideoEl) {
       bgVideoEl.defaultMuted = true;
       bgVideoEl.muted = true;
       bgVideoEl.playsInline = true;
-      bgVideoEl.addEventListener('playing', () => {
-        if (bgVideoEl.getAttribute('src')) {
-          bgVideoEl.classList.remove('opacity-0');
-          bgVideoEl.classList.add('opacity-25');
+      bgVideoEl.addEventListener('error', () => {
+        const fb = bgVideoEl.dataset.fallbackSrc || 'assets/videos/hero-worship-mobile.mp4';
+        if (bgVideoEl.dataset.fallbackUsed !== 'true' && fb && bgVideoEl.getAttribute('src') !== fb) {
+          bgVideoEl.dataset.fallbackUsed = 'true';
+          bgVideoEl.setAttribute('src', fb);
+          bgVideoEl.load();
+          if (isPlaying) bgVideoEl.play().catch(() => {});
         }
       });
       if ('IntersectionObserver' in window && musicSectionEl) {
@@ -814,22 +831,12 @@
           const visible = entries[0]?.isIntersecting ?? true;
           if (!visible && !bgVideoEl.paused) {
             bgVideoEl.pause();
-          } else if (visible && bgVideoEl.paused && trackRows[activeTrackIndex]?.dataset.bgVideo) {
+          } else if (visible && isPlaying && bgVideoEl.paused) {
             bgVideoEl.play().catch(() => {});
           }
         }, { threshold: 0.05 });
         bgObs.observe(musicSectionEl);
       }
-      const unlockBgVideo = () => {
-        if (bgVideoEl.paused && trackRows[activeTrackIndex]?.dataset.bgVideo) {
-          bgVideoEl.play().catch(() => {});
-        }
-        window.removeEventListener('touchstart', unlockBgVideo);
-        window.removeEventListener('pointerdown', unlockBgVideo);
-      };
-      window.addEventListener('touchstart', unlockBgVideo, { passive: true });
-      window.addEventListener('pointerdown', unlockBgVideo, { passive: true });
-      bgVideoEl.play().catch(() => {});
     }
 
     // Preload semua sampul lagu agar pergantian animasi berlangsung mulus tanpa jeda loading
@@ -841,7 +848,7 @@
     });
 
     function updateShowcaseFromRow(row) {
-      updateBackgroundVideo(row.dataset.bgVideo || '');
+      syncBackgroundVideo(row, isPlaying);
       if (row.dataset.coverSrc && showcaseCover) {
         showcaseCover.src = row.dataset.coverSrc;
         showcaseCover.alt = row.dataset.coverAlt || '';
@@ -883,20 +890,29 @@
     function syncPlayerUI() {
       if (isPlaying) {
         spinningCd.classList.remove('paused');
+        if (cdDrawer) cdDrawer.classList.add('is-playing');
       } else {
         spinningCd.classList.add('paused');
+        if (cdDrawer) cdDrawer.classList.remove('is-playing');
       }
+
+      syncBackgroundVideo(trackRows[activeTrackIndex], isPlaying);
 
       trackRows.forEach((r, idx) => {
         const eq = r.querySelector('.eq-bars');
         const playBtn = r.querySelector('.play-btn');
         const icon = playBtn.querySelector('.material-symbols-outlined');
+        const numEl = r.querySelector('.track-num');
 
         if (idx === activeTrackIndex) {
-          r.classList.add('bg-primary-container');
-          r.classList.remove('hover:bg-primary-container/50');
-          playBtn.classList.add('bg-on-surface', 'text-white');
-          playBtn.classList.remove('border', 'border-outline-variant', 'text-on-surface');
+          r.classList.add('bg-white/15', 'border-white/30', 'shadow-[0_0_24px_rgba(255,255,255,0.08)]');
+          r.classList.remove('bg-white/5', 'hover:bg-white/10', 'border-white/10');
+          if (numEl) {
+            numEl.classList.add('text-zinc-300');
+            numEl.classList.remove('text-zinc-400');
+          }
+          playBtn.classList.add('bg-white', 'text-zinc-950');
+          playBtn.classList.remove('bg-white/10', 'border', 'border-white/20', 'text-white');
 
           if (isPlaying) {
             eq.classList.remove('hidden');
@@ -908,25 +924,29 @@
             icon.textContent = 'play_arrow';
           }
         } else {
-          r.classList.remove('bg-primary-container');
-          r.classList.add('hover:bg-primary-container/50');
+          r.classList.remove('bg-white/15', 'border-white/30', 'shadow-[0_0_24px_rgba(255,255,255,0.08)]');
+          r.classList.add('bg-white/5', 'hover:bg-white/10', 'border-white/10');
+          if (numEl) {
+            numEl.classList.remove('text-zinc-300');
+            numEl.classList.add('text-zinc-400');
+          }
           eq.classList.add('hidden');
           eq.classList.remove('flex');
-          playBtn.classList.remove('bg-on-surface', 'text-white');
-          playBtn.classList.add('border', 'border-outline-variant', 'text-on-surface');
+          playBtn.classList.remove('bg-white', 'text-zinc-950');
+          playBtn.classList.add('bg-white/10', 'border', 'border-white/20', 'text-white');
           icon.textContent = 'play_arrow';
         }
       });
     }
 
     function playActiveTrack(row) {
-      const nextSrc = row.dataset.audioSrc;
+      const nextSrc = row.dataset.audio || row.dataset.audioSrc;
       if (nextSrc && audioEl.getAttribute('src') !== nextSrc) {
         audioEl.pause();
         audioEl.setAttribute('src', nextSrc);
         audioEl.load();
       }
-      audioEl.loop = true;
+      audioEl.loop = false;
       audioEl.play().then(() => {
         isPlaying = true;
         syncPlayerUI();
@@ -939,7 +959,7 @@
     trackRows.forEach((row) => {
       row.addEventListener('click', () => {
         const clickedIndex = parseInt(row.dataset.track, 10);
-        const hasAudio = Boolean(row.dataset.audioSrc);
+        const hasAudio = Boolean(row.dataset.audio || row.dataset.audioSrc);
 
         if (hasAudio) {
           if (clickedIndex === activeTrackIndex) {
@@ -967,13 +987,12 @@
       });
     });
 
-    audioEl.loop = true;
+    audioEl.loop = false;
 
     audioEl.addEventListener('ended', () => {
-      if (isPlaying) {
-        audioEl.currentTime = 0;
-        audioEl.play().catch(() => {});
-      }
+      audioEl.pause();
+      isPlaying = false;
+      syncPlayerUI();
     });
 
     syncPlayerUI();
@@ -1006,7 +1025,10 @@
             if (song.description) row.dataset.desc = song.description;
             if (song.youtube_url) row.dataset.youtubeUrl = song.youtube_url;
             if (song.cover_image_path) row.dataset.coverSrc = song.cover_image_path;
-            if (song.audio_path) row.dataset.audioSrc = song.audio_path;
+            if (song.audio_path) {
+              row.dataset.audio = song.audio_path;
+              row.dataset.audioSrc = song.audio_path;
+            }
           }
 
           const card = discoCards[idx];
