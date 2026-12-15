@@ -357,9 +357,17 @@
     </section>
 
     <!-- 3. ETALASE LAGU PUJIAN UNGGULAN (CD VINYL HITAM MENGKILAP & SAMPUL YESUS SETIA) -->
-    <section class="bg-primary-container py-14 sm:py-20 md:py-28 overflow-hidden" id="worship-music">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="bg-white rounded-xl border border-primary-fixed shadow-[0_12px_32px_rgba(2,132,199,0.08)] p-5 sm:p-10 md:p-12 lg:p-14 overflow-hidden fade-up-element">
+    <section class="relative bg-primary-container py-14 sm:py-20 md:py-28 overflow-hidden" id="worship-music">
+      <!-- Latar Belakang Video Tipis Estetik (Mengikuti Lagu Aktif) -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" id="showcase-bg-wrap">
+        <video id="showcase-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata"
+          class="w-full h-full object-cover opacity-0 scale-105 blur-[1px] transition-opacity duration-700"
+          src="assets/videos/bg-yesus-setia.mp4"></video>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#eaf4ff]/75 via-[#eaf4ff]/60 to-[#eaf4ff]/82"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="bg-white/92 backdrop-blur-md rounded-xl border border-primary-fixed shadow-[0_12px_32px_rgba(2,132,199,0.08)] p-5 sm:p-10 md:p-12 lg:p-14 overflow-hidden fade-up-element">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             <!-- Sisi Kiri: Visual Sampul & Vinyl/CD Hitam Mengkilap Ukuran Besar (ala Music Kit) -->
             <div class="lg:col-span-7 flex justify-center py-4 sm:py-6">
@@ -417,6 +425,7 @@
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 bg-primary-container transition-colors duration-200 text-left"
                         data-track="0"
                         data-audio-src="assets/audio/yesus-setia.mp4"
+                        data-bg-video="assets/videos/bg-yesus-setia.mp4"
                         data-cover-src="assets/images/yesus-setia.jpg"
                         data-cover-alt="Yesus Setia — Ps. Thomas Candra, Jacqlien Celosse, Jason Irwan"
                         data-title="Yesus Setia"
@@ -446,6 +455,7 @@
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
                         data-track="1"
                         data-audio-src="assets/audio/diberkatilah.mp4"
+                        data-bg-video="assets/videos/bg-diberkatilah.mp4"
                         data-cover-src="assets/images/diberkatilah.jpg"
                         data-cover-alt="Diberkatilah — Ps. Thomas Candra (Blessings Worship)"
                         data-title="Diberkatilah"
@@ -475,6 +485,7 @@
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
                         data-track="2"
                         data-audio-src="assets/audio/disaat-tak-setia.mp3"
+                        data-bg-video=""
                         data-cover-src="assets/images/disaat-tak-setia.jpg"
                         data-cover-alt="DISAAT TAK SETIA TUHAN SETIA — IFLC Worship &amp; Ps. Thomas Candra"
                         data-title="DISAAT TAK SETIA TUHAN SETIA"
@@ -504,6 +515,7 @@
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
                         data-track="3"
                         data-audio-src="assets/audio/ku-mau-iring-mu.mp4"
+                        data-bg-video="assets/videos/bg-ku-mau-iring-mu.mp4"
                         data-cover-src="assets/images/ku-mau-iring-mu.jpg"
                         data-cover-alt="Ku Mau Iring-Mu — Ps. Thomas Candra"
                         data-title="Ku Mau Iring-Mu"
@@ -533,6 +545,7 @@
                 <button class="track-row w-full flex items-center justify-between px-4 py-3.5 hover:bg-primary-container/50 transition-colors duration-200 text-left"
                         data-track="4"
                         data-audio-src="assets/audio/selalu-ditolong-tuhan.m4a"
+                        data-bg-video=""
                         data-cover-src="assets/images/selalu-ditolong-tuhan.jpg"
                         data-cover-alt="Selalu Ditolong Tuhan — Ps. Thomas Candra feat. Dave Gerard Que"
                         data-title="Selalu Ditolong Tuhan"
@@ -740,10 +753,84 @@
     const showcaseDesc = document.getElementById('showcase-desc');
     const showcaseYoutubeLink = document.getElementById('showcase-youtube-link');
     const showcaseYoutubeLabel = document.getElementById('showcase-youtube-label');
+    const bgVideoEl = document.getElementById('showcase-bg-video');
+    const musicSectionEl = document.getElementById('worship-music');
 
     let activeTrackIndex = 0;
     let isPlaying = false;
     let swapTimer = null;
+
+    function updateBackgroundVideo(bgSrc) {
+      if (!bgVideoEl) return;
+      bgVideoEl.defaultMuted = true;
+      bgVideoEl.muted = true;
+      bgVideoEl.playsInline = true;
+      bgVideoEl.loop = true;
+
+      if (!bgSrc) {
+        bgVideoEl.classList.remove('opacity-25');
+        bgVideoEl.classList.add('opacity-0');
+        setTimeout(() => {
+          if (bgVideoEl.classList.contains('opacity-0')) {
+            bgVideoEl.pause();
+          }
+        }, 500);
+        return;
+      }
+
+      const currentAttr = bgVideoEl.getAttribute('src') || '';
+      if (currentAttr !== bgSrc) {
+        bgVideoEl.classList.remove('opacity-25');
+        bgVideoEl.classList.add('opacity-0');
+        bgVideoEl.setAttribute('src', bgSrc);
+        bgVideoEl.load();
+      }
+
+      const showBg = () => {
+        bgVideoEl.classList.remove('opacity-0');
+        bgVideoEl.classList.add('opacity-25');
+      };
+
+      if (bgVideoEl.readyState >= 2) {
+        showBg();
+      } else {
+        bgVideoEl.addEventListener('playing', showBg, { once: true });
+      }
+      bgVideoEl.play().catch(() => {});
+    }
+
+    if (bgVideoEl) {
+      bgVideoEl.defaultMuted = true;
+      bgVideoEl.muted = true;
+      bgVideoEl.playsInline = true;
+      bgVideoEl.addEventListener('playing', () => {
+        if (bgVideoEl.getAttribute('src')) {
+          bgVideoEl.classList.remove('opacity-0');
+          bgVideoEl.classList.add('opacity-25');
+        }
+      });
+      if ('IntersectionObserver' in window && musicSectionEl) {
+        const bgObs = new IntersectionObserver((entries) => {
+          const visible = entries[0]?.isIntersecting ?? true;
+          if (!visible && !bgVideoEl.paused) {
+            bgVideoEl.pause();
+          } else if (visible && bgVideoEl.paused && trackRows[activeTrackIndex]?.dataset.bgVideo) {
+            bgVideoEl.play().catch(() => {});
+          }
+        }, { threshold: 0.05 });
+        bgObs.observe(musicSectionEl);
+      }
+      const unlockBgVideo = () => {
+        if (bgVideoEl.paused && trackRows[activeTrackIndex]?.dataset.bgVideo) {
+          bgVideoEl.play().catch(() => {});
+        }
+        window.removeEventListener('touchstart', unlockBgVideo);
+        window.removeEventListener('pointerdown', unlockBgVideo);
+      };
+      window.addEventListener('touchstart', unlockBgVideo, { passive: true });
+      window.addEventListener('pointerdown', unlockBgVideo, { passive: true });
+      bgVideoEl.play().catch(() => {});
+    }
 
     // Preload semua sampul lagu agar pergantian animasi berlangsung mulus tanpa jeda loading
     trackRows.forEach((row) => {
@@ -754,6 +841,7 @@
     });
 
     function updateShowcaseFromRow(row) {
+      updateBackgroundVideo(row.dataset.bgVideo || '');
       if (row.dataset.coverSrc && showcaseCover) {
         showcaseCover.src = row.dataset.coverSrc;
         showcaseCover.alt = row.dataset.coverAlt || '';
