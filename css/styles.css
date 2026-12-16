@@ -836,3 +836,35 @@ html.lenis body {
     gap: 0.75rem;
   }
 }
+
+/* Pilar Utama Worship Gallery Smooth Zoom-In */
+.pilar-slide {
+  opacity: 0;
+  transform: scale(1) translateZ(0);
+  z-index: 0;
+  transition: opacity 1050ms ease-in-out, transform 4800ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.pilar-slide.is-prev {
+  opacity: 0;
+  transform: scale(1.09) translateZ(0);
+  z-index: 1;
+}
+
+.pilar-slide.is-active {
+  opacity: 1;
+  transform: scale(1.09) translateZ(0);
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilar-slide {
+    transition: opacity 400ms ease;
+    transform: none !important;
+  }
+  .pilar-slide.is-prev,
+  .pilar-slide.is-active {
+    transform: none !important;
+  }
+}

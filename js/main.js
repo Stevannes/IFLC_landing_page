@@ -1166,35 +1166,31 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!showcase) return;
 
   const slides = Array.from(showcase.querySelectorAll('.pilar-slide'));
-  const dots = Array.from(document.querySelectorAll('#pilarSlideDots button[data-slide-index]'));
   if (slides.length <= 1) return;
 
-  let currentIndex = 0;
+  let currentIndex = -1;
   let timerId = null;
   let isInView = true;
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showSlide(targetIndex) {
     const nextIndex = ((targetIndex % slides.length) + slides.length) % slides.length;
+    if (nextIndex === currentIndex) return;
+
+    const prevIndex = currentIndex;
     currentIndex = nextIndex;
 
     slides.forEach((slide, idx) => {
-      const isActive = idx === nextIndex;
-      slide.classList.toggle('opacity-100', isActive);
-      slide.classList.toggle('scale-100', isActive);
-      slide.classList.toggle('z-[1]', isActive);
-      slide.classList.toggle('opacity-0', !isActive);
-      slide.classList.toggle('scale-105', !isActive);
-      slide.classList.toggle('z-0', !isActive);
-    });
-
-    dots.forEach((dot, idx) => {
-      const isActive = idx === nextIndex;
-      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      dot.classList.toggle('w-6', isActive);
-      dot.classList.toggle('bg-white', isActive);
-      dot.classList.toggle('w-1.5', !isActive);
-      dot.classList.toggle('bg-white/40', !isActive);
+      if (idx === nextIndex) {
+        slide.classList.remove('is-prev', 'opacity-100', 'opacity-0');
+        void slide.offsetWidth;
+        slide.classList.add('is-active');
+      } else if (idx === prevIndex) {
+        slide.classList.remove('is-active', 'opacity-100', 'opacity-0');
+        slide.classList.add('is-prev');
+      } else {
+        slide.classList.remove('is-active', 'is-prev', 'opacity-100', 'opacity-0');
+      }
     });
   }
 
@@ -1208,19 +1204,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function startLoop() {
     if (prefersReducedMotion || document.hidden || !isInView || timerId !== null) return;
     timerId = window.setInterval(() => {
-      showSlide(currentIndex + 1);
-    }, 3800);
+      showSlide((currentIndex < 0 ? 0 : currentIndex) + 1);
+    }, 4200);
   }
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const idx = Number.parseInt(dot.getAttribute('data-slide-index') || '0', 10);
-      if (Number.isNaN(idx)) return;
-      stopLoop();
-      showSlide(idx);
-      startLoop();
-    });
-  });
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -1247,6 +1233,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  showSlide(0);
-  startLoop();
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      showSlide(0);
+      startLoop();
+    });
+  });
 });
