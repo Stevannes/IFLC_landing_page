@@ -1160,3 +1160,93 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('load', updateCarouselIndicators, { passive: true });
   updateCarouselIndicators();
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  const showcase = document.getElementById('pilarWorshipShowcase');
+  if (!showcase) return;
+
+  const slides = Array.from(showcase.querySelectorAll('.pilar-slide'));
+  const dots = Array.from(document.querySelectorAll('#pilarSlideDots button[data-slide-index]'));
+  if (slides.length <= 1) return;
+
+  let currentIndex = 0;
+  let timerId = null;
+  let isInView = true;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showSlide(targetIndex) {
+    const nextIndex = ((targetIndex % slides.length) + slides.length) % slides.length;
+    currentIndex = nextIndex;
+
+    slides.forEach((slide, idx) => {
+      const isActive = idx === nextIndex;
+      slide.classList.toggle('opacity-100', isActive);
+      slide.classList.toggle('scale-100', isActive);
+      slide.classList.toggle('z-[1]', isActive);
+      slide.classList.toggle('opacity-0', !isActive);
+      slide.classList.toggle('scale-105', !isActive);
+      slide.classList.toggle('z-0', !isActive);
+    });
+
+    dots.forEach((dot, idx) => {
+      const isActive = idx === nextIndex;
+      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      dot.classList.toggle('w-6', isActive);
+      dot.classList.toggle('bg-white', isActive);
+      dot.classList.toggle('w-1.5', !isActive);
+      dot.classList.toggle('bg-white/40', !isActive);
+    });
+  }
+
+  function stopLoop() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startLoop() {
+    if (prefersReducedMotion || document.hidden || !isInView || timerId !== null) return;
+    timerId = window.setInterval(() => {
+      showSlide(currentIndex + 1);
+    }, 3800);
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number.parseInt(dot.getAttribute('data-slide-index') || '0', 10);
+      if (Number.isNaN(idx)) return;
+      stopLoop();
+      showSlide(idx);
+      startLoop();
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isInView = entry.isIntersecting;
+          if (isInView) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(showcase);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLoop();
+    } else {
+      startLoop();
+    }
+  });
+
+  showSlide(0);
+  startLoop();
+});
